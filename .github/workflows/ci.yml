@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, "feat/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure & Build (Release)
+        run: ./build.sh
+      - name: Smoke test
+        run: ./build/rose_engine --version
+      - name: Configure & Build (ASan + UBSan)
+        run: ./build.sh --debug
+      - name: Smoke test (ASan + UBSan)
+        run: ./build-debug/rose_engine --version
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure & Build (Release)
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          if (Test-Path build/Release/rose_engine.exe) {
+            ./build/Release/rose_engine.exe --version
+          } else {
+            ./build/rose_engine.exe --version
+          }
