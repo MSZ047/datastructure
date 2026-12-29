@@ -48,3 +48,6 @@ data/real/
 # Temporary CHY plot template previews & scratch clones
 tests/_preview_plots/
 repo-remote/
+
+# Intermediate numpy caches (raw features, not committed)
+outputs/*.npy
