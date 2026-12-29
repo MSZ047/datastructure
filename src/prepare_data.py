@@ -225,7 +225,7 @@ def apply_manifest_split(records: list[dict], raw_dir: Path, manifest_path: Path
         "manifest_rows": len(by_rel),
         "seed": 42,
         "dhash_hamming_threshold": 0,
-        "split_method": "YB：按 dHash 簇分组后分层 7:1:2（cluster-stratified），test=round(0.2n)、val=round(0.1n)、其余 train",
+        "split_method": "YB：按 64×64 灰度 NCC≥0.96 近重复聚类分组后分层 7:1:2（cluster-stratified），test=round(0.2n)、val=round(0.1n)、其余 train",
     }
     return raw_sha, meta
 
@@ -296,7 +296,7 @@ def prepare(raw_dir: Path, data_dir: Path, seed: int = 42, near_dup_threshold: i
         "near_dup_threshold": near_dup_threshold if use_dhash else None,
         "dedup_mode": ("md5 精确去重 + dHash 汉明距离<=%d 近重复检查" % near_dup_threshold)
                       if use_dhash else "仅 md5 精确去重（合成示例数据各图由不同随机种子生成，不做 dHash 近重复判定）",
-        "split_rule": ("采用团队统一划分 artifacts/split_manifest.csv（YB）：按 dHash 簇分组后分层 7:1:2，"
+        "split_rule": ("采用团队统一划分 artifacts/split_manifest.csv（YB）：按 64×64 灰度 NCC≥0.96 近重复聚类分组后分层 7:1:2，"
                        "test=round(0.2n)，val=round(0.1n)，其余为 train；本项目 split.csv 按 rel_path 逐张映射其 split，"
                        "保留 S0001… 稳定编号用于特征缓存。原始目录自带的 Train/Test 划分不作为本课程划分。")
                       if manifest_meta else

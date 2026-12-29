@@ -11,7 +11,7 @@
      cm_add_sample 失败原子性、明细表满后不脏矩阵等）；
   3) 2.1 台账：Original 实收 vs data/split.csv，并核对 Precessed（少 13 张）与 Augmented（12,991）；
      导出 outputs/split_manifest.csv、outputs/excluded_samples.csv、outputs/ledger_2_1.csv/.md；
-  4) 用 `rose_engine cm-from-csv` 对真实测试集（当前 YB 统一划分 493 张）预测结果生成 outputs/cm_test.csv、
+  4) 用 `rose_engine cm-from-csv` 对真实测试集（当前 YB 统一划分 491 张）预测结果生成 outputs/cm_test.csv、
      outputs/misclassified.csv，并与 results/metrics.json 逐格对拍（深度 + 传统）；
   5) 导出 outputs/err_test.csv（误分明细 + K=1 最近邻）、易混类对计数、误分看图画廊。
 """
@@ -269,9 +269,9 @@ def ledger_2_1():
         "它是另一种预处理版本，**未参与**本组任何训练/验证/测试。" % (pre_tot, 2458 - pre_tot),
         "3. **Augmented 不能与 Original 相加**：`Augmented_Train_Rose_Leaf_Dataset.zip` 共 %d 张 = 增强 Train %d 张（5 类各 2,500 张）+ Test %d 张（与 Original 的 Test 相同）。"
         "任务书的“增强后参考总数 12,991”即此数，与原图 2,458 是两个口径，不能相加，也未用于本组实验。" % (aug_tot, aug_train, aug_test),
-        "4. **采用团队统一划分（YB，`artifacts/split_manifest.csv`）**：原始 Train/Test 两目录合并为 2,458 张后，按 dHash 簇分组（阈值 0）再分层 7∶1∶2、种子 42 划分，得到训练 1,720 / 验证 245 / 测试 493。"
-        "本组 `data/split.csv` 保留 `S0001…` 稳定编号与特征缓存，按 `rel_path` 逐张映射该清单的 `split`（清单 sha256 `18c6b55c…`，已随 main 合入）；"
-        "因此测试集样本的 `path` 可能来自原始 `Train` 目录（如 S0184、S0481），这是统一重划分的结果，不是数据泄漏。",
+        "4. **采用团队统一划分（YB，`artifacts/split_manifest.csv`）**：原始 Train/Test 两目录合并为 2,458 张后，按 64×64 灰度 NCC≥0.96 对近重复图聚类分组，再分层 7∶1∶2、种子 42 划分，得到训练 1,720 / 验证 247 / 测试 491。"
+        "本组 `data/split.csv` 保留 `S0001…` 稳定编号与特征缓存，按 `rel_path` 逐张映射该清单的 `split`（清单 sha256 见 `data/inventory.json` 的 `split_manifest` 字段，已随 main 合入）；"
+        "因此测试集样本的 `path` 可能来自原始 `Train` 目录，这是统一重划分的结果，不是数据泄漏。",
         "5. **排除数为 0 的说明**：初版 `prepare_data.py --near-dup 2` 曾把 dHash 汉明距离为 2 的 3 对原图误判为近重复（有效 2,455 张）；"
         "逐对看图并把阈值收紧为 1 后全部保留（全库两两 dHash 距离 ≤1 的对数为 0，最小值为 2 且恰为这 3 对，见 `results/dhash_pairs.txt`）。"
         "因此最终 `outputs/excluded_samples.csv` 只有表头、0 行；`outputs/split_manifest.csv` 与 `data/split.csv` 一致（2,458 行）。",
@@ -401,8 +401,7 @@ def err_details(res, metrics):
     log("  err_test.csv：%d 行（误分 + K=1 最近邻）；误分样本原图所在目录：%s"
         % (len(detail), ", ".join("%s=%d" % kv for kv in sorted(mis_by_path.items()))))
 
-    # 看图画廊：当前 YB 统一划分下 40 张深度误分覆盖 6 个误分类对，
-    # 每个误分类对各选 1 张代表（0→1、0→3、1→0、3→4、4→3、4→0），与原图目录无关。
+    # 看图画廊：当前 YB 统一划分下，对每个非零误分类对各选 1 张代表（按样本编号排序取首张），与原图目录无关。
     pair_rep = {}
     for r in detail:
         pair_rep.setdefault((r[1], r[4]), []).append(r[0])

@@ -1,41 +1,49 @@
 ﻿sample_id,true_id,true_en,true_zh,pred_id,pred_en,pred_zh,k1_neighbor_id,k1_neighbor_zh,k1_distance,k1_neighbor_is_true_class,path
-S0193,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病,S0514,霜霉病,17.2854,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (211).jpg
-S0265,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病,S0339,霜霉病,20.0086,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (35).jpg
-S0295,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病,S0391,霜霉病,19.3426,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (62).jpg
-S0313,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病,S0363,霜霉病,18.5817,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (79).jpg
-S0328,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病,S0359,霜霉病,18.8761,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (92).jpg
-S0331,0,Black Spot,黑斑病,3,Healthy Leaf,健康叶,S2013,健康叶,16.0075,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (95).jpg
-S0481,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0163,黑斑病,25.0178,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (172).jpg
-S0497,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0163,黑斑病,28.4735,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (187).jpg
-S0523,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0137,黑斑病,19.6963,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (21).jpg
-S0535,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0022,黑斑病,19.0075,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (220).jpg
-S0545,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0137,黑斑病,23.7753,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (23).jpg
-S0585,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0260,黑斑病,18.1171,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (39).jpg
-S0588,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0131,黑斑病,23.2505,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (41).jpg
-S0597,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0137,黑斑病,17.7195,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (5).jpg
-S0600,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0112,黑斑病,18.2762,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (52).jpg
-S0618,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0039,黑斑病,21.4575,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (69).jpg
-S0630,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0119,黑斑病,20.621,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (8).jpg
-S1707,3,Healthy Leaf,健康叶,4,Insect Hole,虫孔,S2280,虫孔,26.0943,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (288).jpg
-S1777,3,Healthy Leaf,健康叶,4,Insect Hole,虫孔,S2343,虫孔,20.4739,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (350).jpg
-S2247,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1843,健康叶,19.0788,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (216).jpg
-S2255,4,Insect Hole,虫孔,0,Black Spot,黑斑病,S0046,黑斑病,25.9682,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (223).jpg
-S2257,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1512,健康叶,25.6977,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (225).jpg
-S2269,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1382,健康叶,19.7961,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (236).jpg
-S2281,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1410,健康叶,18.0842,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (247).jpg
-S2285,4,Insect Hole,虫孔,0,Black Spot,黑斑病,S0260,黑斑病,18.3273,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (250).jpg
-S2291,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1410,健康叶,17.6889,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (256).jpg
-S2297,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1454,健康叶,23.4272,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (261).jpg
-S2313,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1482,健康叶,20.2291,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (276).jpg
-S2319,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1408,健康叶,22.7451,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (281).jpg
-S2321,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1401,健康叶,27.5802,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (283).jpg
-S2333,4,Insect Hole,虫孔,0,Black Spot,黑斑病,S0159,黑斑病,23.3911,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (294).jpg
-S2360,4,Insect Hole,虫孔,0,Black Spot,黑斑病,S0260,黑斑病,20.6778,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (318).jpg
-S2367,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1398,健康叶,24.7877,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (324).jpg
-S2370,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1730,健康叶,21.391,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (327).jpg
-S2376,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1738,健康叶,22.2457,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (332).jpg
-S2388,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1654,健康叶,17.6518,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (35).jpg
-S2391,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1447,健康叶,20.5354,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (38).jpg
-S2412,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1446,健康叶,20.0423,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (57).jpg
-S2427,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1426,健康叶,19.1484,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (70).jpg
-S2454,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1368,健康叶,18.514,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (95).jpg
+S0265,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病,S0339,霜霉病,20.0674,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (35).jpg
+S0295,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病,S0391,霜霉病,19.4675,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (62).jpg
+S0313,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病,S0363,霜霉病,18.6201,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (79).jpg
+S0328,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病,S0359,霜霉病,18.9113,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (92).jpg
+S0331,0,Black Spot,黑斑病,3,Healthy Leaf,健康叶,S2013,健康叶,16.0924,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (95).jpg
+S0512,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0284,黑斑病,19.5243,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (20).jpg
+S0514,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0193,黑斑病,17.3376,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (201).jpg
+S0546,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0195,黑斑病,18.0306,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (230).jpg
+S0584,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0137,黑斑病,19.7836,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (38).jpg
+S0590,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0033,黑斑病,17.4353,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (43).jpg
+S0593,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0290,黑斑病,20.1563,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (46).jpg
+S0596,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0116,黑斑病,22.2187,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (49).jpg
+S0605,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,S0054,黑斑病,18.9676,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (57).jpg
+S0638,1,Downy Mildew,霜霉病,3,Healthy Leaf,健康叶,S1534,健康叶,29.6019,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (87).jpg
+S1704,3,Healthy Leaf,健康叶,4,Insect Hole,虫孔,S2218,虫孔,17.6323,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (285).jpg
+S1939,3,Healthy Leaf,健康叶,4,Insect Hole,虫孔,S2173,虫孔,25.7947,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (497).jpg
+S2246,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1484,健康叶,30.5847,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (215).jpg
+S2248,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1484,健康叶,21.9565,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (217).jpg
+S2252,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1453,健康叶,22.4262,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (220).jpg
+S2254,4,Insect Hole,虫孔,0,Black Spot,黑斑病,S0122,黑斑病,17.3007,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (222).jpg
+S2256,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1755,健康叶,31.4769,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (224).jpg
+S2260,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1420,健康叶,20.3135,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (228).jpg
+S2270,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1474,健康叶,20.3256,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (237).jpg
+S2276,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1445,健康叶,21.0291,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (242).jpg
+S2278,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1400,健康叶,18.9869,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (244).jpg
+S2280,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1475,健康叶,18.6075,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (246).jpg
+S2296,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1398,健康叶,20.503,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (260).jpg
+S2298,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1787,健康叶,19.5002,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (262).jpg
+S2302,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1398,健康叶,20.8843,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (266).jpg
+S2314,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1472,健康叶,18.8692,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (277).jpg
+S2316,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1789,健康叶,25.5325,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (279).jpg
+S2318,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1447,健康叶,18.5418,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (280).jpg
+S2320,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1364,健康叶,21.9997,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (282).jpg
+S2324,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1937,健康叶,24.7484,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (286).jpg
+S2328,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1426,健康叶,16.7763,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (29).jpg
+S2331,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1797,健康叶,34.4292,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (292).jpg
+S2334,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1971,健康叶,24.1315,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (295).jpg
+S2343,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1667,健康叶,17.6298,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (302).jpg
+S2349,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1901,健康叶,21.8419,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (308).jpg
+S2361,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1703,健康叶,22.0427,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (319).jpg
+S2367,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1398,健康叶,24.8639,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (324).jpg
+S2376,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1791,健康叶,22.4314,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (332).jpg
+S2388,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1654,健康叶,17.6959,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (35).jpg
+S2391,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1447,健康叶,20.6093,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (38).jpg
+S2394,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1395,健康叶,20.9148,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (40).jpg
+S2412,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1446,健康叶,20.0746,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (57).jpg
+S2427,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1426,健康叶,19.094,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (70).jpg
+S2454,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,S1368,健康叶,18.607,0,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (95).jpg

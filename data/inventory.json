@@ -55,7 +55,7 @@
       "count": 342
     }
   ],
-  "prepared_at": "2026-12-29 13:01:47",
+  "prepared_at": "2026-12-29 16:24:32",
   "split_seed": 42,
   "split_ratios": {
     "train": 0.7,
@@ -64,15 +64,15 @@
   },
   "near_dup_threshold": 1,
   "dedup_mode": "md5 精确去重 + dHash 汉明距离<=1 近重复检查",
-  "split_rule": "采用团队统一划分 artifacts/split_manifest.csv（YB）：按 dHash 簇分组后分层 7:1:2，test=round(0.2n)，val=round(0.1n)，其余为 train；本项目 split.csv 按 rel_path 逐张映射其 split，保留 S0001… 稳定编号用于特征缓存。原始目录自带的 Train/Test 划分不作为本课程划分。",
+  "split_rule": "采用团队统一划分 artifacts/split_manifest.csv（YB）：按 64×64 灰度 NCC≥0.96 近重复聚类分组后分层 7:1:2，test=round(0.2n)，val=round(0.1n)，其余为 train；本项目 split.csv 按 rel_path 逐张映射其 split，保留 S0001… 稳定编号用于特征缓存。原始目录自带的 Train/Test 划分不作为本课程划分。",
   "split_source": "team_manifest",
   "split_manifest": {
     "manifest_path": "artifacts/split_manifest.csv",
-    "manifest_sha256": "18c6b55c8cf052d599d5a0dfc46b313915b8db44bf36e66fbed92327531ce175",
+    "manifest_sha256": "a9a05c66cb71a7b33c3267c37b4f23b2ff6c714c70040dc03d48dca26ab424a3",
     "manifest_rows": 2458,
     "seed": 42,
     "dhash_hamming_threshold": 0,
-    "split_method": "YB：按 dHash 簇分组后分层 7:1:2（cluster-stratified），test=round(0.2n)、val=round(0.1n)、其余 train"
+    "split_method": "YB：按 64×64 灰度 NCC≥0.96 近重复聚类分组后分层 7:1:2（cluster-stratified），test=round(0.2n)、val=round(0.1n)、其余 train"
   },
   "stats": [
     {
@@ -82,9 +82,9 @@
       "received": 335,
       "excluded": 0,
       "kept": 335,
-      "train": 232,
+      "train": 234,
       "val": 34,
-      "test": 69
+      "test": 67
     },
     {
       "id": 1,
@@ -93,8 +93,8 @@
       "received": 316,
       "excluded": 0,
       "kept": 316,
-      "train": 222,
-      "val": 31,
+      "train": 221,
+      "val": 32,
       "test": 63
     },
     {
@@ -104,9 +104,9 @@
       "received": 712,
       "excluded": 0,
       "kept": 712,
-      "train": 499,
+      "train": 498,
       "val": 71,
-      "test": 142
+      "test": 143
     },
     {
       "id": 3,
@@ -116,8 +116,8 @@
       "excluded": 0,
       "kept": 668,
       "train": 468,
-      "val": 66,
-      "test": 134
+      "val": 67,
+      "test": 133
     },
     {
       "id": 4,
@@ -136,8 +136,8 @@
     "excluded": 0,
     "kept": 2458,
     "train": 1720,
-    "val": 245,
-    "test": 493
+    "val": 247,
+    "test": 491
   },
   "anomalies": {
     "unresolved_dirs": [],
@@ -154,5 +154,5 @@
     "label_conflicts": 0
   },
   "augmentation": "未使用图像增强；增强训练集（Augmented_Train_Rose_Leaf_Dataset，12,991 张）未纳入，仅使用 Original 原图。",
-  "elapsed_sec": 96.88
+  "elapsed_sec": 98.32
 }
