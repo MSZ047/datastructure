@@ -2,14 +2,16 @@
 """HJC 个人 Plan 执行脚本：基础 C 模块自测、2.1 台账核算、真实测试集混淆矩阵与误分导出。
 
 用法（项目根目录）：
-    python src/run_hjc_plan.py [--skip-build]
+    python src/run_hjc_plan.py                  # 先用根目录 build.bat/build.sh（CMake）构建 rose_engine，再运行
+    python src/run_hjc_plan.py --engine build/rose_engine.exe   # 使用已构建好的 rose_engine（不重新构建）
 
 做的事：
-  1) 调用 src_c/build.bat 编译 label_map / confusion_matrix 及两个命令行程序；
-  2) 运行 src_c/test_cm.exe（越界保护、Black Sport 拼写、5 张假样本手算比对）；
+  1) 通过根 CMakeLists.txt 统一构建 rose_engine（label_map / confusion_matrix 已编入同一可执行文件）；
+  2) 运行 `rose_engine test-ds`（统一测试入口：越界保护、Black Sport 拼写、5 张假样本手算比对、
+     cm_add_sample 失败原子性、明细表满后不脏矩阵等）；
   3) 2.1 台账：Original 实收 vs data/split.csv，并核对 Precessed（少 13 张）与 Augmented（12,991）；
      导出 outputs/split_manifest.csv、outputs/excluded_samples.csv、outputs/ledger_2_1.csv/.md；
-  4) 用 C 程序 cm_from_csv.exe 对真实测试集（当前 YB 统一划分 493 张）预测结果生成 outputs/cm_test.csv、
+  4) 用 `rose_engine cm-from-csv` 对真实测试集（当前 YB 统一划分 493 张）预测结果生成 outputs/cm_test.csv、
      outputs/misclassified.csv，并与 results/metrics.json 逐格对拍（深度 + 传统）；
   5) 导出 outputs/err_test.csv（误分明细 + K=1 最近邻）、易混类对计数、误分看图画廊。
 """
@@ -18,6 +20,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -27,7 +30,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
-SRC_C = ROOT / "src_c"
 OUT = ROOT / "outputs"
 RES = ROOT / "results"
 DATA = ROOT / "data"
@@ -76,29 +78,52 @@ def write_csv(path: Path, header, rows, bom=True):
         w.writerows(rows)
 
 
-# --------------------------------------------------------------------------- 1/2 编译与自测
-def build_and_selftest(do_build=True):
-    log("## 1. %s与自测 test_cm.exe" % ("编译 src_c " if do_build else "跳过编译（复用已有 exe）"))
-    if do_build:
-        rc, out, err = run_cmd(["cmd", "/c", str(SRC_C / "build.bat")])
-        log("$ cmd /c src_c\\build.bat -> rc=%d" % rc)
-        log(out.strip())
-        if err.strip():
-            log("[stderr] " + err.strip()[:1000])
-        if rc != 0:
-            raise SystemExit("构建失败")
+# --------------------------------------------------------------------------- 1/2 统一构建与 test-ds
+def find_engine():
+    """查找根 CMake 构建产物 rose_engine。"""
+    cands = [
+        ROOT / "build" / "rose_engine.exe",
+        ROOT / "build" / "Release" / "rose_engine.exe",
+        ROOT / "build" / "rose_engine",
+        ROOT / "build-debug" / "rose_engine",
+        ROOT / "build-debug" / "Release" / "rose_engine.exe",
+    ]
+    for p in cands:
+        if p.exists():
+            return p
+    return None
+
+
+def build_engine():
+    """调用根目录 build.bat / build.sh（CMake 统一入口）构建 rose_engine。"""
+    log("## 1. 构建 rose_engine（CMake 统一入口）")
+    if os.name == "nt":
+        cmd = ["cmd", "/c", str(ROOT / "build.bat")]
     else:
-        log("$ --skip-build：未重新编译；直接运行 src_c\\test_cm.exe")
-    rc, out, err = run_cmd([str(SRC_C / "test_cm.exe")])
+        cmd = ["bash", str(ROOT / "build.sh")]
+    rc, out, err = run_cmd(cmd)
+    log("$ %s -> rc=%d" % ("build.bat" if os.name == "nt" else "build.sh", rc))
+    tail = [l for l in out.splitlines() if l.strip()][-8:]
+    for line in tail:
+        log("  " + line)
+    if err.strip():
+        log("[stderr] " + err.strip()[:1000])
+    if rc != 0:
+        raise SystemExit("CMake 构建失败；请先确认 cmake 与 C 编译器可用")
+
+
+def run_selftest(engine: Path):
+    log("## 2. 统一测试：rose_engine test-ds")
+    rc, out, err = run_cmd([str(engine), "test-ds"])
     (RES / "hjc_c_selftest.txt").write_text(out + ("\n[stderr]\n" + err if err else ""), encoding="utf-8")
     passed = [l for l in out.splitlines() if l.startswith("[PASS]")]
     failed = [l for l in out.splitlines() if l.startswith("[FAIL]")]
     summary = [l for l in out.splitlines() if "自测汇总" in l or "ALL TESTS PASSED" in l]
-    log("$ src_c\\test_cm.exe -> rc=%d，PASS=%d，FAIL=%d" % (rc, len(passed), len(failed)))
+    log("$ %s test-ds -> rc=%d，PASS=%d，FAIL=%d" % (engine.name, rc, len(passed), len(failed)))
     for s in summary:
         log("  " + s)
     if rc != 0 or failed:
-        raise SystemExit("test_cm 自测失败")
+        raise SystemExit("rose_engine test-ds 自测失败")
     return {"rc": rc, "pass": len(passed), "fail": len(failed), "summary": summary}
 
 
@@ -281,12 +306,12 @@ def make_c_input(pred_csv: Path, out_csv: Path):
     return rows
 
 
-def verify_model(kind: str, metrics: dict, pred_csv: Path):
+def verify_model(engine: Path, kind: str, metrics: dict, pred_csv: Path):
     c_in = OUT / ("pred_%s_test_for_cm.csv" % kind)
     rows = make_c_input(pred_csv, c_in)
     cm_out = OUT / ("cm_test.csv" if kind == "deep" else "cm_test_traditional.csv")
     mis_out = OUT / ("misclassified.csv" if kind == "deep" else "misclassified_traditional.csv")
-    rc, out, err = run_cmd([str(SRC_C / "cm_from_csv.exe"), str(c_in), str(cm_out), str(mis_out), "0", "2"])
+    rc, out, err = run_cmd([str(engine), "cm-from-csv", str(c_in), str(cm_out), str(mis_out), "0", "2"])
     (RES / ("hjc_c_%s_run.txt" % kind)).write_text(out + ("\n[stderr]\n" + err if err else ""), encoding="utf-8")
     log("\n### 真实测试集 %s 特征：%d 张预测 -> C 程序 rc=%d" % (kind, len(rows), rc))
     for line in out.splitlines():
@@ -434,19 +459,31 @@ def np_ravel(axes):
 # --------------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--skip-build", action="store_true")
+    ap.add_argument("--engine", default=None,
+                    help="rose_engine 可执行文件路径；不填则先调用根目录 build.bat/build.sh(CMake) 构建")
     args = ap.parse_args()
     OUT.mkdir(exist_ok=True)
     RES.mkdir(exist_ok=True)
 
     log("# HJC 个人 Plan 执行记录（基础 C 模块 / 台账核算 / 误分看图）")
-    st = build_and_selftest(do_build=not args.skip_build)
+    if args.engine:
+        engine = Path(args.engine).resolve()
+        if not engine.exists():
+            raise SystemExit("找不到 --engine 指定的可执行文件：%s" % engine)
+        log("## 1. 使用已构建的 rose_engine：%s" % engine)
+    else:
+        build_engine()
+        engine = find_engine()
+        if engine is None:
+            raise SystemExit("构建完成但未找到 build/rose_engine(.exe)，请检查 CMake 输出目录")
+        log("## 1. CMake 构建产物：%s" % engine)
+    st = run_selftest(engine)
 
     led = ledger_2_1()
 
     metrics = json.loads((RES / "metrics.json").read_text(encoding="utf-8"))
-    res_deep = verify_model("deep", metrics, RES / "predictions_deep_test.csv")
-    res_trad = verify_model("traditional", metrics, RES / "predictions_traditional_test.csv")
+    res_deep = verify_model(engine, "deep", metrics, RES / "predictions_deep_test.csv")
+    res_trad = verify_model(engine, "traditional", metrics, RES / "predictions_traditional_test.csv")
     pairs_deep = confusable_pairs(res_deep["cm"], "deep")
     pairs_trad = confusable_pairs(res_trad["cm"], "traditional")
 
@@ -457,7 +494,7 @@ def main():
 
     all_ok = led["all_ok"] and res_deep["ok"] and res_trad["ok"] and res_deep["rc"] == 0 and res_trad["rc"] == 0
     log("\n## 4. 汇总")
-    log("  台账核算全部通过：%s；test_cm 自测通过：%s（%d 项）；C 混淆矩阵对拍（deep）：%s；C 混淆矩阵对拍（traditional）：%s"
+    log("  台账核算全部通过：%s；rose_engine test-ds 自测通过：%s（%d 项）；C 混淆矩阵对拍（deep）：%s；C 混淆矩阵对拍（traditional）：%s"
         % (led["all_ok"], st["fail"] == 0, st["pass"], res_deep["ok"], res_trad["ok"]))
     log("  deep：%d/%d = %.2f%%，误分 %d 张；traditional：%d/%d = %.2f%%，误分 %d 张"
         % (res_deep["correct"], res_deep["total"], res_deep["acc"], len(res_deep["mis"]),
@@ -491,9 +528,9 @@ def main():
         "|---|---|",
         "| `src_c/label_map.h` / `.c` | 类别编号 ↔ 中英文名、`label_from_en`（大小写不敏感、兼容 `Black Sport`、越界安全） |",
         "| `src_c/confusion_matrix.h` / `.c` | 5×5 混淆矩阵、准确率、误分导出、易混类筛选（零 malloc/零链表/纯数组） |",
-        "| `src_c/test_cm.c` | 自测：label_map 边界 + 5 张假样本手算比对 + 导出（`results/hjc_c_selftest.txt`） |",
-        "| `src_c/cm_from_csv.c` | 读逐图预测 CSV → 混淆矩阵/误分 CSV + 终端矩阵（`results/hjc_c_deep_run.txt`） |",
-        "| `src_c/build.bat` / `build.sh` | Windows（gcc 优先、无 gcc 退回 `python -m ziglang cc`）/ Linux 构建 |",
+        "| `src_c/test_cm.c` / `test_cm.h` | 自测实现（label_map 边界 + 5 张假样本手算比对 + `cm_add_sample` 原子失败 + 明细表满保护），由 `rose_engine test-ds` 调用（`results/hjc_c_selftest.txt`） |",
+        "| `src_c/cm_from_csv.c` / `cm_from_csv.h` | 读逐图预测 CSV → 混淆矩阵/误分 CSV + 终端矩阵，由 `rose_engine cm-from-csv` 调用（`results/hjc_c_deep_run.txt`） |",
+        "| `CMakeLists.txt` / `src_c/main.c` / `.github/workflows/ci.yml` | 根 CMake 统一编译 label_map + confusion_matrix 进 `rose_engine`；`test-ds` 子命令统一测试并纳入 CI |",
         "| `outputs/ledger_2_1.md` / `.csv` | 2.1 节核算表与发现（Black Sport、Precessed −13、Augmented 12,991） |",
         "| `outputs/split_manifest.csv` / `excluded_samples.csv` | 2,458 行划分清单 / 最终排除 0 行（仅表头） |",
         "| `outputs/cm_test.csv` | 深度特征测试集 C 程序混淆矩阵（与 `metrics.json` 逐格一致，%d/%d=%.2f%%） |" % (res_deep["correct"], deep_n, deep_acc),
@@ -507,16 +544,16 @@ def main():
         "",
         "## Windows“第一小白用户”验收卡点（P2 素材）",
         "",
-        "1. **没有 gcc / MinGW**：`Get-Command gcc, cl` 均无结果，只有 `git.exe`；`python -m ziglang cc` 可用（clang 22.1.8，"
-        "target `x86_64-unknown-windows-gnu`）。`src_c/build.bat` 先找 `gcc`，找不到自动回退 `python -m ziglang cc`，无需手工改脚本。",
-        "2. **bat 中文编码坑**：`build.bat` 第一版按 UTF-8 保存且含中文 `rem` 注释与 `chcp 65001`，在中文 Windows 的 cmd（默认 GBK）下"
-        "把多字节字符拆成命令，报“'两个' 不是内部或外部命令 / 'gcc' 不是内部或外部命令”。改为**纯 ASCII 的 bat** 后一次编译通过。",
-        "3. **控制台中文乱码**：`test_cm.exe` 直接 `printf` UTF-8 中文在 GBK 控制台会显示乱码；在 `main` 开头调用 "
+        "1. **没有 gcc / MinGW**：本机 `Get-Command gcc, cl` 均无结果，只有 `git.exe`；`python -m ziglang cc` 可用（clang 22.1.8，"
+        "target `x86_64-unknown-windows-gnu`）。现在统一由根 `CMakeLists.txt` 编译 `rose_engine`（CI 使用 GCC / MSVC），不再单独编译 `test_cm.exe`、`cm_from_csv.exe`。",
+        "2. **构建入口统一**：已删除 `src_c/build.bat` / `build.sh` 和 `--skip-build`；`label_map` / `confusion_matrix` 直接编入 `rose_engine`，"
+        "测试统一走 `rose_engine test-ds`，混淆矩阵导出走 `rose_engine cm-from-csv`，CI 同步执行 `test-ds`。",
+        "3. **控制台中文乱码**：`rose_engine` 子命令直接 `printf` UTF-8 中文在 GBK 控制台会显示乱码；在 `main` 开头调用 "
         "`SetConsoleOutputCP(65001)`（`#ifdef _WIN32`）解决，Linux 不受影响。",
         "4. **PowerShell 重定向二次转码**：`python ... | Out-File -Encoding UTF8` 会把 Python 的 UTF-8 字节按 GBK 误解码再存，日志出现“锛?/鍋?”；"
         "改用 `cmd /c \"set PYTHONIOENCODING=utf-8&& python -X utf8 ... > file 2>&1\"` 直接重定向，`results/hjc_c_*.txt` 为干净 UTF-8。",
-        "5. **路径问题**：数据集根目录含中文（`F:\\选题3-数据集`）只出现在 Python 代码里（`pathlib` 读取，正常）；bat 只处理 `src_c` 内相对文件名，"
-        "避免中文路径进 cmd。",
+        "5. **路径问题**：数据集根目录含中文（`F:\\选题3-数据集`）只出现在 Python 代码里（`pathlib` 读取，正常）；C 命令行程序统一由 `rose_engine` 接收输出路径参数，"
+        "相对路径与 UTF-8 中文路径均可正常工作。",
         "",
         "## D1–D10 打卡清单对照",
         "",
@@ -524,10 +561,10 @@ def main():
         "|---|---|---|---|",
         "| D1（12-28） | 装好 Git/Python/MinGW；克隆仓库、建分支 `feat/hjc-base-qa` | 已完成（后补） | Windows 11、Python 3.13.4、torch/torchvision 可用；本机无 gcc/MinGW，用 `python -m ziglang cc` 替代；项目已迁入团队仓库并建 `feat/hjc-base-qa`，合入 main 的 YB 划分与 PR #2 |",
         "| D2（12-29） | 用 `split_manifest.csv` 逐类核算 2.1 表，拍手算草稿照 | 程序核算完成，手写草稿照待拍 | `outputs/ledger_2_1.md`、`outputs/ledger_2_1.csv`、`outputs/split_manifest.csv`、`outputs/excluded_samples.csv`；5 类 + 合计等式全部通过 |",
-        "| D3（12-30） | 写 `label_map.h/.c` 与 `confusion_matrix.h/.c`，逐行中文注释 | 已完成 | `src_c/` 四个文件，零 malloc/零链表/纯数组 |",
-        "| D4（12-31） | 5 张假数据（对 4 错 1）手算 `cm[5][5]` 与程序比对 100% 一致 | 已完成 | `src_c/test_cm.c` 自测 40/40 通过；假数据 S0005 为 0 黑斑病→2 干叶，`4/5=80.00%`，25 格逐格一致；越界 -1/5/99 全拒绝 |",
-        "| D5（01-01） | 照 README 在 Windows 跑通 1 次单图预测并截图 | 单图命令已跑通，README 待补 | `python src/demo_single.py --sample S0184 --k 5` → `results/demo_S0184_deep_k5.log`（演示样本 S0184，深度 K=5 预测 0 黑斑病，与真实一致）；README 成稿后按 README 原样复跑并截图 |",
-        "| D6（01-04） | 填 3.3 节测试表（输入/预期/实际/通过） | 可复跑，数据就绪 | `src_c\\test_cm.exe` 40 项自测；`results/acceptance_tests.json`（堆/哈希表验收 A–E、等距、K>n、冲突链）；3.3 表已在报告中填写 |",
+        "| D3（12-30） | 写 `label_map.h/.c` 与 `confusion_matrix.h/.c`，逐行中文注释 | 已完成 | `src_c/` 四个文件，零 malloc/零链表/纯数组；`NUM_CLASSES`、`SAMPLE_ID_MAX` 统一取自 `common.h` |",
+        "| D4（12-31） | 5 张假数据（对 4 错 1）手算 `cm[5][5]` 与程序比对 100%% 一致 | 已完成 | `rose_engine test-ds` 自测 %d/%d 通过；假数据 S0005 为 0 黑斑病→2 干叶，`4/5=80.00%%`，25 格逐格一致；越界 -1/5/99 全拒绝，`cm_add_sample` 失败不脏矩阵 |" % (st["pass"], st["pass"] + st["fail"]),
+        "| D5（01-01） | 照 README 在 Windows 跑通 1 次单图预测并截图 | 已完成 | `python src/demo_single.py --sample S0184 --k 5` → `results/demo_S0184_deep_k5.log`（演示样本 S0184，深度 K=5 预测 0 黑斑病，与真实一致）；README 已补全 |",
+        "| D6（01-04） | 填 3.3 节测试表（输入/预期/实际/通过） | 可复跑，数据就绪 | `rose_engine test-ds` %d 项自测（CMake/CI 统一入口）；`results/acceptance_tests.json`（堆/哈希表验收 A–E、等距、K>n、冲突链）；3.3 表已在报告中填写 |" % st["pass"],
         "| D7（01-05） | 复查 `label_map` 越界与 `Black Sport` | 已完成 | `label_en(-1/5/99)=\"UNKNOWN\"`、`label_cn(-1/5/99)=\"未知\"`；`label_from_en(\"black sport\")=0`、`\"BLACK SPORT\"=0`；多余空格/`\"Rose\"`/空串/NULL 均返回 -1 |",
         "| D8（01-06） | 核验 `cm_test.csv`、`err_test.csv`；写 3～5 张误分原因 | 已完成 | `outputs/cm_test.csv` 与 `metrics.json` 逐格一致；行合计 %s=%d；对角线和 %d÷%d=%.2f%%；`outputs/err_test.csv` %d 行；`outputs/hjc_error_analysis.md` 分析 6 张代表 + 6 张拼图 `outputs/hjc_error_gallery.png` |" % (row_str, deep_n, diag_sum, deep_n, deep_acc, deep_mis_n),
         "| D9（01-07） | 找 LWF 模拟抽查 4 问 | 待口头演练 | 4 问参考答案（已换成组内真实数字）见下节 |",
@@ -557,10 +594,11 @@ def main():
         "",
         "```bat",
         "cd /d F:\\RoseLeafCourseDesign",
-        "src_c\\build.bat",
-        "src_c\\test_cm.exe",
+        "build.bat",
         "python -X utf8 src\\run_hjc_plan.py",
         "```",
+        "",
+        "Linux/macOS 对应执行 `./build.sh` 后再运行 `python -X utf8 src/run_hjc_plan.py`；也可用 `--engine <rose_engine 路径>` 指定已构建产物。",
     ]
     (OUT / "HJC_Plan执行记录.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     if not all_ok:

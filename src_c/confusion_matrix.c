@@ -2,12 +2,12 @@
 #include "confusion_matrix.h"
 #include <stdio.h>
 
-/* 把样本编号拷进定长字符数组，最多 SAMPLE_ID_LEN-1 个字符，结尾补 '\0' */
+/* 把样本编号拷进定长字符数组，最多 SAMPLE_ID_MAX-1 个字符，结尾补 '\0' */
 static void copy_id(char *dst, const char *src)
 {
     int i = 0;
     if (src != NULL) {
-        while (i < SAMPLE_ID_LEN - 1 && src[i] != '\0') {
+        while (i < SAMPLE_ID_MAX - 1 && src[i] != '\0') {
             dst[i] = src[i];
             i++;
         }
@@ -51,11 +51,16 @@ int cm_add(ConfusionMatrix *m, int true_id, int pred_id)
 int cm_add_sample(ConfusionMatrix *m, const char *sample_id, int true_id, int pred_id)
 {
     int idx;
-    if (m == NULL || cm_add(m, true_id, pred_id) != 0) {
+    /* 先完成全部检查，任何一项失败都直接返回，保证矩阵与计数保持不变 */
+    if (m == NULL || sample_id == NULL || m->sample_count >= MAX_SAMPLES) {
         return -1;
     }
-    if (sample_id == NULL || m->sample_count >= MAX_SAMPLES) {
-        return -1;                           /* 矩阵已累加，但明细无法登记 */
+    if (true_id < 0 || true_id >= NUM_CLASSES ||
+        pred_id < 0 || pred_id >= NUM_CLASSES) {
+        return -1;
+    }
+    if (cm_add(m, true_id, pred_id) != 0) {
+        return -1;                           /* 双重保护：cm_add 失败时尚未写入明细 */
     }
     idx = m->sample_count;
     copy_id(m->sample_ids[idx], sample_id);
@@ -141,7 +146,8 @@ int cm_save_csv(const ConfusionMatrix *m, const char *path)
     return 0;
 }
 
-/* 4b. 导出误分样本 CSV：只写 true_id != pred_id 的行（带中英文名） */
+/* 4b. 导出误分样本 CSV：只写 true_id != pred_id 的行（带中英文名）；
+ *     成功返回写入的误分张数 n（>=0），打不开文件返回 -1。 */
 int cm_save_misclassified_csv(const ConfusionMatrix *m, const char *path)
 {
     FILE *fp;

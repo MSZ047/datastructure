@@ -1,8 +1,8 @@
 # HJC 个人 Plan 执行记录（基础 C 模块 / 台账核算 / 误分看图）
-## 1. 跳过编译（复用已有 exe）与自测 test_cm.exe
-$ --skip-build：未重新编译；直接运行 src_c\test_cm.exe
-$ src_c\test_cm.exe -> rc=0，PASS=40，FAIL=0
-  ==== 自测汇总：40 / 40 通过 ====
+## 1. 使用已构建的 rose_engine：F:\RoseLeafCourseDesign\build\rose_engine.exe
+## 2. 统一测试：rose_engine test-ds
+$ rose_engine.exe test-ds -> rc=0，PASS=48，FAIL=0
+  ==== 自测汇总：48 / 48 通过 ====
   ALL TESTS PASSED
 
 ## 2. 2.1 样本清点核算表
@@ -83,7 +83,7 @@ Augmented 合计 12991 张（Train 增强 12500 张 + Test 491 张；Train 各�
   误分看图画廊 -> F:\RoseLeafCourseDesign\outputs\hjc_error_gallery.png（6 张：S0193, S0331, S0481, S1707, S2255, S2247）
 
 ## 4. 汇总
-  台账核算全部通过：True；test_cm 自测通过：True（40 项）；C 混淆矩阵对拍（deep）：True；C 混淆矩阵对拍（traditional）：True
+  台账核算全部通过：True；rose_engine test-ds 自测通过：True（48 项）；C 混淆矩阵对拍（deep）：True；C 混淆矩阵对拍（traditional）：True
   deep：453/493 = 91.89%，误分 40 张；traditional：415/493 = 84.18%，误分 78 张
   OVERALL: PASS
 
@@ -93,9 +93,9 @@ Augmented 合计 12991 张（Train 增强 12500 张 + Test 491 张；Train 各�
 |---|---|
 | `src_c/label_map.h` / `.c` | 类别编号 ↔ 中英文名、`label_from_en`（大小写不敏感、兼容 `Black Sport`、越界安全） |
 | `src_c/confusion_matrix.h` / `.c` | 5×5 混淆矩阵、准确率、误分导出、易混类筛选（零 malloc/零链表/纯数组） |
-| `src_c/test_cm.c` | 自测：label_map 边界 + 5 张假样本手算比对 + 导出（`results/hjc_c_selftest.txt`） |
-| `src_c/cm_from_csv.c` | 读逐图预测 CSV → 混淆矩阵/误分 CSV + 终端矩阵（`results/hjc_c_deep_run.txt`） |
-| `src_c/build.bat` / `build.sh` | Windows（gcc 优先、无 gcc 退回 `python -m ziglang cc`）/ Linux 构建 |
+| `src_c/test_cm.c` / `test_cm.h` | 自测实现（label_map 边界 + 5 张假样本手算比对 + `cm_add_sample` 原子失败 + 明细表满保护），由 `rose_engine test-ds` 调用（`results/hjc_c_selftest.txt`） |
+| `src_c/cm_from_csv.c` / `cm_from_csv.h` | 读逐图预测 CSV → 混淆矩阵/误分 CSV + 终端矩阵，由 `rose_engine cm-from-csv` 调用（`results/hjc_c_deep_run.txt`） |
+| `CMakeLists.txt` / `src_c/main.c` / `.github/workflows/ci.yml` | 根 CMake 统一编译 label_map + confusion_matrix 进 `rose_engine`；`test-ds` 子命令统一测试并纳入 CI |
 | `outputs/ledger_2_1.md` / `.csv` | 2.1 节核算表与发现（Black Sport、Precessed −13、Augmented 12,991） |
 | `outputs/split_manifest.csv` / `excluded_samples.csv` | 2,458 行划分清单 / 最终排除 0 行（仅表头） |
 | `outputs/cm_test.csv` | 深度特征测试集 C 程序混淆矩阵（与 `metrics.json` 逐格一致，453/493=91.89%） |
@@ -109,11 +109,11 @@ Augmented 合计 12991 张（Train 增强 12500 张 + Test 491 张；Train 各�
 
 ## Windows“第一小白用户”验收卡点（P2 素材）
 
-1. **没有 gcc / MinGW**：`Get-Command gcc, cl` 均无结果，只有 `git.exe`；`python -m ziglang cc` 可用（clang 22.1.8，target `x86_64-unknown-windows-gnu`）。`src_c/build.bat` 先找 `gcc`，找不到自动回退 `python -m ziglang cc`，无需手工改脚本。
-2. **bat 中文编码坑**：`build.bat` 第一版按 UTF-8 保存且含中文 `rem` 注释与 `chcp 65001`，在中文 Windows 的 cmd（默认 GBK）下把多字节字符拆成命令，报“'两个' 不是内部或外部命令 / 'gcc' 不是内部或外部命令”。改为**纯 ASCII 的 bat** 后一次编译通过。
-3. **控制台中文乱码**：`test_cm.exe` 直接 `printf` UTF-8 中文在 GBK 控制台会显示乱码；在 `main` 开头调用 `SetConsoleOutputCP(65001)`（`#ifdef _WIN32`）解决，Linux 不受影响。
+1. **没有 gcc / MinGW**：本机 `Get-Command gcc, cl` 均无结果，只有 `git.exe`；`python -m ziglang cc` 可用（clang 22.1.8，target `x86_64-unknown-windows-gnu`）。现在统一由根 `CMakeLists.txt` 编译 `rose_engine`（CI 使用 GCC / MSVC），不再单独编译 `test_cm.exe`、`cm_from_csv.exe`。
+2. **构建入口统一**：已删除 `src_c/build.bat` / `build.sh` 和 `--skip-build`；`label_map` / `confusion_matrix` 直接编入 `rose_engine`，测试统一走 `rose_engine test-ds`，混淆矩阵导出走 `rose_engine cm-from-csv`，CI 同步执行 `test-ds`。
+3. **控制台中文乱码**：`rose_engine` 子命令直接 `printf` UTF-8 中文在 GBK 控制台会显示乱码；在 `main` 开头调用 `SetConsoleOutputCP(65001)`（`#ifdef _WIN32`）解决，Linux 不受影响。
 4. **PowerShell 重定向二次转码**：`python ... | Out-File -Encoding UTF8` 会把 Python 的 UTF-8 字节按 GBK 误解码再存，日志出现“锛?/鍋?”；改用 `cmd /c "set PYTHONIOENCODING=utf-8&& python -X utf8 ... > file 2>&1"` 直接重定向，`results/hjc_c_*.txt` 为干净 UTF-8。
-5. **路径问题**：数据集根目录含中文（`F:\选题3-数据集`）只出现在 Python 代码里（`pathlib` 读取，正常）；bat 只处理 `src_c` 内相对文件名，避免中文路径进 cmd。
+5. **路径问题**：数据集根目录含中文（`F:\选题3-数据集`）只出现在 Python 代码里（`pathlib` 读取，正常）；C 命令行程序统一由 `rose_engine` 接收输出路径参数，相对路径与 UTF-8 中文路径均可正常工作。
 
 ## D1–D10 打卡清单对照
 
@@ -121,10 +121,10 @@ Augmented 合计 12991 张（Train 增强 12500 张 + Test 491 张；Train 各�
 |---|---|---|---|
 | D1（12-28） | 装好 Git/Python/MinGW；克隆仓库、建分支 `feat/hjc-base-qa` | 已完成（后补） | Windows 11、Python 3.13.4、torch/torchvision 可用；本机无 gcc/MinGW，用 `python -m ziglang cc` 替代；项目已迁入团队仓库并建 `feat/hjc-base-qa`，合入 main 的 YB 划分与 PR #2 |
 | D2（12-29） | 用 `split_manifest.csv` 逐类核算 2.1 表，拍手算草稿照 | 程序核算完成，手写草稿照待拍 | `outputs/ledger_2_1.md`、`outputs/ledger_2_1.csv`、`outputs/split_manifest.csv`、`outputs/excluded_samples.csv`；5 类 + 合计等式全部通过 |
-| D3（12-30） | 写 `label_map.h/.c` 与 `confusion_matrix.h/.c`，逐行中文注释 | 已完成 | `src_c/` 四个文件，零 malloc/零链表/纯数组 |
-| D4（12-31） | 5 张假数据（对 4 错 1）手算 `cm[5][5]` 与程序比对 100% 一致 | 已完成 | `src_c/test_cm.c` 自测 40/40 通过；假数据 S0005 为 0 黑斑病→2 干叶，`4/5=80.00%`，25 格逐格一致；越界 -1/5/99 全拒绝 |
-| D5（01-01） | 照 README 在 Windows 跑通 1 次单图预测并截图 | 单图命令已跑通，README 待补 | `python src/demo_single.py --sample S0184 --k 5` → `results/demo_S0184_deep_k5.log`（演示样本 S0184，深度 K=5 预测 0 黑斑病，与真实一致）；README 成稿后按 README 原样复跑并截图 |
-| D6（01-04） | 填 3.3 节测试表（输入/预期/实际/通过） | 可复跑，数据就绪 | `src_c\test_cm.exe` 40 项自测；`results/acceptance_tests.json`（堆/哈希表验收 A–E、等距、K>n、冲突链）；3.3 表已在报告中填写 |
+| D3（12-30） | 写 `label_map.h/.c` 与 `confusion_matrix.h/.c`，逐行中文注释 | 已完成 | `src_c/` 四个文件，零 malloc/零链表/纯数组；`NUM_CLASSES`、`SAMPLE_ID_MAX` 统一取自 `common.h` |
+| D4（12-31） | 5 张假数据（对 4 错 1）手算 `cm[5][5]` 与程序比对 100% 一致 | 已完成 | `rose_engine test-ds` 自测 48/48 通过；假数据 S0005 为 0 黑斑病→2 干叶，`4/5=80.00%`，25 格逐格一致；越界 -1/5/99 全拒绝，`cm_add_sample` 失败不脏矩阵 |
+| D5（01-01） | 照 README 在 Windows 跑通 1 次单图预测并截图 | 已完成 | `python src/demo_single.py --sample S0184 --k 5` → `results/demo_S0184_deep_k5.log`（演示样本 S0184，深度 K=5 预测 0 黑斑病，与真实一致）；README 已补全 |
+| D6（01-04） | 填 3.3 节测试表（输入/预期/实际/通过） | 可复跑，数据就绪 | `rose_engine test-ds` 48 项自测（CMake/CI 统一入口）；`results/acceptance_tests.json`（堆/哈希表验收 A–E、等距、K>n、冲突链）；3.3 表已在报告中填写 |
 | D7（01-05） | 复查 `label_map` 越界与 `Black Sport` | 已完成 | `label_en(-1/5/99)="UNKNOWN"`、`label_cn(-1/5/99)="未知"`；`label_from_en("black sport")=0`、`"BLACK SPORT"=0`；多余空格/`"Rose"`/空串/NULL 均返回 -1 |
 | D8（01-06） | 核验 `cm_test.csv`、`err_test.csv`；写 3～5 张误分原因 | 已完成 | `outputs/cm_test.csv` 与 `metrics.json` 逐格一致；行合计 69/63/142/134/85=493；对角线和 453÷493=91.89%；`outputs/err_test.csv` 40 行；`outputs/hjc_error_analysis.md` 分析 6 张代表 + 6 张拼图 `outputs/hjc_error_gallery.png` |
 | D9（01-07） | 找 LWF 模拟抽查 4 问 | 待口头演练 | 4 问参考答案（已换成组内真实数字）见下节 |
@@ -141,7 +141,8 @@ Augmented 合计 12991 张（Train 增强 12500 张 + Test 491 张；Train 各�
 
 ```bat
 cd /d F:\RoseLeafCourseDesign
-src_c\build.bat
-src_c\test_cm.exe
+build.bat
 python -X utf8 src\run_hjc_plan.py
 ```
+
+Linux/macOS 对应执行 `./build.sh` 后再运行 `python -X utf8 src/run_hjc_plan.py`；也可用 `--engine <rose_engine 路径>` 指定已构建产物。

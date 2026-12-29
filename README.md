@@ -22,6 +22,7 @@
 
 - Windows 11 或 Linux；Python 3.13（3.10+ 应可用）
 - C11 编译器：`gcc` / `clang`，或 `ziglang`（`python -m ziglang cc`，Windows 无 MinGW 时自动回退）
+- CMake ≥ 3.16（根 `CMakeLists.txt` 统一构建 `rose_engine` 与 `test-ds` / `cm-from-csv` 子命令）
 - 安装依赖：
 
 ```bash
@@ -39,19 +40,17 @@ python native/build.py
 # ROSE_CC=clang python native/build.py
 ```
 
-HJC 的 `label_map` / `confusion_matrix` 两个基础 C 模块（Windows）：
-
-```bat
-src_c\build.bat
-src_c\test_cm.exe
-```
-
-Linux 下等价编译命令：
+HJC 的 `label_map` / `confusion_matrix` 两个基础 C 模块已直接编入根 CMake 目标 `rose_engine`（与 `common.h` 共用 `NUM_CLASSES`、`SAMPLE_ID_MAX` 等常量），不再单独编译 `test_cm.exe` / `cm_from_csv.exe`：
 
 ```bash
-gcc -std=c11 -O2 -Wall -Wextra -o src_c/test_cm src_c/test_cm.c src_c/confusion_matrix.c src_c/label_map.c
-gcc -std=c11 -O2 -Wall -Wextra -o src_c/cm_from_csv src_c/cm_from_csv.c src_c/confusion_matrix.c src_c/label_map.c
+./build.sh                    # Linux/macOS 用根 build.sh；Windows 用根 build.bat
+./build/rose_engine test-ds  # 统一数据结构测试（label_map 边界 + 5 张假样本手算 + cm_add_sample 原子失败等）
+./build/rose_engine cm-from-csv outputs/pred_deep_test_for_cm.csv outputs/cm_test.csv outputs/misclassified.csv 0 2
 ```
+
+- `test-ds` 通过返回 0、失败返回 1；本组 `test_cm.c` 的 48 项检查全部通过。
+- CI（`.github/workflows/ci.yml`）在 Release 与 ASan+UBSan 构建后均执行 `rose_engine test-ds`。
+- Windows 下可执行文件为 `build\rose_engine.exe`（或 `build\Release\rose_engine.exe`）。
 
 ## 数据准备
 
@@ -106,10 +105,11 @@ python -X utf8 src/build_report.py        # → report/玫瑰花叶病虫害检�
 
 HJC 个人部分（台账、C 混淆矩阵对拍、误分分析与画廊）：
 
-```bat
-python -X utf8 src\run_hjc_plan.py
-:: 已编译 C 模块时可跳过编译：
-python -X utf8 src\run_hjc_plan.py --skip-build
+```bash
+./build.sh                                  # 或 Windows 的 build.bat：先由 CMake 构建 rose_engine
+python -X utf8 src/run_hjc_plan.py          # 调 rose_engine test-ds 与 cm-from-csv
+# 若已用 CMake 构建好 rose_engine，也可显式指定产物（不重新构建）：
+python -X utf8 src/run_hjc_plan.py --engine build/rose_engine.exe
 ```
 
 ## 目录与关键文件
@@ -123,7 +123,8 @@ python -X utf8 src\run_hjc_plan.py --skip-build
 | `src/run_pipeline.py` / `src/run_experiments.py` | 主实验与结构对照实验 |
 | `src/check_acceptance.py` | 自测与验收（堆边界、堆不变式、哈希冲突、C vs Python 对拍等） |
 | `src/demo_single.py` | 单图逐步跟踪演示 |
-| `src/run_hjc_plan.py`、`src_c/` | HJC 的实验室账、C 混淆矩阵模块、误分导出 |
+| `src/run_hjc_plan.py`、`src_c/` | HJC 的实验室账、C 混淆矩阵模块、`rose_engine test-ds` / `cm-from-csv` 子命令、误分导出 |
+| `CMakeLists.txt`、`.github/workflows/ci.yml` | 统一构建 `rose_engine` 并在 CI 运行 `test-ds`（含 ASan+UBSan） |
 | `src/make_figures.py` / `build_report.py` / `report_content_*.py` | 插图与报告生成（模板 `report/template/report_template.docx`） |
 | `data/split.csv`、`data/features_*.npz` | 稳定编号划分清单与特征矩阵（样本行号与 `split.csv` 一一对应） |
 | `artifacts/split_manifest.csv` | 团队统一划分清单（YB，来自 `main` 的 PR #2） |

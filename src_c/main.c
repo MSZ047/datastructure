@@ -7,12 +7,16 @@
 #endif
 
 #include "common.h"
+#include "test_cm.h"
+#include "cm_from_csv.h"
 
 static void print_usage(void) {
     puts("rose_engine (C11 core scaffold v0.1)");
     puts("Usage: rose_engine <subcommand> [options]");
+    puts("Subcommands:");
+    puts("  test-ds        数据结构单测（label_map + confusion_matrix 自测）");
+    puts("  cm-from-csv    <predictions.csv> <cm_out.csv> <misclassified_out.csv> [true_id pred_id]");
     puts("Planned subcommands:");
-    puts("  test-ds        数据结构单测");
     puts("  test-ae        任务书 A-E 手算验收");
     puts("  verify-equiv   Full Sort vs Max-Heap 等价性核验");
     puts("  select-k       验证集选 K");
@@ -35,6 +39,13 @@ int main(int argc, char **argv) {
     if (argc < 2 || strcmp(argv[1], "--help") == 0 || strcmp(argv[1], "-h") == 0) {
         print_usage();
         return 0;
+    }
+
+    if (strcmp(argv[1], "test-ds") == 0) {
+        return rose_selftest_run();
+    }
+    if (strcmp(argv[1], "cm-from-csv") == 0) {
+        return rose_cm_from_csv_run(argc - 1, argv + 1);
     }
 
     fprintf(stderr, "Subcommand '%s' is not implemented yet (D1 scaffold).\n", argv[1]);

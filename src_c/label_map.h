@@ -3,7 +3,7 @@
 #ifndef LABEL_MAP_H
 #define LABEL_MAP_H
 
-#define NUM_CLASSES 5
+#include "common.h"             /* NUM_CLASSES = 5，类别数与全工程共用 */
 
 /* 编号 -> 英文名；id 不在 0..4 时返回 "UNKNOWN" */
 const char *label_en(int id);

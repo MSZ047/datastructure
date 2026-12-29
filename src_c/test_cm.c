@@ -1,16 +1,15 @@
-/* test_cm.c —— HJC Plan 自测程序（不依赖任何第三方库）
+/* test_cm.c —— HJC 模块自测实现（不依赖任何第三方库，由 rose_engine test-ds 调用）
  * 1) 检查 label_map 的越界保护（-1 / 5 / 99）与 "Black Sport" 拼写兼容；
  * 2) 用 5 张假样本（对 4 张、错 1 张：S0005 真实 0 黑斑病 -> 预测 2 干叶）
  *    先给出人工手算的 5×5 矩阵，再调用 confusion_matrix 比对，必须 100% 一致；
- * 3) 验证越界累加被拒绝、空矩阵准确率为 0、误分导出与易混类筛选打印。
- * 编译运行见 build.bat / build.sh。全部通过时退出码为 0。 */
+ * 3) 验证越界累加被拒绝、cm_add_sample 失败不改变矩阵、明细表满后不脏矩阵、
+ *    空矩阵准确率为 0、误分导出与易混类筛选打印。
+ * 入口：统一由 src_c/main.c 的 `rose_engine test-ds` 子命令调用，全部通过返回 0。 */
+#include "test_cm.h"
 #include "label_map.h"
 #include "confusion_matrix.h"
 #include <stdio.h>
 #include <string.h>
-#ifdef _WIN32
-#include <windows.h>
-#endif
 
 static int g_pass = 0;
 static int g_total = 0;
@@ -117,6 +116,34 @@ static void test_confusion_matrix(void)
     check(cm_add(&m, -1, -1) == -1, "cm_add(-1, -1) 返回 -1");
     check(m.total == 5 && cm_equals(&m, expect), "非法累加后 total 仍为 5，矩阵未变");
 
+    printf("---- cm_add_sample 失败必须原子：矩阵、total、sample_count 均不变 ----\n");
+    check(cm_add_sample(&m, NULL, 0, 2) == -1, "cm_add_sample(NULL 编号) 返回 -1");
+    check(m.total == 5 && m.sample_count == 5 && cm_equals(&m, expect),
+          "编号为 NULL 后 total=5、sample_count=5、矩阵未变");
+    check(cm_add_sample(&m, "S0006", -1, 2) == -1, "cm_add_sample(true=-1) 返回 -1");
+    check(cm_add_sample(&m, "S0006", 0, 5) == -1, "cm_add_sample(pred=5) 返回 -1");
+    check(m.total == 5 && m.sample_count == 5 && cm_equals(&m, expect),
+          "非法类别登记失败后 total=5、sample_count=5、矩阵未变");
+
+    printf("---- 明细表满 MAX_SAMPLES 后第 MAX_SAMPLES+1 张被拒绝且不脏矩阵 ----\n");
+    {
+        static ConfusionMatrix full;
+        int j;
+        cm_init(&full);
+        for (j = 0; j < MAX_SAMPLES; j++) {
+            if (cm_add_sample(&full, "SFULL", 0, 0) != 0) {
+                break;
+            }
+        }
+        check(j == MAX_SAMPLES && full.total == MAX_SAMPLES && full.sample_count == MAX_SAMPLES,
+              "填满 MAX_SAMPLES 条明细成功");
+        check(cm_add_sample(&full, "SOVER", 0, 2) == -1,
+              "第 MAX_SAMPLES+1 条 cm_add_sample 返回 -1");
+        check(full.total == MAX_SAMPLES && full.sample_count == MAX_SAMPLES &&
+              full.cm[0][0] == MAX_SAMPLES && full.cm[0][2] == 0,
+              "超容量失败后 total/sample_count/矩阵均未被污染");
+    }
+
     printf("---- 空矩阵边界 ----\n");
     cm_init(&empty);
     check(cm_accuracy(&empty) == 0.0, "空矩阵准确率为 0.0（不发生除零）");
@@ -132,11 +159,10 @@ static void test_confusion_matrix(void)
     check(saved == 1, "cm_save_misclassified_csv 写出 1 行（S0005）");
 }
 
-int main(void)
+int rose_selftest_run(void)
 {
-#ifdef _WIN32
-    SetConsoleOutputCP(65001);               /* Windows 控制台按 UTF-8 显示中文 */
-#endif
+    g_pass = 0;
+    g_total = 0;
     test_label_map();
     test_confusion_matrix();
     printf("\n==== 自测汇总：%d / %d 通过 ====\n", g_pass, g_total);

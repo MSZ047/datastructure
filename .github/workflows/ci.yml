@@ -15,10 +15,14 @@ jobs:
         run: ./build.sh
       - name: Smoke test
         run: ./build/rose_engine --version
+      - name: Unified data-structure tests (test-ds)
+        run: ./build/rose_engine test-ds
       - name: Configure & Build (ASan + UBSan)
         run: ./build.sh --debug
       - name: Smoke test (ASan + UBSan)
         run: ./build-debug/rose_engine --version
+      - name: Unified data-structure tests (ASan + UBSan)
+        run: ./build-debug/rose_engine test-ds
 
   build-windows:
     runs-on: windows-latest
@@ -35,4 +39,12 @@ jobs:
             ./build/Release/rose_engine.exe --version
           } else {
             ./build/rose_engine.exe --version
+          }
+      - name: Unified data-structure tests (test-ds)
+        shell: pwsh
+        run: |
+          if (Test-Path build/Release/rose_engine.exe) {
+            ./build/Release/rose_engine.exe test-ds
+          } else {
+            ./build/rose_engine.exe test-ds
           }

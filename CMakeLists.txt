@@ -10,6 +10,10 @@ option(ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer
 # Collect core C11 source files (add new modules here as teammates land PRs)
 set(ROSE_ENGINE_SOURCES
     src_c/main.c
+    src_c/label_map.c
+    src_c/confusion_matrix.c
+    src_c/test_cm.c
+    src_c/cm_from_csv.c
 )
 
 add_executable(rose_engine ${ROSE_ENGINE_SOURCES})
@@ -23,6 +27,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     endif()
 elseif(MSVC)
     target_compile_options(rose_engine PRIVATE /W4 /utf-8)
+    target_compile_definitions(rose_engine PRIVATE _CRT_SECURE_NO_WARNINGS)
 endif()
 
 if(NOT WIN32)

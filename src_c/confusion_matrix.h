@@ -4,17 +4,17 @@
 #ifndef CONFUSION_MATRIX_H
 #define CONFUSION_MATRIX_H
 
-#include "label_map.h"          /* NUM_CLASSES = 5 */
+#include "common.h"             /* NUM_CLASSES = 5，SAMPLE_ID_MAX = 24 */
+#include "label_map.h"
 
-#define MAX_SAMPLES      1024   /* 单次统计最多登记的样本数（测试集 491 张，留足余量） */
+#define MAX_SAMPLES      1024   /* 单次统计最多登记的样本数（当前测试集 493 张，留足余量） */
 #define MAX_MISCLASSIFIED 512   /* 合理上限：误分数不可能超过样本数 */
-#define SAMPLE_ID_LEN     32    /* "S0036" 等编号的最大长度（含结尾 '\0'） */
 
 typedef struct {
     int cm[NUM_CLASSES][NUM_CLASSES];        /* 5×5 计数表 */
     int total;                               /* 合法累加的总张数 = 25 格之和 */
     int sample_count;                        /* 已登记明细的样本数 */
-    char sample_ids[MAX_SAMPLES][SAMPLE_ID_LEN]; /* 逐张编号，供筛选打印/导出误分 */
+    char sample_ids[MAX_SAMPLES][SAMPLE_ID_MAX]; /* 逐张编号，供筛选打印/导出误分 */
     unsigned char true_ids[MAX_SAMPLES];     /* 逐张真实编号 0..4 */
     unsigned char pred_ids[MAX_SAMPLES];     /* 逐张预测编号 0..4 */
 } ConfusionMatrix;
@@ -26,8 +26,9 @@ void cm_init(ConfusionMatrix *m);
  *    返回 0 表示成功，-1 表示越界（矩阵与 total 均不改变）。 */
 int cm_add(ConfusionMatrix *m, int true_id, int pred_id);
 
-/* 登记一张样本（编号 + 真实/预测）：内部调用 cm_add 并保存明细，
- * 供误分导出、按类对筛选与逐样本核对使用；越界或已满返回 -1。 */
+/* 登记一张样本（编号 + 真实/预测）：先检查 sample_id、类别是否合法、明细表是否已满，
+ * 全部通过后才调用 cm_add 并保存明细，供误分导出、按类对筛选与逐样本核对使用；
+ * 任何检查失败均返回 -1，且矩阵、total、sample_count 均不改变（原子失败）。 */
 int cm_add_sample(ConfusionMatrix *m, const char *sample_id, int true_id, int pred_id);
 
 /* 3. 统计：对角线之和（正确数）、总张数、准确率（百分数，total=0 时返回 0.0） */
@@ -35,8 +36,9 @@ int cm_correct(const ConfusionMatrix *m);
 int cm_total(const ConfusionMatrix *m);
 double cm_accuracy(const ConfusionMatrix *m);
 
-/* 4. 导出：cm_save_csv() 把 0..4 行列（加行/列合计）写入 CSV；
- *    cm_save_misclassified_csv() 把判错的样本导出为 CSV。成功返回 0，失败 -1。 */
+/* 4. 导出：
+ *    cm_save_csv() 把 0..4 行列（加行/列合计）写入 CSV；成功返回 0，失败 -1。
+ *    cm_save_misclassified_csv() 把判错的样本导出为 CSV；成功返回写入的误分张数 n（≥0），失败 -1。 */
 int cm_save_csv(const ConfusionMatrix *m, const char *path);
 int cm_save_misclassified_csv(const ConfusionMatrix *m, const char *path);
 int cm_misclassified_count(const ConfusionMatrix *m);
