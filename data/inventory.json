@@ -1,0 +1,149 @@
+{
+  "dataset": "Rose Leaf Disease Dataset（Kaggle 原图）",
+  "synthetic": false,
+  "synthetic_note": "",
+  "raw_dir": "data\\real",
+  "source_layout": [
+    {
+      "dir": "Original_Rose_leaf_Disease_Dataset/Test/Black Sport",
+      "label": 0,
+      "count": 67
+    },
+    {
+      "dir": "Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew",
+      "label": 1,
+      "count": 64
+    },
+    {
+      "dir": "Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf",
+      "label": 2,
+      "count": 141
+    },
+    {
+      "dir": "Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf",
+      "label": 3,
+      "count": 134
+    },
+    {
+      "dir": "Original_Rose_leaf_Disease_Dataset/Test/Insect Hole",
+      "label": 4,
+      "count": 85
+    },
+    {
+      "dir": "Original_Rose_leaf_Disease_Dataset/Train/Black Spot",
+      "label": 0,
+      "count": 268
+    },
+    {
+      "dir": "Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew",
+      "label": 1,
+      "count": 252
+    },
+    {
+      "dir": "Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf",
+      "label": 2,
+      "count": 571
+    },
+    {
+      "dir": "Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf",
+      "label": 3,
+      "count": 534
+    },
+    {
+      "dir": "Original_Rose_leaf_Disease_Dataset/Train/Insect Hole",
+      "label": 4,
+      "count": 342
+    }
+  ],
+  "prepared_at": "2026-12-28 15:26:36",
+  "split_seed": 42,
+  "split_ratios": {
+    "train": 0.7,
+    "val": 0.1,
+    "test": 0.2
+  },
+  "near_dup_threshold": 1,
+  "dedup_mode": "md5 精确去重 + dHash 汉明距离<=1 近重复检查",
+  "split_rule": "按类别分层：每类按相对路径排序后以 random.Random(42).shuffle 洗牌；test=round(0.2n)，val=round(0.1n)，其余为 train。原始目录自带的 Train/Test 划分不作为本课程划分，合并全部原图后重新按 7:1:2 划分。",
+  "stats": [
+    {
+      "id": 0,
+      "en": "Black Spot",
+      "zh": "黑斑病",
+      "received": 335,
+      "excluded": 0,
+      "kept": 335,
+      "train": 234,
+      "val": 34,
+      "test": 67
+    },
+    {
+      "id": 1,
+      "en": "Downy Mildew",
+      "zh": "霜霉病",
+      "received": 316,
+      "excluded": 0,
+      "kept": 316,
+      "train": 221,
+      "val": 32,
+      "test": 63
+    },
+    {
+      "id": 2,
+      "en": "Dry Leaf",
+      "zh": "干叶",
+      "received": 712,
+      "excluded": 0,
+      "kept": 712,
+      "train": 499,
+      "val": 71,
+      "test": 142
+    },
+    {
+      "id": 3,
+      "en": "Healthy Leaf",
+      "zh": "健康叶",
+      "received": 668,
+      "excluded": 0,
+      "kept": 668,
+      "train": 467,
+      "val": 67,
+      "test": 134
+    },
+    {
+      "id": 4,
+      "en": "Insect Hole",
+      "zh": "虫孔",
+      "received": 427,
+      "excluded": 0,
+      "kept": 427,
+      "train": 299,
+      "val": 43,
+      "test": 85
+    }
+  ],
+  "totals": {
+    "received": 2458,
+    "excluded": 0,
+    "kept": 2458,
+    "train": 1720,
+    "val": 247,
+    "test": 491
+  },
+  "anomalies": {
+    "unresolved_dirs": [],
+    "unresolved_files": [],
+    "corrupted": [],
+    "duplicates": [],
+    "label_conflicts": []
+  },
+  "anomaly_counts": {
+    "unresolved_dirs": 0,
+    "unresolved_files": 0,
+    "corrupted": 0,
+    "duplicates": 0,
+    "label_conflicts": 0
+  },
+  "augmentation": "未使用图像增强；增强训练集（Augmented_Train_Rose_Leaf_Dataset，12,991 张）未纳入，仅使用 Original 原图。",
+  "elapsed_sec": 66.52
+}

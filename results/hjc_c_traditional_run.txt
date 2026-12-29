@@ -1,0 +1,15 @@
+[cm_from_csv] 输入 F:\RoseLeafCourseDesign\outputs\pred_traditional_test_for_cm.csv：合法 491 行，非法/越界 0 行
+
+真实\预测 | 0 Black Spot  | 1 Downy Mildew | 2 Dry Leaf    | 3 Healthy Leaf | 4 Insect Hole | 行合计
+0 黑斑病 |          56 |           4 |           0 |           7 |           0 |     67
+1 霜霉病 |           5 |          56 |           1 |           1 |           0 |     63
+2 干叶    |           0 |           0 |         142 |           0 |           0 |    142
+3 健康叶 |          10 |           1 |           0 |         105 |          18 |    134
+4 虫孔    |           0 |           0 |           0 |          25 |          60 |     85
+
+正确数（对角线之和）= 419，总张数 = 491，准确率 = 85.34%（误分 72 张）
+[导出] 混淆矩阵 -> F:\RoseLeafCourseDesign\outputs\cm_test_traditional.csv
+[导出] 误分清单 -> F:\RoseLeafCourseDesign\outputs\misclassified_traditional.csv（72 行）
+[筛选] true=0(黑斑病) -> pred=2(干叶)：
+[筛选] 共 0 张（2 格计数=0）
+[cm_from_csv] 完成：正确 419 / 总数 491 = 85.34%

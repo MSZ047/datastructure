@@ -1,0 +1,355 @@
+{
+  "generated_at": "2026-12-29 10:23:50",
+  "core_library": "C11 native/rose_core.c（ctypes 调用）",
+  "acceptance_sample": {
+    "name": "任务书验收样例 A-E（查询原点）",
+    "passed": true,
+    "K3_neighbors": [
+      [
+        1.0,
+        "C"
+      ],
+      [
+        1.0,
+        "D"
+      ],
+      [
+        2.0,
+        "B"
+      ]
+    ],
+    "K3_votes": [
+      0,
+      2,
+      0,
+      1,
+      0
+    ],
+    "K3_pred": 1,
+    "K3_pred_zh": "霜霉病",
+    "K3_stats": {
+      "comparisons": 6,
+      "swaps": 1,
+      "replacements": 1
+    },
+    "K1_neighbors": [
+      [
+        1.0,
+        "C"
+      ]
+    ],
+    "K1_pred": 3,
+    "K1_pred_zh": "健康叶",
+    "E_step": {
+      "sample": "E",
+      "feature": [
+        2,
+        0
+      ],
+      "label": 0,
+      "dist": 2.0,
+      "heap_before_levels": [
+        [
+          [
+            2.0,
+            "B"
+          ]
+        ],
+        [
+          [
+            1.0,
+            "D"
+          ],
+          [
+            1.0,
+            "C"
+          ]
+        ]
+      ],
+      "root_before": [
+        2.0,
+        "B"
+      ],
+      "accepted": false,
+      "heap_after_levels": [
+        [
+          [
+            2.0,
+            "B"
+          ]
+        ],
+        [
+          [
+            1.0,
+            "D"
+          ],
+          [
+            1.0,
+            "C"
+          ]
+        ]
+      ],
+      "heap_after_sorted": [
+        [
+          1.0,
+          "C"
+        ],
+        [
+          1.0,
+          "D"
+        ],
+        [
+          2.0,
+          "B"
+        ]
+      ],
+      "len_after": 3,
+      "comparisons": 6,
+      "swaps": 1,
+      "replacements": 1,
+      "heap_ok": true
+    },
+    "explain_E": "E 与堆顶 B 距离同为 2；按 (距离,编号) 比较，编号 E>B 更差，E 不优于堆顶，因此不替换、直接丢弃。"
+  },
+  "heap_edges": {
+    "tie_smaller_id": {
+      "passed": true,
+      "result": [
+        [
+          0.5,
+          "D"
+        ],
+        [
+          1.0,
+          "A"
+        ]
+      ],
+      "reason": "容量 2，三个等距键中保留编号较小的 A、B；随后 D(0.5) 替换更差的 B"
+    },
+    "k_too_large": {
+      "passed": true,
+      "exception": "ValueError（K=3 > n=2，C 端返回 -1）"
+    },
+    "k_equals_n": {
+      "passed": true,
+      "result": [
+        [
+          1.0,
+          "B"
+        ],
+        [
+          2.0,
+          "C"
+        ],
+        [
+          3.0,
+          "A"
+        ]
+      ]
+    },
+    "invalid_k_zero": {
+      "passed": true
+    },
+    "random_differential_c_heap_vs_sort": {
+      "passed": true,
+      "cases": 500,
+      "mismatch_c": 0,
+      "mismatch_python_ref": 0,
+      "note": "C 堆筛选、C 归并排序、Python 参考排序三方逐例一致"
+    },
+    "reference_heap_invariant": {
+      "passed": true,
+      "cases": 100,
+      "violations": 0
+    }
+  },
+  "hash_table": {
+    "basic_ops": {
+      "passed": true,
+      "insert_search": true,
+      "overwrite": true,
+      "remove": true
+    },
+    "constructed_collision": {
+      "passed": true,
+      "a": "S0001",
+      "b": "S0016",
+      "bucket": 15,
+      "lookup_a": {
+        "key": "S0001",
+        "bucket": 15,
+        "probes": 2,
+        "found": true,
+        "value": 111
+      },
+      "lookup_b": {
+        "key": "S0016",
+        "bucket": 15,
+        "probes": 1,
+        "found": true,
+        "value": 222
+      },
+      "stats": {
+        "capacity": 17,
+        "size": 2,
+        "collisions_on_insert": 1,
+        "nonempty_buckets": 1,
+        "max_chain": 2,
+        "probes_total": 3,
+        "hash_calls": 4,
+        "load_factor": 0.1176,
+        "theoretical_asl": 1.0588
+      },
+      "note": "容量 17 下搜索得到同桶键；后插入的 b 头插在链首（探测 1 次），a 位于链尾（探测 2 次）"
+    },
+    "real_library_collision": {
+      "passed": true,
+      "capacity": 4919,
+      "size": 2458,
+      "collision_bucket": 2581,
+      "chain_len": 3,
+      "pair": [
+        "S0001",
+        "S1204"
+      ],
+      "traces": [
+        {
+          "key": "S0001",
+          "bucket": 2581,
+          "probes": 3,
+          "found": true,
+          "value": 0
+        },
+        {
+          "key": "S1204",
+          "bucket": 2581,
+          "probes": 2,
+          "found": true,
+          "value": 1203
+        }
+      ],
+      "missing_key": "S9999",
+      "missing_trace": {
+        "key": "S9999",
+        "bucket": 1781,
+        "probes": 0,
+        "found": false,
+        "value": null
+      },
+      "stats": {
+        "capacity": 4919,
+        "size": 2458,
+        "collisions_on_insert": 790,
+        "nonempty_buckets": 1668,
+        "max_chain": 3,
+        "probes_total": 3283,
+        "hash_calls": 4922,
+        "load_factor": 0.4997,
+        "theoretical_asl": 1.2498
+      },
+      "record_of_key0": {
+        "sample_id": "S0001",
+        "row": 0,
+        "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (1).jpg"
+      }
+    }
+  },
+  "vote_and_scaler": {
+    "tie_by_dist_sum": {
+      "passed": true,
+      "votes": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "dist_sums": [
+        3.0,
+        1.1,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pred": 1
+    },
+    "tie_by_class_id": {
+      "passed": true,
+      "votes": [
+        0,
+        2,
+        2,
+        0,
+        0
+      ],
+      "dist_sums": [
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0
+      ],
+      "pred": 1
+    },
+    "majority_votes": {
+      "passed": true,
+      "pred": 4
+    },
+    "zero_variance_dim": {
+      "passed": true,
+      "zero_var_dims": [
+        1
+      ],
+      "mean": [
+        2.0,
+        5.0,
+        4.0
+      ],
+      "std": [
+        0.816496580927726,
+        0.0,
+        1.632993161855452
+      ],
+      "constant_dim_transformed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "single_vs_batch": {
+    "single_vs_batch_traditional": {
+      "passed": true,
+      "max_abs_diff": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "single_vs_batch_deep": {
+      "passed": true,
+      "max_abs_diff": 0.0,
+      "sample_id": "S0036"
+    },
+    "single_vs_batch_prediction": {
+      "passed": true,
+      "sample_id": "S0036",
+      "single_pred": 0,
+      "batch_pred": 0
+    },
+    "c_vs_python_reference_knn": {
+      "passed": true,
+      "queries_compared": 240,
+      "mismatch": 0,
+      "k_values": [
+        1,
+        3,
+        5
+      ],
+      "methods": [
+        "heap",
+        "full_sort"
+      ]
+    }
+  }
+}

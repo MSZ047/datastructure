@@ -1,0 +1,492 @@
+﻿sample_id,split,true_label,true_en,true_zh,pred_label,pred_en,pred_zh,correct,k,method,path
+S0004,test,0,Black Spot,黑斑病,4,Insect Hole,虫孔,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (12).jpg
+S0013,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (20).jpg
+S0014,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (21).jpg
+S0016,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (23).jpg
+S0017,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (24).jpg
+S0023,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (3).jpg
+S0024,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (30).jpg
+S0036,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (41).jpg
+S0041,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (46).jpg
+S0045,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (5).jpg
+S0048,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (52).jpg
+S0050,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (54).jpg
+S0052,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (56).jpg
+S0053,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (57).jpg
+S0058,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (61).jpg
+S0064,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (67).jpg
+S0072,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (102).jpg
+S0080,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (11).jpg
+S0082,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (111).jpg
+S0084,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (113).jpg
+S0099,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (127).jpg
+S0102,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (13).jpg
+S0111,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (138).jpg
+S0112,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (139).jpg
+S0113,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (14).jpg
+S0115,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (141).jpg
+S0117,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (143).jpg
+S0120,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (146).jpg
+S0126,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (151).jpg
+S0136,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (160).jpg
+S0141,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (165).jpg
+S0143,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (167).jpg
+S0149,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (172).jpg
+S0151,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (174).jpg
+S0173,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (194).jpg
+S0175,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (196).jpg
+S0177,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (198).jpg
+S0182,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (201).jpg
+S0184,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (203).jpg
+S0186,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (205).jpg
+S0187,test,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (206).jpg
+S0190,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (209).jpg
+S0194,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (212).jpg
+S0195,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (213).jpg
+S0215,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (231).jpg
+S0217,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (233).jpg
+S0230,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (245).jpg
+S0233,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (248).jpg
+S0236,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (250).jpg
+S0259,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (3).jpg
+S0275,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (44).jpg
+S0280,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (49).jpg
+S0283,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (51).jpg
+S0287,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (55).jpg
+S0288,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (56).jpg
+S0297,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (64).jpg
+S0302,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (69).jpg
+S0303,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (7).jpg
+S0308,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (74).jpg
+S0309,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (75).jpg
+S0319,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (84).jpg
+S0321,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (86).jpg
+S0324,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (89).jpg
+S0325,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (9).jpg
+S0327,test,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (91).jpg
+S0328,test,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (92).jpg
+S0335,test,0,Black Spot,黑斑病,0,Black Spot,黑斑病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (99).jpg
+S0337,test,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (10).jpg
+S0340,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (13).jpg
+S0355,test,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (27).jpg
+S0358,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (3).jpg
+S0362,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (33).jpg
+S0371,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (41).jpg
+S0373,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (43).jpg
+S0383,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (52).jpg
+S0387,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (56).jpg
+S0389,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (58).jpg
+S0390,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (59).jpg
+S0393,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (61).jpg
+S0395,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (63).jpg
+S0402,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (100).jpg
+S0403,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (101).jpg
+S0404,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (102).jpg
+S0415,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (112).jpg
+S0416,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (113).jpg
+S0418,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (115).jpg
+S0440,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (135).jpg
+S0443,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (138).jpg
+S0445,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (14).jpg
+S0458,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (151).jpg
+S0461,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (154).jpg
+S0464,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (157).jpg
+S0470,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (162).jpg
+S0471,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (163).jpg
+S0475,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (167).jpg
+S0477,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (169).jpg
+S0480,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (171).jpg
+S0481,test,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (172).jpg
+S0489,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (18).jpg
+S0490,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (180).jpg
+S0496,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (186).jpg
+S0497,test,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (187).jpg
+S0506,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (195).jpg
+S0511,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (2).jpg
+S0514,test,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (201).jpg
+S0525,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (211).jpg
+S0538,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (223).jpg
+S0552,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (236).jpg
+S0554,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (238).jpg
+S0560,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (243).jpg
+S0562,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (245).jpg
+S0570,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (252).jpg
+S0577,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (31).jpg
+S0586,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (4).jpg
+S0594,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (47).jpg
+S0595,test,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (48).jpg
+S0606,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (58).jpg
+S0611,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (62).jpg
+S0614,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (65).jpg
+S0617,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (68).jpg
+S0619,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (7).jpg
+S0622,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (72).jpg
+S0624,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (74).jpg
+S0634,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (83).jpg
+S0642,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (90).jpg
+S0643,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (91).jpg
+S0645,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (93).jpg
+S0646,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (94).jpg
+S0647,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (95).jpg
+S0649,test,1,Downy Mildew,霜霉病,1,Downy Mildew,霜霉病,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (97).jpg
+S0662,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (108).jpg
+S0664,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (11).jpg
+S0671,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (116).jpg
+S0672,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (117).jpg
+S0678,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (122).jpg
+S0679,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (123).jpg
+S0681,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (125).jpg
+S0683,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (127).jpg
+S0693,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (136).jpg
+S0694,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (137).jpg
+S0703,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (18).jpg
+S0705,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (2).jpg
+S0722,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (35).jpg
+S0729,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (41).jpg
+S0735,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (47).jpg
+S0737,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (49).jpg
+S0739,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (50).jpg
+S0740,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (51).jpg
+S0756,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (66).jpg
+S0760,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (7).jpg
+S0762,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (71).jpg
+S0769,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (78).jpg
+S0775,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (83).jpg
+S0781,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (89).jpg
+S0782,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (9).jpg
+S0790,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf/Dry_Leaf (97).jpg
+S0808,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (112).jpg
+S0819,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (122).jpg
+S0821,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (124).jpg
+S0823,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (126).jpg
+S0832,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (134).jpg
+S0838,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (14).jpg
+S0847,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (148).jpg
+S0855,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (155).jpg
+S0856,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (156).jpg
+S0868,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (167).jpg
+S0869,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (168).jpg
+S0875,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (173).jpg
+S0876,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (174).jpg
+S0877,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (175).jpg
+S0881,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (179).jpg
+S0896,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (192).jpg
+S0899,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (195).jpg
+S0900,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (196).jpg
+S0901,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (197).jpg
+S0903,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (199).jpg
+S0905,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (20).jpg
+S0910,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (204).jpg
+S0914,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (208).jpg
+S0916,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (21).jpg
+S0918,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (211).jpg
+S0926,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (219).jpg
+S0928,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (220).jpg
+S0931,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (223).jpg
+S0934,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (226).jpg
+S0936,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (228).jpg
+S0937,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (229).jpg
+S0938,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (23).jpg
+S0960,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (25).jpg
+S0970,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (259).jpg
+S0971,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (26).jpg
+S0982,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (27).jpg
+S0984,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (271).jpg
+S0986,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (273).jpg
+S0987,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (274).jpg
+S0996,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (282).jpg
+S0997,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (283).jpg
+S1000,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (286).jpg
+S1001,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (287).jpg
+S1007,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (292).jpg
+S1010,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (295).jpg
+S1015,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (3).jpg
+S1022,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (305).jpg
+S1029,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (311).jpg
+S1031,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (313).jpg
+S1036,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (318).jpg
+S1040,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (321).jpg
+S1050,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (330).jpg
+S1055,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (335).jpg
+S1058,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (338).jpg
+S1066,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (345).jpg
+S1082,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (36).jpg
+S1083,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (360).jpg
+S1090,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (367).jpg
+S1095,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (371).jpg
+S1097,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (373).jpg
+S1098,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (374).jpg
+S1113,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (388).jpg
+S1117,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (391).jpg
+S1122,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (396).jpg
+S1124,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (398).jpg
+S1127,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (40).jpg
+S1128,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (400).jpg
+S1130,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (402).jpg
+S1133,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (405).jpg
+S1136,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (408).jpg
+S1147,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (418).jpg
+S1149,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (42).jpg
+S1151,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (421).jpg
+S1153,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (423).jpg
+S1158,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (428).jpg
+S1170,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (439).jpg
+S1181,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (449).jpg
+S1186,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (453).jpg
+S1197,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (463).jpg
+S1198,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (464).jpg
+S1203,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (469).jpg
+S1204,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (47).jpg
+S1211,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (476).jpg
+S1221,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (485).jpg
+S1229,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (492).jpg
+S1231,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (494).jpg
+S1235,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (498).jpg
+S1241,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (502).jpg
+S1244,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (505).jpg
+S1258,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (518).jpg
+S1266,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (525).jpg
+S1269,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (528).jpg
+S1272,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (530).jpg
+S1273,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (531).jpg
+S1288,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (545).jpg
+S1289,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (546).jpg
+S1298,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (554).jpg
+S1301,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (557).jpg
+S1305,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (560).jpg
+S1310,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (565).jpg
+S1312,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (567).jpg
+S1323,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (62).jpg
+S1329,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (68).jpg
+S1330,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (69).jpg
+S1332,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (70).jpg
+S1335,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (73).jpg
+S1336,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (74).jpg
+S1340,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (78).jpg
+S1341,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (79).jpg
+S1343,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (80).jpg
+S1347,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (84).jpg
+S1352,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (89).jpg
+S1354,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (90).jpg
+S1356,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (92).jpg
+S1359,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (95).jpg
+S1363,test,2,Dry Leaf,干叶,2,Dry Leaf,干叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (99).jpg
+S1366,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (100).jpg
+S1370,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (104).jpg
+S1379,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (112).jpg
+S1380,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (113).jpg
+S1390,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (122).jpg
+S1393,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (125).jpg
+S1395,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (127).jpg
+S1408,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (18).jpg
+S1416,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (25).jpg
+S1417,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (26).jpg
+S1425,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (33).jpg
+S1426,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (34).jpg
+S1429,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (37).jpg
+S1431,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (39).jpg
+S1432,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (4).jpg
+S1435,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (42).jpg
+S1439,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (46).jpg
+S1446,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (52).jpg
+S1451,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (57).jpg
+S1457,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (62).jpg
+S1459,test,3,Healthy Leaf,健康叶,4,Insect Hole,虫孔,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (64).jpg
+S1461,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (66).jpg
+S1462,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (67).jpg
+S1465,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (7).jpg
+S1470,test,3,Healthy Leaf,健康叶,4,Insect Hole,虫孔,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (74).jpg
+S1474,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (78).jpg
+S1475,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (79).jpg
+S1476,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (8).jpg
+S1480,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (83).jpg
+S1481,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (84).jpg
+S1489,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (91).jpg
+S1493,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (95).jpg
+S1497,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (99).jpg
+S1498,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (1).jpg
+S1509,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (109).jpg
+S1510,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (11).jpg
+S1512,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (111).jpg
+S1515,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (114).jpg
+S1520,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (119).jpg
+S1522,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (120).jpg
+S1542,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (139).jpg
+S1548,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (144).jpg
+S1549,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (145).jpg
+S1581,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (174).jpg
+S1584,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (177).jpg
+S1585,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (178).jpg
+S1590,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (182).jpg
+S1593,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (185).jpg
+S1595,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (187).jpg
+S1597,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (189).jpg
+S1602,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (193).jpg
+S1607,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (198).jpg
+S1620,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (209).jpg
+S1625,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (213).jpg
+S1635,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (222).jpg
+S1637,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (224).jpg
+S1643,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (23).jpg
+S1645,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (231).jpg
+S1647,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (233).jpg
+S1649,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (235).jpg
+S1658,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (243).jpg
+S1665,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (25).jpg
+S1672,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (256).jpg
+S1680,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (263).jpg
+S1683,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (266).jpg
+S1684,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (267).jpg
+S1693,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (275).jpg
+S1695,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (277).jpg
+S1696,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (278).jpg
+S1700,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (281).jpg
+S1701,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (282).jpg
+S1711,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (291).jpg
+S1722,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (300).jpg
+S1723,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (301).jpg
+S1724,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (302).jpg
+S1726,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (304).jpg
+S1730,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (308).jpg
+S1734,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (311).jpg
+S1740,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (317).jpg
+S1745,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (321).jpg
+S1747,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (323).jpg
+S1754,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (33).jpg
+S1772,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (346).jpg
+S1774,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (348).jpg
+S1775,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (349).jpg
+S1784,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (357).jpg
+S1787,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (36).jpg
+S1789,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (361).jpg
+S1795,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (367).jpg
+S1797,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (369).jpg
+S1800,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (371).jpg
+S1801,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (372).jpg
+S1803,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (374).jpg
+S1804,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (375).jpg
+S1806,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (377).jpg
+S1818,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (388).jpg
+S1823,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (392).jpg
+S1826,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (395).jpg
+S1828,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (397).jpg
+S1833,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (400).jpg
+S1849,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (415).jpg
+S1851,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (417).jpg
+S1854,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (42).jpg
+S1857,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (422).jpg
+S1866,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (430).jpg
+S1879,test,3,Healthy Leaf,健康叶,4,Insect Hole,虫孔,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (442).jpg
+S1881,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (444).jpg
+S1883,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (446).jpg
+S1889,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (451).jpg
+S1897,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (459).jpg
+S1902,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (463).jpg
+S1907,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (468).jpg
+S1917,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (477).jpg
+S1925,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (484).jpg
+S1928,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (487).jpg
+S1933,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (491).jpg
+S1951,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (507).jpg
+S1956,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (511).jpg
+S1963,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (518).jpg
+S1964,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (519).jpg
+S1965,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (52).jpg
+S1966,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (520).jpg
+S1967,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (521).jpg
+S1971,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (525).jpg
+S1973,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (527).jpg
+S1974,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (528).jpg
+S1983,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (55).jpg
+S1988,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (6).jpg
+S1995,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (66).jpg
+S2006,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (76).jpg
+S2017,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (86).jpg
+S2019,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (88).jpg
+S2022,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (90).jpg
+S2027,test,3,Healthy Leaf,健康叶,3,Healthy Leaf,健康叶,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (95).jpg
+S2045,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (21).jpg
+S2065,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (4).jpg
+S2069,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (43).jpg
+S2071,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (45).jpg
+S2076,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (5).jpg
+S2090,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (62).jpg
+S2092,test,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (64).jpg
+S2094,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (66).jpg
+S2098,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (7).jpg
+S2101,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (72).jpg
+S2102,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (73).jpg
+S2103,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (74).jpg
+S2110,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (80).jpg
+S2112,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (82).jpg
+S2120,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (101).jpg
+S2121,test,4,Insect Hole,虫孔,0,Black Spot,黑斑病,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (102).jpg
+S2127,test,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (108).jpg
+S2134,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (114).jpg
+S2141,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (120).jpg
+S2146,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (125).jpg
+S2153,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (131).jpg
+S2159,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (137).jpg
+S2165,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (142).jpg
+S2166,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (143).jpg
+S2174,test,4,Insect Hole,虫孔,0,Black Spot,黑斑病,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (150).jpg
+S2178,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (154).jpg
+S2180,test,4,Insect Hole,虫孔,0,Black Spot,黑斑病,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (156).jpg
+S2185,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (160).jpg
+S2190,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (165).jpg
+S2192,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (167).jpg
+S2195,test,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (17).jpg
+S2209,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (182).jpg
+S2216,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (189).jpg
+S2217,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (19).jpg
+S2219,test,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (191).jpg
+S2220,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (192).jpg
+S2221,test,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (193).jpg
+S2222,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (194).jpg
+S2230,test,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (200).jpg
+S2235,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (205).jpg
+S2259,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (227).jpg
+S2260,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (228).jpg
+S2262,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (23).jpg
+S2263,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (230).jpg
+S2271,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (238).jpg
+S2277,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (243).jpg
+S2283,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (249).jpg
+S2284,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (25).jpg
+S2287,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (252).jpg
+S2292,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (257).jpg
+S2297,test,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (261).jpg
+S2301,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (265).jpg
+S2303,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (267).jpg
+S2309,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (272).jpg
+S2313,test,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (276).jpg
+S2314,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (277).jpg
+S2315,test,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,0,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (278).jpg
+S2319,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (281).jpg
+S2325,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (287).jpg
+S2341,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (300).jpg
+S2345,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (304).jpg
+S2358,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (316).jpg
+S2364,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (321).jpg
+S2373,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (33).jpg
+S2379,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (335).jpg
+S2381,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (337).jpg
+S2387,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (342).jpg
+S2390,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (37).jpg
+S2392,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (39).jpg
+S2395,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (41).jpg
+S2396,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (42).jpg
+S2397,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (43).jpg
+S2407,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (52).jpg
+S2408,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (53).jpg
+S2413,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (58).jpg
+S2420,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (64).jpg
+S2421,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (65).jpg
+S2422,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (66).jpg
+S2425,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (69).jpg
+S2428,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (71).jpg
+S2438,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (80).jpg
+S2439,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (81).jpg
+S2445,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (87).jpg
+S2449,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (90).jpg
+S2452,test,4,Insect Hole,虫孔,4,Insect Hole,虫孔,1,1,heap,data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (93).jpg

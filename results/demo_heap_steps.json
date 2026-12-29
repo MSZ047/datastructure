@@ -1,0 +1,287 @@
+[
+  {
+    "sample": "A",
+    "feature": [
+      4,
+      0
+    ],
+    "label": 0,
+    "dist": 4.0,
+    "heap_before_levels": [],
+    "root_before": null,
+    "accepted": true,
+    "heap_after_levels": [
+      [
+        [
+          4.0,
+          "A"
+        ]
+      ]
+    ],
+    "heap_after_sorted": [
+      [
+        4.0,
+        "A"
+      ]
+    ],
+    "len_after": 1,
+    "comparisons": 0,
+    "swaps": 0,
+    "replacements": 0,
+    "heap_ok": true
+  },
+  {
+    "sample": "B",
+    "feature": [
+      0,
+      2
+    ],
+    "label": 1,
+    "dist": 2.0,
+    "heap_before_levels": [
+      [
+        [
+          4.0,
+          "A"
+        ]
+      ]
+    ],
+    "root_before": [
+      4.0,
+      "A"
+    ],
+    "accepted": true,
+    "heap_after_levels": [
+      [
+        [
+          4.0,
+          "A"
+        ]
+      ],
+      [
+        [
+          2.0,
+          "B"
+        ]
+      ]
+    ],
+    "heap_after_sorted": [
+      [
+        2.0,
+        "B"
+      ],
+      [
+        4.0,
+        "A"
+      ]
+    ],
+    "len_after": 2,
+    "comparisons": 1,
+    "swaps": 0,
+    "replacements": 0,
+    "heap_ok": true
+  },
+  {
+    "sample": "C",
+    "feature": [
+      1,
+      0
+    ],
+    "label": 3,
+    "dist": 1.0,
+    "heap_before_levels": [
+      [
+        [
+          4.0,
+          "A"
+        ]
+      ],
+      [
+        [
+          2.0,
+          "B"
+        ]
+      ]
+    ],
+    "root_before": [
+      4.0,
+      "A"
+    ],
+    "accepted": true,
+    "heap_after_levels": [
+      [
+        [
+          4.0,
+          "A"
+        ]
+      ],
+      [
+        [
+          2.0,
+          "B"
+        ],
+        [
+          1.0,
+          "C"
+        ]
+      ]
+    ],
+    "heap_after_sorted": [
+      [
+        1.0,
+        "C"
+      ],
+      [
+        2.0,
+        "B"
+      ],
+      [
+        4.0,
+        "A"
+      ]
+    ],
+    "len_after": 3,
+    "comparisons": 2,
+    "swaps": 0,
+    "replacements": 0,
+    "heap_ok": true
+  },
+  {
+    "sample": "D",
+    "feature": [
+      0,
+      -1
+    ],
+    "label": 1,
+    "dist": 1.0,
+    "heap_before_levels": [
+      [
+        [
+          4.0,
+          "A"
+        ]
+      ],
+      [
+        [
+          2.0,
+          "B"
+        ],
+        [
+          1.0,
+          "C"
+        ]
+      ]
+    ],
+    "root_before": [
+      4.0,
+      "A"
+    ],
+    "accepted": true,
+    "heap_after_levels": [
+      [
+        [
+          2.0,
+          "B"
+        ]
+      ],
+      [
+        [
+          1.0,
+          "D"
+        ],
+        [
+          1.0,
+          "C"
+        ]
+      ]
+    ],
+    "heap_after_sorted": [
+      [
+        1.0,
+        "C"
+      ],
+      [
+        1.0,
+        "D"
+      ],
+      [
+        2.0,
+        "B"
+      ]
+    ],
+    "len_after": 3,
+    "comparisons": 5,
+    "swaps": 1,
+    "replacements": 1,
+    "heap_ok": true
+  },
+  {
+    "sample": "E",
+    "feature": [
+      2,
+      0
+    ],
+    "label": 0,
+    "dist": 2.0,
+    "heap_before_levels": [
+      [
+        [
+          2.0,
+          "B"
+        ]
+      ],
+      [
+        [
+          1.0,
+          "D"
+        ],
+        [
+          1.0,
+          "C"
+        ]
+      ]
+    ],
+    "root_before": [
+      2.0,
+      "B"
+    ],
+    "accepted": false,
+    "heap_after_levels": [
+      [
+        [
+          2.0,
+          "B"
+        ]
+      ],
+      [
+        [
+          1.0,
+          "D"
+        ],
+        [
+          1.0,
+          "C"
+        ]
+      ]
+    ],
+    "heap_after_sorted": [
+      [
+        1.0,
+        "C"
+      ],
+      [
+        1.0,
+        "D"
+      ],
+      [
+        2.0,
+        "B"
+      ]
+    ],
+    "len_after": 3,
+    "comparisons": 6,
+    "swaps": 1,
+    "replacements": 1,
+    "heap_ok": true
+  }
+]

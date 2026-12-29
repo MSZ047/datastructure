@@ -1,0 +1,26 @@
+sample_id,true_id,true_en,true_zh,pred_id,pred_en,pred_zh
+S0004,0,Black Spot,黑斑病,4,Insect Hole,虫孔
+S0187,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病
+S0327,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病
+S0328,0,Black Spot,黑斑病,1,Downy Mildew,霜霉病
+S0337,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病
+S0355,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病
+S0481,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病
+S0497,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病
+S0514,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病
+S0595,1,Downy Mildew,霜霉病,0,Black Spot,黑斑病
+S1459,3,Healthy Leaf,健康叶,4,Insect Hole,虫孔
+S1470,3,Healthy Leaf,健康叶,4,Insect Hole,虫孔
+S1879,3,Healthy Leaf,健康叶,4,Insect Hole,虫孔
+S2092,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶
+S2121,4,Insect Hole,虫孔,0,Black Spot,黑斑病
+S2127,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶
+S2174,4,Insect Hole,虫孔,0,Black Spot,黑斑病
+S2180,4,Insect Hole,虫孔,0,Black Spot,黑斑病
+S2195,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶
+S2219,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶
+S2221,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶
+S2230,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶
+S2297,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶
+S2313,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶
+S2315,4,Insect Hole,虫孔,3,Healthy Leaf,健康叶
