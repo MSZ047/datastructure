@@ -44,3 +44,7 @@ Thumbs.db
 data/real/
 *.pdb
 ~$*.docx
+
+# Temporary CHY plot template previews & scratch clones
+tests/_preview_plots/
+repo-remote/
