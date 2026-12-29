@@ -17,12 +17,16 @@ jobs:
         run: ./build/rose_engine --version
       - name: Unified data-structure tests (test-ds)
         run: ./build/rose_engine test-ds
+      - name: Run tests (Release)
+        run: ctest --test-dir build --output-on-failure
       - name: Configure & Build (ASan + UBSan)
         run: ./build.sh --debug
       - name: Smoke test (ASan + UBSan)
         run: ./build-debug/rose_engine --version
       - name: Unified data-structure tests (ASan + UBSan)
         run: ./build-debug/rose_engine test-ds
+      - name: Run tests (ASan + UBSan)
+        run: ctest --test-dir build-debug --output-on-failure
 
   build-windows:
     runs-on: windows-latest
@@ -48,3 +52,6 @@ jobs:
           } else {
             ./build/rose_engine.exe test-ds
           }
+      - name: Run tests
+        shell: pwsh
+        run: ctest --test-dir build -C Release --output-on-failure

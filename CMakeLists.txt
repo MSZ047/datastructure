@@ -15,6 +15,7 @@ set(ROSE_ENGINE_SOURCES
     src_c/test_cm.c
     src_c/cm_from_csv.c
     src_c/max_heap.c
+    src_c/knn.c
 )
 
 # CHY CLI dispatch mode: link dev/test stubs until teammates add src_c/cli_bridge.c
@@ -49,8 +50,29 @@ if(BUILD_TESTING)
     target_include_directories(test_max_heap_lwf PRIVATE src_c)
     if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
         target_compile_options(test_max_heap_lwf PRIVATE -Wall -Wextra -Wpedantic -Wvla)
+        if(ENABLE_SANITIZERS)
+            target_compile_options(test_max_heap_lwf PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -g)
+            target_link_options(test_max_heap_lwf PRIVATE -fsanitize=address,undefined)
+        endif()
     elseif(MSVC)
         target_compile_options(test_max_heap_lwf PRIVATE /W4 /utf-8)
     endif()
     add_test(NAME max_heap_lwf COMMAND test_max_heap_lwf)
+
+    add_executable(test_knn_lwf tests/test_knn_lwf.c src_c/knn.c src_c/max_heap.c)
+    target_include_directories(test_knn_lwf PRIVATE src_c)
+    if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(test_knn_lwf PRIVATE -Wall -Wextra -Wpedantic -Wvla)
+        if(ENABLE_SANITIZERS)
+            target_compile_options(test_knn_lwf PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -g)
+            target_link_options(test_knn_lwf PRIVATE -fsanitize=address,undefined)
+        endif()
+    elseif(MSVC)
+        target_compile_options(test_knn_lwf PRIVATE /W4 /utf-8)
+    endif()
+    if(NOT WIN32)
+        target_link_libraries(test_max_heap_lwf PRIVATE m)
+        target_link_libraries(test_knn_lwf PRIVATE m)
+    endif()
+    add_test(NAME knn_lwf COMMAND test_knn_lwf)
 endif()
