@@ -1,20 +1,44 @@
 {
   "orig_root": "/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset",
   "seed": 42,
-  "dhash_hamming_threshold": 0,
+  "near_dup_method": "ncc_64x64_gray",
+  "near_dup_ncc_threshold": 0.96,
+  "near_dup_thumb_size": 64,
   "total_received": 2458,
   "total_excluded": 0,
   "excluded_by_reason": {},
   "total_kept": 2458,
   "total_train": 1720,
-  "total_val": 245,
-  "total_test": 493,
+  "total_val": 247,
+  "total_test": 491,
   "sha256_cross_orig_split_dup_groups": 0,
   "sha256_label_conflict_groups": 0,
-  "dhash_total_clusters": 2428,
-  "dhash_multi_item_clusters": 23,
-  "dhash_multi_item_samples": 53,
-  "dhash_cross_class_clusters": 10,
+  "near_dup_total_clusters": 2430,
+  "near_dup_multi_item_clusters": 17,
+  "near_dup_multi_item_samples": 45,
+  "near_dup_max_cluster_size": 8,
+  "near_dup_cross_class_clusters": 1,
+  "near_dup_cross_class_cluster_members": [
+    {
+      "group_id": "G00575",
+      "members": [
+        {
+          "sample_id": "R00577",
+          "rel_path": "Train/Black Spot/Black_Sport (177).jpg",
+          "label_id": 0
+        },
+        {
+          "sample_id": "R02033",
+          "rel_path": "Train/Healthy Leaf/Healthy_Leaf (505).jpg",
+          "label_id": 3
+        }
+      ],
+      "pair_ncc": [
+        0.96159
+      ]
+    }
+  ],
+  "near_dup_cross_split_pairs": 0,
   "per_class": [
     {
       "label_id": 0,
@@ -22,9 +46,9 @@
       "label_cn": "黑斑病",
       "received": 335,
       "excluded": 0,
-      "train": 232,
+      "train": 234,
       "val": 34,
-      "test": 69
+      "test": 67
     },
     {
       "label_id": 1,
@@ -32,8 +56,8 @@
       "label_cn": "霜霉病",
       "received": 316,
       "excluded": 0,
-      "train": 222,
-      "val": 31,
+      "train": 221,
+      "val": 32,
       "test": 63
     },
     {
@@ -42,9 +66,9 @@
       "label_cn": "干叶",
       "received": 712,
       "excluded": 0,
-      "train": 499,
+      "train": 498,
       "val": 71,
-      "test": 142
+      "test": 143
     },
     {
       "label_id": 3,
@@ -53,8 +77,8 @@
       "received": 668,
       "excluded": 0,
       "train": 468,
-      "val": 66,
-      "test": 134
+      "val": 67,
+      "test": 133
     },
     {
       "label_id": 4,

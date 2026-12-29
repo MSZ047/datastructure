@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+import numpy as np
 from PIL import Image, ImageOps
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff"}
@@ -118,15 +119,45 @@ class UnionFind:
                 self.parent[ra] = rb
 
 
-def cluster_by_dhash(samples: List[RawSample], threshold: int) -> List[int]:
-    n = len(samples)
+THUMB_SIZE = 64
+DEFAULT_NCC_THRESHOLD = 0.96
+
+
+def compute_thumb64(img: Image.Image) -> np.ndarray:
+    """64x64 grayscale thumbnail flattened to float32, used for NCC near-dup grouping."""
+    gray = ImageOps.exif_transpose(img).convert("L").resize(
+        (THUMB_SIZE, THUMB_SIZE), Image.Resampling.BILINEAR
+    )
+    return np.asarray(gray, dtype=np.float32).reshape(-1)
+
+
+def cluster_by_ncc(
+    thumbs: np.ndarray, threshold: float
+) -> Tuple[List[int], List[Tuple[int, int]], np.ndarray]:
+    """Group near-duplicate images by 64x64 grayscale normalized cross-correlation.
+
+    Two images are linked when NCC >= threshold (no label restriction: near-duplicates
+    with conflicting labels must still stay in the same split to avoid leakage).
+    Returns (group_ids, linked_pairs, ncc_matrix).
+    """
+    n = thumbs.shape[0]
+    arr = np.asarray(thumbs, dtype=np.float64)
+    z = arr - arr.mean(axis=1, keepdims=True)
+    norms = np.linalg.norm(z, axis=1, keepdims=True)
+    zero_mask = norms[:, 0] < 1e-12
+    norms_safe = np.where(zero_mask[:, None], 1.0, norms)
+    z = z / norms_safe
+    z[zero_mask] = 0.0
+
+    ncc = z @ z.T
+    np.fill_diagonal(ncc, -2.0)
+
+    ii, jj = np.where(np.triu(ncc >= threshold, k=1))
+    linked_pairs = list(zip(ii.tolist(), jj.tolist()))
+
     uf = UnionFind(n)
-    hashes = [s.dhash for s in samples]
-    for i in range(n):
-        hi = hashes[i]
-        for j in range(i + 1, n):
-            if (hi ^ hashes[j]).bit_count() <= threshold:
-                uf.union(i, j)
+    for i, j in linked_pairs:
+        uf.union(i, j)
     roots = [uf.find(i) for i in range(n)]
     root_to_gid: Dict[int, int] = {}
     gids: List[int] = []
@@ -134,7 +165,7 @@ def cluster_by_dhash(samples: List[RawSample], threshold: int) -> List[int]:
         if r not in root_to_gid:
             root_to_gid[r] = len(root_to_gid)
         gids.append(root_to_gid[r])
-    return gids
+    return gids, linked_pairs, ncc
 
 
 def target_counts(n: int) -> Dict[str, int]:
@@ -200,7 +231,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Prepare stratified 7:1:2 split from Original dataset.")
     parser.add_argument("--orig-root", type=Path, default=DEFAULT_ORIG_ROOT)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--dhash-thresh", type=int, default=0)
+    parser.add_argument("--ncc-thresh", type=float, default=DEFAULT_NCC_THRESHOLD)
+    parser.add_argument(
+        "--dhash-thresh",
+        type=float,
+        default=None,
+        help="Deprecated and ignored; kept only for CLI backward compatibility.",
+    )
     parser.add_argument("--artifacts-dir", type=Path, default=Path("artifacts"))
     parser.add_argument("--summary-out", type=Path, default=Path("outputs/split_summary.json"))
     args = parser.parse_args()
@@ -211,6 +248,7 @@ def main() -> None:
     excluded: List[Dict] = []
     received_by_class: Counter = Counter()
     valid_candidates: List[RawSample] = []
+    thumbs_by_rel: Dict[str, np.ndarray] = {}
 
     # 1. Scan Original/ only, normalize labels, verify image integrity
     for split_dir in sorted(p for p in args.orig_root.iterdir() if p.is_dir()):
@@ -229,6 +267,7 @@ def main() -> None:
                         im.load()
                         w, h = im.size
                         dhash = compute_dhash(im)
+                        thumb = compute_thumb64(im)
                     digest = sha256_file(f)
                 except Exception as exc:
                     excluded.append(
@@ -256,6 +295,7 @@ def main() -> None:
                         dhash=dhash,
                     )
                 )
+                thumbs_by_rel[rel] = thumb
 
     # 2. Exact SHA256 deduplication + cross-split & label-conflict checks
     by_sha: Dict[str, List[RawSample]] = defaultdict(list)
@@ -307,11 +347,14 @@ def main() -> None:
 
     kept.sort(key=lambda x: x.rel_path)
 
-    # 3. dHash near-duplicate clustering
-    group_ids = cluster_by_dhash(kept, threshold=args.dhash_thresh)
+    # 3. Near-duplicate clustering by 64x64 grayscale NCC (replaces dHash thresholding,
+    #    which missed rotated/re-saved near-duplicates and chained unrelated white-bg leaves)
+    thumbs = np.stack([thumbs_by_rel[s.rel_path] for s in kept], axis=0)
+    group_ids, linked_pairs, ncc = cluster_by_ncc(thumbs, threshold=args.ncc_thresh)
     group_counts = Counter(group_ids)
     multi_item_groups = sum(1 for c in group_counts.values() if c > 1)
     multi_item_samples = sum(c for c in group_counts.values() if c > 1)
+    max_cluster_size = max(group_counts.values())
 
     # 4. Stratified 7:1:2 split keeping each cluster intact
     splits = stratified_cluster_split(kept, group_ids, seed=args.seed)
@@ -327,6 +370,37 @@ def main() -> None:
     if leaked_clusters != 0:
         raise RuntimeError(f"Cluster leakage detected across splits: {leaked_clusters}")
     cluster_cross_class = sum(1 for ls in cluster_labels.values() if len(ls) > 1)
+
+    # Hard gate: no NCC >= threshold near-duplicate pair may cross train/val/test
+    cross_split_near_dup_pairs = sum(1 for i, j in linked_pairs if splits[i] != splits[j])
+    if cross_split_near_dup_pairs != 0:
+        raise RuntimeError(
+            f"Near-duplicate leakage across splits: {cross_split_near_dup_pairs} pairs "
+            f"with NCC >= {args.ncc_thresh}"
+        )
+
+    cross_class_cluster_members = []
+    for gid in sorted(cluster_labels.keys()):
+        if len(cluster_labels[gid]) > 1:
+            idxs = [i for i, g in enumerate(group_ids) if g == gid]
+            cross_class_cluster_members.append(
+                {
+                    "group_id": f"G{gid:05d}",
+                    "members": [
+                        {
+                            "sample_id": f"R{i:05d}",
+                            "rel_path": kept[i].rel_path,
+                            "label_id": kept[i].label_id,
+                        }
+                        for i in idxs
+                    ],
+                    "pair_ncc": [
+                        round(float(ncc[a][b]), 5)
+                        for ai, a in enumerate(idxs)
+                        for b in idxs[ai + 1:]
+                    ],
+                }
+            )
 
     # 5. Build output tables with fixed-width sample_id R00000..R{n-1:05d}
     manifest_rows = []
@@ -410,7 +484,9 @@ def main() -> None:
     summary = {
         "orig_root": args.orig_root.as_posix(),
         "seed": args.seed,
-        "dhash_hamming_threshold": args.dhash_thresh,
+        "near_dup_method": "ncc_64x64_gray",
+        "near_dup_ncc_threshold": args.ncc_thresh,
+        "near_dup_thumb_size": THUMB_SIZE,
         "total_received": sum(received_by_class.values()),
         "total_excluded": len(excluded),
         "excluded_by_reason": excluded_by_reason,
@@ -420,10 +496,13 @@ def main() -> None:
         "total_test": sum(c["test"] for c in per_class),
         "sha256_cross_orig_split_dup_groups": cross_split_dups,
         "sha256_label_conflict_groups": label_conflict_groups,
-        "dhash_total_clusters": len(group_counts),
-        "dhash_multi_item_clusters": multi_item_groups,
-        "dhash_multi_item_samples": multi_item_samples,
-        "dhash_cross_class_clusters": cluster_cross_class,
+        "near_dup_total_clusters": len(group_counts),
+        "near_dup_multi_item_clusters": multi_item_groups,
+        "near_dup_multi_item_samples": multi_item_samples,
+        "near_dup_max_cluster_size": max_cluster_size,
+        "near_dup_cross_class_clusters": cluster_cross_class,
+        "near_dup_cross_class_cluster_members": cross_class_cluster_members,
+        "near_dup_cross_split_pairs": cross_split_near_dup_pairs,
         "per_class": per_class,
     }
 
@@ -433,7 +512,12 @@ def main() -> None:
     print(f"[OK] Kept {summary['total_kept']} / {summary['total_received']} (excluded {summary['total_excluded']}: {excluded_by_reason})")
     print(f"     Splits -> train={summary['total_train']} val={summary['total_val']} test={summary['total_test']}")
     print(f"     SHA256 cross-orig-split dup groups: {cross_split_dups}, label conflict groups: {label_conflict_groups}")
-    print(f"     dHash clusters: {len(group_counts)} ({multi_item_groups} multi-item covering {multi_item_samples} imgs, cross-class={cluster_cross_class})")
+    print(
+        f"     near-dup clusters (NCC>={args.ncc_thresh}): {len(group_counts)} "
+        f"({multi_item_groups} multi-item covering {multi_item_samples} imgs, "
+        f"max={max_cluster_size}, cross-class={cluster_cross_class}, "
+        f"cross-split pairs={cross_split_near_dup_pairs})"
+    )
     print("ID | Class        | Recv | Excl | Train | Val | Test")
     for c in per_class:
         print(f" {c['label_id']} | {c['label_en']:<12} | {c['received']:4d} | {c['excluded']:4d} | {c['train']:5d} | {c['val']:3d} | {c['test']:4d}")
