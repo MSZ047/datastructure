@@ -1,0 +1,4044 @@
+{
+  "ros_root": "/home/mparker/Documents/PracticeWeek/选题3-数据集/ros",
+  "versions": {
+    "original": {
+      "dir": "Original_Rose_leaf_Disease_Dataset",
+      "total": 2458,
+      "counts_total": {
+        "Black Spot": 335,
+        "Downy Mildew": 316,
+        "Dry Leaf": 712,
+        "Healthy Leaf": 668,
+        "Insect Hole": 427
+      },
+      "counts_by_split": {
+        "Test": {
+          "Black Spot": 67,
+          "Downy Mildew": 64,
+          "Dry Leaf": 141,
+          "Healthy Leaf": 134,
+          "Insect Hole": 85
+        },
+        "Train": {
+          "Black Spot": 268,
+          "Downy Mildew": 252,
+          "Dry Leaf": 571,
+          "Healthy Leaf": 534,
+          "Insect Hole": 342
+        }
+      },
+      "spelling_anomalies": [
+        {
+          "split": "Test",
+          "raw_dir": "Black Sport",
+          "normalized_to": "Black Spot",
+          "label_id": "0"
+        }
+      ]
+    },
+    "precessed": {
+      "dir": "Precessed_Rose_Leaf_Dataset",
+      "total": 2445,
+      "counts_total": {
+        "Black Spot": 335,
+        "Downy Mildew": 316,
+        "Dry Leaf": 702,
+        "Healthy Leaf": 668,
+        "Insect Hole": 424
+      },
+      "counts_by_split": {
+        "Test": {
+          "Black Spot": 68,
+          "Downy Mildew": 64,
+          "Dry Leaf": 141,
+          "Healthy Leaf": 134,
+          "Insect Hole": 85
+        },
+        "Train": {
+          "Black Spot": 267,
+          "Downy Mildew": 252,
+          "Dry Leaf": 561,
+          "Healthy Leaf": 534,
+          "Insect Hole": 339
+        }
+      },
+      "spelling_anomalies": [
+        {
+          "split": "Test",
+          "raw_dir": "Black Sport",
+          "normalized_to": "Black Spot",
+          "label_id": "0"
+        }
+      ]
+    },
+    "augmented": {
+      "dir": "Augmented_Train_Rose_Leaf_Dataset",
+      "total": 12991,
+      "counts_total": {
+        "Black Spot": 2567,
+        "Downy Mildew": 2564,
+        "Dry Leaf": 2641,
+        "Healthy Leaf": 2634,
+        "Insect Hole": 2585
+      },
+      "counts_by_split": {
+        "Test": {
+          "Black Spot": 67,
+          "Downy Mildew": 64,
+          "Dry Leaf": 141,
+          "Healthy Leaf": 134,
+          "Insect Hole": 85
+        },
+        "Train": {
+          "Black Spot": 2500,
+          "Downy Mildew": 2500,
+          "Dry Leaf": 2500,
+          "Healthy Leaf": 2500,
+          "Insect Hole": 2500
+        }
+      },
+      "spelling_anomalies": [
+        {
+          "split": "Train",
+          "raw_dir": "Black Spot_augmented",
+          "normalized_to": "Black Spot",
+          "label_id": "0"
+        },
+        {
+          "split": "Train",
+          "raw_dir": "Downy Mildew_augmented",
+          "normalized_to": "Downy Mildew",
+          "label_id": "1"
+        },
+        {
+          "split": "Train",
+          "raw_dir": "Dry Leaf_augmented",
+          "normalized_to": "Dry Leaf",
+          "label_id": "2"
+        },
+        {
+          "split": "Train",
+          "raw_dir": "Healthy Leaf_augmented",
+          "normalized_to": "Healthy Leaf",
+          "label_id": "3"
+        },
+        {
+          "split": "Train",
+          "raw_dir": "Insect Hole_augmented",
+          "normalized_to": "Insect Hole",
+          "label_id": "4"
+        }
+      ]
+    }
+  },
+  "diff_original_vs_precessed": {
+    "total_delta": -13,
+    "missing_count": 266,
+    "missing_by_class": {
+      "Black Spot": 1,
+      "Downy Mildew": 252,
+      "Dry Leaf": 10,
+      "Insect Hole": 3
+    },
+    "missing_in_precessed": [
+      {
+        "label_en": "Black Spot",
+        "filename": "Black_Sport (268).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Black Spot/Black_Sport (268).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (1).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (1).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (10).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (10).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (100).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (100).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (101).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (101).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (102).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (102).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (103).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (103).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (104).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (104).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (105).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (105).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (106).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (106).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (107).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (107).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (108).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (108).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (109).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (109).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (11).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (11).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (110).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (110).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (111).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (111).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (112).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (112).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (113).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (113).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (114).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (114).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (115).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (115).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (116).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (116).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (117).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (117).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (118).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (118).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (119).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (119).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (12).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (12).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (120).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (120).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (121).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (121).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (122).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (122).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (123).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (123).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (124).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (124).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (125).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (125).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (126).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (126).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (127).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (127).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (128).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (128).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (129).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (129).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (13).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (13).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (130).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (130).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (131).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (131).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (132).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (132).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (133).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (133).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (134).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (134).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (135).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (135).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (136).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (136).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (137).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (137).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (138).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (138).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (139).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (139).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (14).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (14).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (140).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (140).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (141).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (141).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (142).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (142).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (143).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (143).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (144).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (144).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (145).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (145).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (146).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (146).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (147).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (147).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (148).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (148).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (149).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (149).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (15).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (15).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (150).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (150).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (151).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (151).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (152).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (152).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (153).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (153).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (154).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (154).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (155).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (155).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (156).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (156).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (157).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (157).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (158).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (158).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (159).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (159).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (16).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (16).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (160).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (160).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (161).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (161).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (162).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (162).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (163).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (163).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (164).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (164).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (165).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (165).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (166).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (166).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (167).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (167).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (168).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (168).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (169).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (169).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (17).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (17).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (170).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (170).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (171).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (171).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (172).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (172).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (173).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (173).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (174).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (174).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (175).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (175).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (176).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (176).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (177).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (177).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (178).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (178).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (179).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (179).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (18).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (18).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (180).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (180).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (181).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (181).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (182).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (182).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (183).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (183).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (184).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (184).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (185).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (185).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (186).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (186).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (187).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (187).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (188).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (188).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (189).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (189).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (19).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (19).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (190).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (190).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (191).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (191).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (192).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (192).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (193).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (193).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (194).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (194).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (195).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (195).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (196).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (196).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (197).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (197).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (198).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (198).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (199).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (199).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (2).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (2).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (20).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (20).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (200).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (200).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (201).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (201).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (202).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (202).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (203).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (203).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (204).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (204).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (205).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (205).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (206).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (206).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (207).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (207).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (208).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (208).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (209).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (209).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (21).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (21).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (210).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (210).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (211).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (211).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (212).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (212).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (213).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (213).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (214).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (214).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (215).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (215).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (216).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (216).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (217).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (217).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (218).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (218).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (219).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (219).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (22).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (22).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (220).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (220).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (221).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (221).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (222).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (222).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (223).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (223).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (224).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (224).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (225).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (225).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (226).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (226).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (227).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (227).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (228).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (228).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (229).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (229).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (23).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (23).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (230).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (230).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (231).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (231).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (232).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (232).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (233).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (233).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (234).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (234).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (235).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (235).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (236).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (236).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (237).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (237).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (238).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (238).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (239).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (239).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (24).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (24).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (240).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (240).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (241).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (241).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (242).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (242).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (243).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (243).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (244).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (244).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (245).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (245).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (246).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (246).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (247).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (247).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (248).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (248).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (249).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (249).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (25).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (25).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (250).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (250).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (251).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (251).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (252).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (252).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (26).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (26).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (27).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (27).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (28).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (28).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (29).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (29).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (3).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (3).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (30).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (30).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (31).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (31).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (32).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (32).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (33).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (33).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (34).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (34).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (35).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (35).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (36).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (36).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (37).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (37).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (38).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (38).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (39).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (39).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (4).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (4).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (40).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (40).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (41).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (41).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (42).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (42).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (43).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (43).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (44).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (44).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (45).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (45).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (46).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (46).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (47).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (47).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (48).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (48).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (49).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (49).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (5).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (5).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (50).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (50).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (51).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (51).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (52).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (52).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (53).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (53).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (54).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (54).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (55).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (55).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (56).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (56).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (57).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (57).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (58).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (58).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (59).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (59).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (6).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (6).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (60).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (60).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (61).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (61).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (62).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (62).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (63).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (63).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (64).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (64).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (65).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (65).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (66).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (66).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (67).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (67).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (68).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (68).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (69).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (69).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (7).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (7).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (70).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (70).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (71).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (71).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (72).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (72).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (73).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (73).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (74).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (74).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (75).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (75).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (76).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (76).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (77).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (77).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (78).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (78).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (79).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (79).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (8).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (8).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (80).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (80).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (81).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (81).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (82).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (82).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (83).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (83).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (84).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (84).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (85).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (85).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (86).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (86).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (87).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (87).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (88).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (88).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (89).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (89).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (9).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (9).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (90).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (90).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (91).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (91).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (92).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (92).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (93).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (93).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (94).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (94).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (95).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (95).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (96).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (96).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (97).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (97).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (98).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (98).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy Mildew (99).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Downy Mildew/Downy Mildew (99).jpg"
+      },
+      {
+        "label_en": "Dry Leaf",
+        "filename": "Dry_Leaf (562).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Dry Leaf/Dry_Leaf (562).jpg"
+      },
+      {
+        "label_en": "Dry Leaf",
+        "filename": "Dry_Leaf (563).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Dry Leaf/Dry_Leaf (563).jpg"
+      },
+      {
+        "label_en": "Dry Leaf",
+        "filename": "Dry_Leaf (564).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Dry Leaf/Dry_Leaf (564).jpg"
+      },
+      {
+        "label_en": "Dry Leaf",
+        "filename": "Dry_Leaf (565).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Dry Leaf/Dry_Leaf (565).jpg"
+      },
+      {
+        "label_en": "Dry Leaf",
+        "filename": "Dry_Leaf (566).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Dry Leaf/Dry_Leaf (566).jpg"
+      },
+      {
+        "label_en": "Dry Leaf",
+        "filename": "Dry_Leaf (567).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Dry Leaf/Dry_Leaf (567).jpg"
+      },
+      {
+        "label_en": "Dry Leaf",
+        "filename": "Dry_Leaf (568).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Dry Leaf/Dry_Leaf (568).jpg"
+      },
+      {
+        "label_en": "Dry Leaf",
+        "filename": "Dry_Leaf (569).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Dry Leaf/Dry_Leaf (569).jpg"
+      },
+      {
+        "label_en": "Dry Leaf",
+        "filename": "Dry_Leaf (570).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Dry Leaf/Dry_Leaf (570).jpg"
+      },
+      {
+        "label_en": "Dry Leaf",
+        "filename": "Dry_Leaf (571).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Dry Leaf/Dry_Leaf (571).jpg"
+      },
+      {
+        "label_en": "Insect Hole",
+        "filename": "Insect_Hole (340).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Insect Hole/Insect_Hole (340).jpg"
+      },
+      {
+        "label_en": "Insect Hole",
+        "filename": "Insect_Hole (341).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Insect Hole/Insect_Hole (341).jpg"
+      },
+      {
+        "label_en": "Insect Hole",
+        "filename": "Insect_Hole (342).jpg",
+        "orig_split": "Train",
+        "orig_rel_path": "Train/Insect Hole/Insect_Hole (342).jpg"
+      }
+    ],
+    "extra_in_precessed": [
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (100).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (100).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (101).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (101).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (102).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (102).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (103).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (103).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (104).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (104).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (105).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (105).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (106).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (106).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (107).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (107).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (108).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (108).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (109).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (109).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (110).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (110).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (111).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (111).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (112).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (112).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (113).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (113).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (114).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (114).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (115).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (115).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (116).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (116).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (117).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (117).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (118).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (118).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (119).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (119).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (120).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (120).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (121).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (121).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (122).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (122).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (123).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (123).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (124).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (124).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (125).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (125).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (126).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (126).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (127).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (127).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (128).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (128).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (129).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (129).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (130).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (130).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (131).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (131).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (132).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (132).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (133).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (133).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (134).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (134).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (135).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (135).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (136).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (136).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (137).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (137).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (138).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (138).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (139).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (139).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (140).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (140).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (141).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (141).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (142).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (142).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (143).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (143).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (144).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (144).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (145).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (145).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (146).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (146).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (147).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (147).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (148).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (148).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (149).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (149).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (150).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (150).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (151).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (151).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (152).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (152).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (153).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (153).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (154).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (154).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (155).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (155).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (156).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (156).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (157).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (157).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (158).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (158).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (159).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (159).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (160).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (160).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (161).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (161).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (162).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (162).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (163).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (163).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (164).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (164).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (165).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (165).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (166).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (166).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (167).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (167).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (168).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (168).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (169).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (169).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (170).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (170).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (171).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (171).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (172).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (172).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (173).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (173).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (174).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (174).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (175).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (175).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (176).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (176).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (177).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (177).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (178).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (178).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (179).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (179).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (180).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (180).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (181).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (181).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (182).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (182).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (183).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (183).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (184).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (184).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (185).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (185).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (186).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (186).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (187).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (187).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (188).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (188).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (189).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (189).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (190).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (190).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (191).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (191).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (192).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (192).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (193).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (193).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (194).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (194).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (195).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (195).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (196).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (196).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (197).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (197).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (198).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (198).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (199).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (199).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (200).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (200).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (201).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (201).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (202).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (202).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (203).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (203).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (204).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (204).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (205).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (205).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (206).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (206).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (207).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (207).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (208).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (208).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (209).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (209).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (210).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (210).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (211).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (211).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (212).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (212).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (213).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (213).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (214).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (214).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (215).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (215).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (216).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (216).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (217).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (217).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (218).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (218).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (219).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (219).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (220).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (220).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (221).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (221).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (222).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (222).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (223).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (223).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (224).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (224).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (225).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (225).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (226).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (226).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (227).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (227).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (228).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (228).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (229).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (229).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (230).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (230).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (231).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (231).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (232).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (232).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (233).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (233).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (234).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (234).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (235).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (235).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (236).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (236).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (237).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (237).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (238).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (238).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (239).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (239).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (240).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (240).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (241).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (241).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (242).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (242).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (243).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (243).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (244).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (244).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (245).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (245).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (246).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (246).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (247).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (247).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (248).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (248).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (249).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (249).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (250).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (250).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (251).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (251).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (252).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (252).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (65).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (65).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (66).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (66).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (67).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (67).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (68).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (68).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (69).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (69).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (70).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (70).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (71).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (71).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (72).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (72).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (73).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (73).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (74).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (74).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (75).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (75).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (76).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (76).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (77).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (77).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (78).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (78).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (79).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (79).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (80).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (80).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (81).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (81).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (82).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (82).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (83).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (83).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (84).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (84).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (85).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (85).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (86).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (86).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (87).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (87).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (88).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (88).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (89).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (89).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (90).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (90).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (91).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (91).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (92).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (92).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (93).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (93).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (94).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (94).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (95).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (95).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (96).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (96).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (97).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (97).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (98).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (98).jpg"
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (99).jpg",
+        "proc_split": "Train",
+        "proc_rel_path": "Train/Downy Mildew/Downy_Mildew (99).jpg"
+      }
+    ],
+    "moved_between_splits": [
+      {
+        "label_en": "Black Spot",
+        "filename": "Black_Sport (68).jpg",
+        "orig_splits": [
+          "Train"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Train/Black Spot/Black_Sport (68).jpg"
+        ],
+        "proc_paths": [
+          "Test/Black Sport/Black_Sport (68).jpg",
+          "Train/Black Spot/Black_Sport (68).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (1).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (1).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (1).jpg",
+          "Train/Downy Mildew/Downy_Mildew (1).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (10).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (10).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (10).jpg",
+          "Train/Downy Mildew/Downy_Mildew (10).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (11).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (11).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (11).jpg",
+          "Train/Downy Mildew/Downy_Mildew (11).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (12).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (12).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (12).jpg",
+          "Train/Downy Mildew/Downy_Mildew (12).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (13).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (13).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (13).jpg",
+          "Train/Downy Mildew/Downy_Mildew (13).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (14).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (14).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (14).jpg",
+          "Train/Downy Mildew/Downy_Mildew (14).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (15).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (15).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (15).jpg",
+          "Train/Downy Mildew/Downy_Mildew (15).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (16).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (16).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (16).jpg",
+          "Train/Downy Mildew/Downy_Mildew (16).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (17).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (17).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (17).jpg",
+          "Train/Downy Mildew/Downy_Mildew (17).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (18).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (18).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (18).jpg",
+          "Train/Downy Mildew/Downy_Mildew (18).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (19).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (19).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (19).jpg",
+          "Train/Downy Mildew/Downy_Mildew (19).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (2).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (2).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (2).jpg",
+          "Train/Downy Mildew/Downy_Mildew (2).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (20).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (20).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (20).jpg",
+          "Train/Downy Mildew/Downy_Mildew (20).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (21).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (21).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (21).jpg",
+          "Train/Downy Mildew/Downy_Mildew (21).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (22).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (22).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (22).jpg",
+          "Train/Downy Mildew/Downy_Mildew (22).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (23).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (23).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (23).jpg",
+          "Train/Downy Mildew/Downy_Mildew (23).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (24).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (24).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (24).jpg",
+          "Train/Downy Mildew/Downy_Mildew (24).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (25).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (25).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (25).jpg",
+          "Train/Downy Mildew/Downy_Mildew (25).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (26).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (26).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (26).jpg",
+          "Train/Downy Mildew/Downy_Mildew (26).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (27).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (27).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (27).jpg",
+          "Train/Downy Mildew/Downy_Mildew (27).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (28).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (28).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (28).jpg",
+          "Train/Downy Mildew/Downy_Mildew (28).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (29).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (29).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (29).jpg",
+          "Train/Downy Mildew/Downy_Mildew (29).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (3).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (3).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (3).jpg",
+          "Train/Downy Mildew/Downy_Mildew (3).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (30).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (30).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (30).jpg",
+          "Train/Downy Mildew/Downy_Mildew (30).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (31).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (31).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (31).jpg",
+          "Train/Downy Mildew/Downy_Mildew (31).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (32).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (32).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (32).jpg",
+          "Train/Downy Mildew/Downy_Mildew (32).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (33).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (33).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (33).jpg",
+          "Train/Downy Mildew/Downy_Mildew (33).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (34).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (34).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (34).jpg",
+          "Train/Downy Mildew/Downy_Mildew (34).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (35).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (35).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (35).jpg",
+          "Train/Downy Mildew/Downy_Mildew (35).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (36).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (36).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (36).jpg",
+          "Train/Downy Mildew/Downy_Mildew (36).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (37).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (37).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (37).jpg",
+          "Train/Downy Mildew/Downy_Mildew (37).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (38).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (38).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (38).jpg",
+          "Train/Downy Mildew/Downy_Mildew (38).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (39).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (39).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (39).jpg",
+          "Train/Downy Mildew/Downy_Mildew (39).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (4).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (4).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (4).jpg",
+          "Train/Downy Mildew/Downy_Mildew (4).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (40).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (40).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (40).jpg",
+          "Train/Downy Mildew/Downy_Mildew (40).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (41).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (41).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (41).jpg",
+          "Train/Downy Mildew/Downy_Mildew (41).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (42).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (42).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (42).jpg",
+          "Train/Downy Mildew/Downy_Mildew (42).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (43).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (43).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (43).jpg",
+          "Train/Downy Mildew/Downy_Mildew (43).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (44).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (44).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (44).jpg",
+          "Train/Downy Mildew/Downy_Mildew (44).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (45).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (45).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (45).jpg",
+          "Train/Downy Mildew/Downy_Mildew (45).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (46).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (46).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (46).jpg",
+          "Train/Downy Mildew/Downy_Mildew (46).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (47).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (47).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (47).jpg",
+          "Train/Downy Mildew/Downy_Mildew (47).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (48).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (48).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (48).jpg",
+          "Train/Downy Mildew/Downy_Mildew (48).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (49).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (49).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (49).jpg",
+          "Train/Downy Mildew/Downy_Mildew (49).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (5).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (5).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (5).jpg",
+          "Train/Downy Mildew/Downy_Mildew (5).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (50).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (50).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (50).jpg",
+          "Train/Downy Mildew/Downy_Mildew (50).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (51).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (51).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (51).jpg",
+          "Train/Downy Mildew/Downy_Mildew (51).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (52).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (52).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (52).jpg",
+          "Train/Downy Mildew/Downy_Mildew (52).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (53).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (53).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (53).jpg",
+          "Train/Downy Mildew/Downy_Mildew (53).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (54).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (54).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (54).jpg",
+          "Train/Downy Mildew/Downy_Mildew (54).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (55).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (55).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (55).jpg",
+          "Train/Downy Mildew/Downy_Mildew (55).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (56).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (56).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (56).jpg",
+          "Train/Downy Mildew/Downy_Mildew (56).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (57).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (57).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (57).jpg",
+          "Train/Downy Mildew/Downy_Mildew (57).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (58).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (58).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (58).jpg",
+          "Train/Downy Mildew/Downy_Mildew (58).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (59).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (59).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (59).jpg",
+          "Train/Downy Mildew/Downy_Mildew (59).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (6).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (6).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (6).jpg",
+          "Train/Downy Mildew/Downy_Mildew (6).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (60).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (60).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (60).jpg",
+          "Train/Downy Mildew/Downy_Mildew (60).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (61).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (61).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (61).jpg",
+          "Train/Downy Mildew/Downy_Mildew (61).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (62).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (62).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (62).jpg",
+          "Train/Downy Mildew/Downy_Mildew (62).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (63).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (63).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (63).jpg",
+          "Train/Downy Mildew/Downy_Mildew (63).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (64).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (64).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (64).jpg",
+          "Train/Downy Mildew/Downy_Mildew (64).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (7).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (7).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (7).jpg",
+          "Train/Downy Mildew/Downy_Mildew (7).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (8).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (8).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (8).jpg",
+          "Train/Downy Mildew/Downy_Mildew (8).jpg"
+        ]
+      },
+      {
+        "label_en": "Downy Mildew",
+        "filename": "Downy_Mildew (9).jpg",
+        "orig_splits": [
+          "Test"
+        ],
+        "proc_splits": [
+          "Test",
+          "Train"
+        ],
+        "orig_paths": [
+          "Test/Downy Mildew/Downy_Mildew (9).jpg"
+        ],
+        "proc_paths": [
+          "Test/Downy Mildew/Downy_Mildew (9).jpg",
+          "Train/Downy Mildew/Downy_Mildew (9).jpg"
+        ]
+      }
+    ]
+  }
+}
