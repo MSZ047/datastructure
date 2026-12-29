@@ -125,7 +125,7 @@ def experiment_structure(data_dir: Path, results_dir: Path, metrics: dict, repea
         if a["pred"] != b["pred"]:
             pred_mismatch.append({"sample_id": sid, "heap": a["pred"], "full_sort": b["pred"]})
 
-    # ---------- 重复计时 3 次（同一批 491 个测试查询；每轮两种方法各跑一次整批任务）
+    # ---------- 重复计时 repeats 次（同一批 n_test 个测试查询；每轮两种方法各跑一次整批任务）
     query_times = {"full_sort": [], "heap": []}
     for _ in range(repeats):
         t0 = time.perf_counter()
@@ -147,7 +147,7 @@ def experiment_structure(data_dir: Path, results_dir: Path, metrics: dict, repea
         selection_times["heap"].append(
             _time_batch_selection(lib, dists_matrix, ids_tr_arr, k, METHOD_HEAP, out_buf))
 
-    # ---------- 关键操作次数（C11 计数器，全部 491 个查询累计）
+    # ---------- 关键操作次数（C11 计数器，全部 n_test 个查询累计）
     sort_comparisons = int(sort_stats["comparisons"])
     heap_comparisons = int(heap_stats["comparisons"])
     heap_swaps = int(heap_stats["swaps"])
@@ -161,7 +161,8 @@ def experiment_structure(data_dir: Path, results_dir: Path, metrics: dict, repea
         "heap_bytes": (n_train + k) * nb_size,
         "shared_dists_bytes": n_train * 8,
         "note": "按 rose_select 源码中的堆分配精确计算：归并排序分配 arr+tmp 共 2n 个 RoseNeighbor；"
-                "堆方法分配候选数组 n 个 + 容量 K 的堆；两种方法共用 n 个 double 距离数组（13.4 KB，单列）。",
+                "堆方法分配候选数组 n 个 + 容量 K 的堆；两种方法共用 n 个 double 距离数组"
+                f"（{n_train * 8 / 1024:.1f} KB，单列）。",
     }
 
     # ---------- 哈希查找 vs 顺序扫描（特征库 2458 条记录，全部真实编号各查一遍）
@@ -202,12 +203,12 @@ def experiment_structure(data_dir: Path, results_dir: Path, metrics: dict, repea
         "setup": {
             "feature": "deep", "dim": d, "k": k, "n_train": n_train, "n_test": n_test,
             "repeats": repeats, "device": "CPU",
-            "note": "测试集 491 个查询；两组均由 C11 rose_knn/predict 系列函数完成距离、近邻筛选与投票，"
+            "note": f"测试集 {n_test} 个查询；两组均由 C11 rose_knn/predict 系列函数完成距离、近邻筛选与投票，"
                     "Python 只做标准化与调用；计时为同一批任务总耗时（ms），取 3 次中位数。",
         },
         "index_build": {
             "fit_ms_runs": [round(x, 3) for x in fit_times], "fit_ms_median": round(fit_median, 3),
-            "content": "训练集标准化（均值/标准差只从训练集估计，Python/NumPy）+ 训练特征矩阵整理（1720×512 double），"
+            "content": f"训练集标准化（均值/标准差只从训练集估计，Python/NumPy）+ 训练特征矩阵整理（{n_train}×{d} double），"
                        "供 C11 核心直接使用；对应报告中“建索引/训练准备”",
             "feature_library": "C11 链地址法哈希表（样本编号 -> 特征库行号，全量 2458 条）",
             "hash_build_ms_runs": [round(x, 3) for x in hash_build_times],
@@ -317,8 +318,8 @@ def experiment_scaling(clf: RoseKNN, Xte_raw: np.ndarray, results_dir: Path, k: 
         w.writeheader()
         w.writerows(rows)
     return {"k": k, "query_count": q_count, "repeats": repeats, "rows": rows,
-            "note": "把 1720 条训练特征整份复制 1/2/4/8/16 份构造 n=1720…27520（编号加 #份号 保持唯一），"
-                    "仅用于观察规模增长趋势；距离矩阵预计算且不计入筛选计时；Q=60 个测试查询。",
+            "note": f"把 {n0} 条训练特征整份复制 1/2/4/8/16 份构造 n={n0}…{n0 * 16}（编号加 #份号 保持唯一），"
+                    f"仅用于观察规模增长趋势；距离矩阵预计算且不计入筛选计时；Q={q_count} 个测试查询。",
             "csv": "results/scaling_structure.csv"}
 
 
@@ -365,17 +366,21 @@ def parameter_change_stats(data_dir: Path, metrics: dict):
         }
         # 检索方法取反（不改变 K）：最终模型在测试集上的 K 与结构统一记录
         out[kind] = res
-    # 验收样例中的参数切换：传统特征下 S0036 K=1 -> K=5
+    # 演示样本的参数切换：深度与传统特征下 K=1/3/5、heap/full_sort 的预测变化
     demo = metrics["demo"]
-    out["demo_S0036"] = {
+    out["demo_sample"] = {
         "sample_id": demo["sample_id"], "true_zh": demo["true_zh"],
-        "deep_k1_or_final": {"k": demo["deep_final"]["k"], "pred_zh": demo["deep_final"]["pred_zh"]},
-        "deep_k5": {"pred_zh": demo["deep_k5"]["pred_zh"]},
+        "deep_final": {"k": demo["deep_final"]["k"], "pred_zh": demo["deep_final"]["pred_zh"]},
+        "deep_k3": {"k": 3, "pred_zh": demo["deep_k3"]["pred_zh"]},
+        "deep_k5": {"k": 5, "pred_zh": demo["deep_k5"]["pred_zh"]},
         "traditional_final": {"k": demo["traditional_final"]["k"],
                                "pred_zh": demo["traditional_final"]["pred_zh"]},
-        "traditional_k5": {"pred_zh": demo["traditional_k5"]["pred_zh"]},
-        "note": "同一张测试图 S0036：深度特征在 K=1/3/5 下均判为黑斑病；传统特征 K=1 误判为健康叶，"
-                "把 K 改为 5 后 3 票黑斑病 vs 2 票健康叶，改判为黑斑病（与真实类别一致）。",
+        "traditional_k5": {"k": 5, "pred_zh": demo["traditional_k5"]["pred_zh"]},
+        "note": (f"演示测试图 {demo['sample_id']}（真实 {demo['true_label']} {demo['true_zh']}）："
+                 f"深度特征 K={demo['deep_final']['k']} 预测 {demo['deep_final']['pred_zh']}，"
+                 f"K=3 预测 {demo['deep_k3']['pred_zh']}，K=5 预测 {demo['deep_k5']['pred_zh']}；"
+                 f"传统特征 K={demo['traditional_final']['k']} 预测 {demo['traditional_final']['pred_zh']}，"
+                 f"K=5 预测 {demo['traditional_k5']['pred_zh']}。"),
     }
     return out
 

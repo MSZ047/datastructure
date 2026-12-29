@@ -248,8 +248,23 @@ def extract_all_features(data_dir: Path, force: bool = False, which: str = "both
     if which in ("both", "trad"):
         if trad_npz.exists() and not force:
             z = np.load(trad_npz, allow_pickle=False)
-            if len(z["ids"]) == n:
-                print(f"[特征] 复用传统特征缓存 {trad_npz}，形状 {z['X'].shape}")
+            same_ids = len(z["ids"]) == n and [str(s) for s in z["ids"]] == [str(s) for s in ids]
+            if len(z["ids"]) == n and same_ids:
+                if not np.array_equal(z["split"].astype(str), split):
+                    np.savez_compressed(trad_npz, X=z["X"], ids=z["ids"], y=z["y"], split=split)
+                    print(f"[特征] 复用传统特征缓存 {trad_npz}，形状 {z['X'].shape}，并按新 split.csv 刷新 split 标注")
+                else:
+                    print(f"[特征] 复用传统特征缓存 {trad_npz}，形状 {z['X'].shape}")
+            elif len(z["ids"]) == n:
+                # 样本顺序/编号变了（如换了划分清单）：按 split.csv 重排缓存行
+                pos = {str(s): i for i, s in enumerate(z["ids"])}
+                if all(str(s) in pos for s in ids):
+                    order = np.array([pos[str(s)] for s in ids], dtype=np.int64)
+                    Xr = z["X"][order]
+                    np.savez_compressed(trad_npz, X=Xr, ids=ids, y=y, split=split)
+                    print(f"[特征] 复用传统特征缓存 {trad_npz}，按新 split.csv 重排样本并刷新 split 标注")
+                else:
+                    force = True
             else:
                 force = True
         if not trad_npz.exists() or force:
@@ -279,8 +294,22 @@ def extract_all_features(data_dir: Path, force: bool = False, which: str = "both
     if which in ("both", "deep"):
         if deep_npz.exists() and not force:
             z = np.load(deep_npz, allow_pickle=False)
-            if len(z["ids"]) == n:
-                print(f"[特征] 复用深度特征缓存 {deep_npz}，形状 {z['X'].shape}")
+            same_ids = len(z["ids"]) == n and [str(s) for s in z["ids"]] == [str(s) for s in ids]
+            if len(z["ids"]) == n and same_ids:
+                if not np.array_equal(z["split"].astype(str), split):
+                    np.savez_compressed(deep_npz, X=z["X"], ids=z["ids"], y=z["y"], split=split)
+                    print(f"[特征] 复用深度特征缓存 {deep_npz}，形状 {z['X'].shape}，并按新 split.csv 刷新 split 标注")
+                else:
+                    print(f"[特征] 复用深度特征缓存 {deep_npz}，形状 {z['X'].shape}")
+            elif len(z["ids"]) == n:
+                pos = {str(s): i for i, s in enumerate(z["ids"])}
+                if all(str(s) in pos for s in ids):
+                    order = np.array([pos[str(s)] for s in ids], dtype=np.int64)
+                    Xr = z["X"][order]
+                    np.savez_compressed(deep_npz, X=Xr, ids=ids, y=y, split=split)
+                    print(f"[特征] 复用深度特征缓存 {deep_npz}，按新 split.csv 重排样本并刷新 split 标注")
+                else:
+                    force = True
             else:
                 force = True
         if not deep_npz.exists() or force:

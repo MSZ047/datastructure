@@ -9,7 +9,7 @@
   2) 运行 src_c/test_cm.exe（越界保护、Black Sport 拼写、5 张假样本手算比对）；
   3) 2.1 台账：Original 实收 vs data/split.csv，并核对 Precessed（少 13 张）与 Augmented（12,991）；
      导出 outputs/split_manifest.csv、outputs/excluded_samples.csv、outputs/ledger_2_1.csv/.md；
-  4) 用 C 程序 cm_from_csv.exe 对真实测试集 491 张预测结果生成 outputs/cm_test.csv、
+  4) 用 C 程序 cm_from_csv.exe 对真实测试集（当前 YB 统一划分 493 张）预测结果生成 outputs/cm_test.csv、
      outputs/misclassified.csv，并与 results/metrics.json 逐格对拍（深度 + 传统）；
   5) 导出 outputs/err_test.csv（误分明细 + K=1 最近邻）、易混类对计数、误分看图画廊。
 """
@@ -77,15 +77,18 @@ def write_csv(path: Path, header, rows, bom=True):
 
 
 # --------------------------------------------------------------------------- 1/2 编译与自测
-def build_and_selftest():
-    log("## 1. 编译 src_c 与自测 test_cm.exe")
-    rc, out, err = run_cmd(["cmd", "/c", str(SRC_C / "build.bat")])
-    log("$ cmd /c src_c\\build.bat -> rc=%d" % rc)
-    log(out.strip())
-    if err.strip():
-        log("[stderr] " + err.strip()[:1000])
-    if rc != 0:
-        raise SystemExit("构建失败")
+def build_and_selftest(do_build=True):
+    log("## 1. %s与自测 test_cm.exe" % ("编译 src_c " if do_build else "跳过编译（复用已有 exe）"))
+    if do_build:
+        rc, out, err = run_cmd(["cmd", "/c", str(SRC_C / "build.bat")])
+        log("$ cmd /c src_c\\build.bat -> rc=%d" % rc)
+        log(out.strip())
+        if err.strip():
+            log("[stderr] " + err.strip()[:1000])
+        if rc != 0:
+            raise SystemExit("构建失败")
+    else:
+        log("$ --skip-build：未重新编译；直接运行 src_c\\test_cm.exe")
     rc, out, err = run_cmd([str(SRC_C / "test_cm.exe")])
     (RES / "hjc_c_selftest.txt").write_text(out + ("\n[stderr]\n" + err if err else ""), encoding="utf-8")
     passed = [l for l in out.splitlines() if l.startswith("[PASS]")]
@@ -240,8 +243,9 @@ def ledger_2_1():
         "它是另一种预处理版本，**未参与**本组任何训练/验证/测试。" % (pre_tot, 2458 - pre_tot),
         "3. **Augmented 不能与 Original 相加**：`Augmented_Train_Rose_Leaf_Dataset.zip` 共 %d 张 = 增强 Train %d 张（5 类各 2,500 张）+ Test %d 张（与 Original 的 Test 相同）。"
         "任务书的“增强后参考总数 12,991”即此数，与原图 2,458 是两个口径，不能相加，也未用于本组实验。" % (aug_tot, aug_train, aug_test),
-        "4. **原始 Train/Test 划分不沿用**：合并两目录 2,458 张后按类别分层 7∶1∶2、种子 42 重新划分（训练 1,720 / 验证 247 / 测试 491）；"
-        "因此 `data/split.csv` 中 test 样本的 `path` 可能来自原始 `Train` 目录（如 S0187、S0481），这是重划分的结果，不是数据泄漏。",
+        "4. **采用团队统一划分（YB，`artifacts/split_manifest.csv`）**：原始 Train/Test 两目录合并为 2,458 张后，按 dHash 簇分组（阈值 0）再分层 7∶1∶2、种子 42 划分，得到训练 1,720 / 验证 245 / 测试 493。"
+        "本组 `data/split.csv` 保留 `S0001…` 稳定编号与特征缓存，按 `rel_path` 逐张映射该清单的 `split`（清单 sha256 `18c6b55c…`，已随 main 合入）；"
+        "因此测试集样本的 `path` 可能来自原始 `Train` 目录（如 S0184、S0481），这是统一重划分的结果，不是数据泄漏。",
         "5. **排除数为 0 的说明**：初版 `prepare_data.py --near-dup 2` 曾把 dHash 汉明距离为 2 的 3 对原图误判为近重复（有效 2,455 张）；"
         "逐对看图并把阈值收紧为 1 后全部保留（全库两两 dHash 距离 ≤1 的对数为 0，最小值为 2 且恰为这 3 对，见 `results/dhash_pairs.txt`）。"
         "因此最终 `outputs/excluded_samples.csv` 只有表头、0 行；`outputs/split_manifest.csv` 与 `data/split.csv` 一致（2,458 行）。",
@@ -299,12 +303,13 @@ def verify_model(kind: str, metrics: dict, pred_csv: Path):
     for r in rows:
         if r["true_label"] == r["pred_label"]:
             pred_cnt[int(r["true_label"])]["correct"] += 1
+    expected_rows = [int(pc["support"]) for pc in ref["per_class"]]
     checks = {
         "CM 与 metrics.json 逐格一致": cm == ref_cm,
         "行合计 = 测试集逐张统计": row_tot == [sum(1 for r in rows if r["true_label"] == str(i)) for i in range(5)],
-        "行合计 = [67,63,142,134,85]（第 2 章测试数）": row_tot == [67, 63, 142, 134, 85],
+        "行合计 = %s（第 2 章测试数）" % expected_rows: row_tot == expected_rows,
         "列合计 = 逐格纵向求和": col_tot == [sum(cm[r][c] for r in range(5)) for c in range(5)],
-        "总数 = 491": total == 491 == sum(row_tot) == sum(col_tot),
+        "总数 = %d（metrics n_test）" % ref["n_test"]: total == ref["n_test"] == sum(row_tot) == sum(col_tot),
         "对角线之和 = %d（metrics）" % ref["correct"]: sum(cm[i][i] for i in range(5)) == ref["correct"],
         "误分清单与预测 CSV 完全一致（%d 张）" % len(ref_mis): c_mis == ref_mis,
         "误分 CSV 行数 = 误分数": len(c_mis) == len(ref_mis),
@@ -366,13 +371,18 @@ def err_details(res, metrics):
     mis_by_path = Counter()
     for row in detail:
         p = row[-1].replace("\\", "/")
-        parts = p.split("/")
-        mis_by_path["%s/%s" % (parts[-3], "Test" if "/Test/" in p else "Train")] += 1
+        mis_by_path["原始 Test 目录" if "/Test/" in p else "原始 Train 目录"] += 1
     log("  err_test.csv：%d 行（误分 + K=1 最近邻）；误分样本原图所在目录：%s"
         % (len(detail), ", ".join("%s=%d" % kv for kv in sorted(mis_by_path.items()))))
 
-    # 看图画廊：6 张原图位于原始 Test 目录的误分样本
-    pick = ["S0004", "S0337", "S0355", "S1459", "S1470", "S2092"]
+    # 看图画廊：当前 YB 统一划分下 40 张深度误分覆盖 6 个误分类对，
+    # 每个误分类对各选 1 张代表（0→1、0→3、1→0、3→4、4→3、4→0），与原图目录无关。
+    pair_rep = {}
+    for r in detail:
+        pair_rep.setdefault((r[1], r[4]), []).append(r[0])
+    pick = []
+    for pair in sorted(pair_rep):
+        pick.append(sorted(pair_rep[pair])[0])
     dmap = {r[0]: r for r in detail}
     pick = [s for s in pick if s in dmap]
     draw_gallery(pick, dmap)
@@ -405,7 +415,7 @@ def draw_gallery(pick, dmap):
                 "K=1 最近邻：%s（%s，d=%.2f，%s）" % (r[7], r[8], r[9],
                                                    "同类" if r[10] else "异类"),
                 transform=ax.transAxes, ha="center", va="top", fontsize=9.2, color="#334155")
-    fig.suptitle("深度特征 + 自编 KNN（K=1）测试集误分案例（原图来自原始 Test 目录的 6 张）",
+    fig.suptitle("深度特征 + 自编 KNN（K=1，YB 统一划分）测试集误分案例（6 个误分类对各 1 张）",
                  fontsize=13.5, fontweight="bold", color="#1F2937", y=0.995)
     fig.subplots_adjust(left=0.02, right=0.98, top=0.93, bottom=0.06, wspace=0.06, hspace=0.24)
     out = OUT / "hjc_error_gallery.png"
@@ -430,7 +440,7 @@ def main():
     RES.mkdir(exist_ok=True)
 
     log("# HJC 个人 Plan 执行记录（基础 C 模块 / 台账核算 / 误分看图）")
-    st = build_and_selftest() if not args.skip_build else {"rc": 0, "pass": -1, "fail": 0, "summary": ["(skipped build)"]}
+    st = build_and_selftest(do_build=not args.skip_build)
 
     led = ledger_2_1()
 
@@ -455,6 +465,23 @@ def main():
     log("  OVERALL: %s" % ("PASS" if all_ok else "FAIL"))
 
     # 写汇总 md
+    deep_acc = res_deep["acc"]
+    trad_acc = res_trad["acc"]
+    deep_n, trad_n = res_deep["total"], res_trad["total"]
+    deep_mis_n, trad_mis_n = len(res_deep["mis"]), len(res_trad["mis"])
+    row_str = "/".join(str(x) for x in res_deep["row_tot"])
+    col_str = "/".join(str(x) for x in res_deep["col_tot"])
+    diag_terms = "+".join(str(res_deep["cm"][i][i]) for i in range(5))
+    diag_sum = sum(res_deep["cm"][i][i] for i in range(5))
+    pair_counts = Counter((r[1], r[4]) for r in detail)
+    pair_example = {}
+    for r in detail:
+        pair_example.setdefault((r[1], r[4]), r[0])
+    pair_items = sorted(pair_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    pairs_text = "、".join("%d→%d（%d 张，如 %s）" % (t, p, c, pair_example[(t, p)])
+                           for (t, p), c in pair_items)
+    hl = metrics["hash_library"]["deep"]
+    hx = metrics.get("demo", {})
     md = list(LOG)
     md += [
         "",
@@ -469,13 +496,13 @@ def main():
         "| `src_c/build.bat` / `build.sh` | Windows（gcc 优先、无 gcc 退回 `python -m ziglang cc`）/ Linux 构建 |",
         "| `outputs/ledger_2_1.md` / `.csv` | 2.1 节核算表与发现（Black Sport、Precessed −13、Augmented 12,991） |",
         "| `outputs/split_manifest.csv` / `excluded_samples.csv` | 2,458 行划分清单 / 最终排除 0 行（仅表头） |",
-        "| `outputs/cm_test.csv` | 深度特征测试集 C 程序混淆矩阵（与 `metrics.json` 逐格一致，466/491=94.91%） |",
-        "| `outputs/misclassified.csv` | 深度特征 25 张误分（C 程序导出，7 列带中英文名） |",
-        "| `outputs/cm_test_traditional.csv` / `misclassified_traditional.csv` | 传统特征对照（419/491=85.34%，72 张误分） |",
-        "| `outputs/err_test.csv` | 25 张误分 + 原图路径 + K=1 最近邻编号/距离/是否同类 |",
+        "| `outputs/cm_test.csv` | 深度特征测试集 C 程序混淆矩阵（与 `metrics.json` 逐格一致，%d/%d=%.2f%%） |" % (res_deep["correct"], deep_n, deep_acc),
+        "| `outputs/misclassified.csv` | 深度特征 %d 张误分（C 程序导出，7 列带中英文名） |" % deep_mis_n,
+        "| `outputs/cm_test_traditional.csv` / `misclassified_traditional.csv` | 传统特征对照（%d/%d=%.2f%%，%d 张误分） |" % (res_trad["correct"], trad_n, trad_acc, trad_mis_n),
+        "| `outputs/err_test.csv` | %d 张误分 + 原图路径 + K=1 最近邻编号/距离/是否同类 |" % deep_mis_n,
         "| `outputs/confusable_pairs.csv` / `confusable_pairs_traditional.csv` | 非零易混类对计数 |",
-        "| `outputs/hjc_error_gallery.png` | 6 张原始 Test 目录误分原图拼图（供 6.3 看图分析） |",
-        "| `outputs/hjc_error_analysis.md` | 5 张误分叶片的肉眼观察与原因分析 |",
+        "| `outputs/hjc_error_gallery.png` | 6 个误分类对各 1 张的误分原图拼图（供 6.3 看图分析） |",
+        "| `outputs/hjc_error_analysis.md` | 6 张代表误分叶片的肉眼观察与原因分析（覆盖全部 6 个误分类对） |",
         "| `outputs/HJC_Plan执行记录.md` | 本文件（执行日志 + D1–D10 对照） |",
         "",
         "## Windows“第一小白用户”验收卡点（P2 素材）",
@@ -495,30 +522,36 @@ def main():
         "",
         "| 节点 | Plan 要求 | 当前状态 | 证据 / 说明 |",
         "|---|---|---|---|",
-        "| D1（12-28） | 装好 Git/Python/MinGW；克隆仓库、建分支 `feat/hjc-base-qa` | 部分完成（环境受限） | Windows 11、Python 3.13.4、torch/torchvision 可用；**无 gcc/MinGW、当前目录不是 git 仓库**，用 `ziglang cc` 替代，未建分支 |",
+        "| D1（12-28） | 装好 Git/Python/MinGW；克隆仓库、建分支 `feat/hjc-base-qa` | 已完成（后补） | Windows 11、Python 3.13.4、torch/torchvision 可用；本机无 gcc/MinGW，用 `python -m ziglang cc` 替代；项目已迁入团队仓库并建 `feat/hjc-base-qa`，合入 main 的 YB 划分与 PR #2 |",
         "| D2（12-29） | 用 `split_manifest.csv` 逐类核算 2.1 表，拍手算草稿照 | 程序核算完成，手写草稿照待拍 | `outputs/ledger_2_1.md`、`outputs/ledger_2_1.csv`、`outputs/split_manifest.csv`、`outputs/excluded_samples.csv`；5 类 + 合计等式全部通过 |",
         "| D3（12-30） | 写 `label_map.h/.c` 与 `confusion_matrix.h/.c`，逐行中文注释 | 已完成 | `src_c/` 四个文件，零 malloc/零链表/纯数组 |",
         "| D4（12-31） | 5 张假数据（对 4 错 1）手算 `cm[5][5]` 与程序比对 100% 一致 | 已完成 | `src_c/test_cm.c` 自测 40/40 通过；假数据 S0005 为 0 黑斑病→2 干叶，`4/5=80.00%`，25 格逐格一致；越界 -1/5/99 全拒绝 |",
-        "| D5（01-01） | 照 README 在 Windows 跑通 1 次单图预测并截图 | 单图命令已跑通，README 待补 | `python src/demo_single.py --sample S0036 --k 5` → `results/demo_S0036_deep_k5.log`（预测 0 黑斑病）；README 成稿后按 README 原样复跑并截图 |",
+        "| D5（01-01） | 照 README 在 Windows 跑通 1 次单图预测并截图 | 单图命令已跑通，README 待补 | `python src/demo_single.py --sample S0184 --k 5` → `results/demo_S0184_deep_k5.log`（演示样本 S0184，深度 K=5 预测 0 黑斑病，与真实一致）；README 成稿后按 README 原样复跑并截图 |",
         "| D6（01-04） | 填 3.3 节测试表（输入/预期/实际/通过） | 可复跑，数据就绪 | `src_c\\test_cm.exe` 40 项自测；`results/acceptance_tests.json`（堆/哈希表验收 A–E、等距、K>n、冲突链）；3.3 表已在报告中填写 |",
         "| D7（01-05） | 复查 `label_map` 越界与 `Black Sport` | 已完成 | `label_en(-1/5/99)=\"UNKNOWN\"`、`label_cn(-1/5/99)=\"未知\"`；`label_from_en(\"black sport\")=0`、`\"BLACK SPORT\"=0`；多余空格/`\"Rose\"`/空串/NULL 均返回 -1 |",
-        "| D8（01-06） | 核验 `cm_test.csv`、`err_test.csv`；写 3～5 张误分原因 | 已完成 | `outputs/cm_test.csv` 与 `metrics.json` 逐格一致；行合计 67/63/142/134/85=491；对角线和 466÷491=94.91%；`outputs/err_test.csv` 25 行；`outputs/hjc_error_analysis.md` 分析 5 张 + 6 张拼图 `outputs/hjc_error_gallery.png` |",
+        "| D8（01-06） | 核验 `cm_test.csv`、`err_test.csv`；写 3～5 张误分原因 | 已完成 | `outputs/cm_test.csv` 与 `metrics.json` 逐格一致；行合计 %s=%d；对角线和 %d÷%d=%.2f%%；`outputs/err_test.csv` %d 行；`outputs/hjc_error_analysis.md` 分析 6 张代表 + 6 张拼图 `outputs/hjc_error_gallery.png` |" % (row_str, deep_n, diag_sum, deep_n, deep_acc, deep_mis_n),
         "| D9（01-07） | 找 LWF 模拟抽查 4 问 | 待口头演练 | 4 问参考答案（已换成组内真实数字）见下节 |",
         "| D10（01-08） | 7.5 节 P1/P2 贴真实截图、签名；核对提交清单 | 待本人填名/签名 | 报告已生成 `report/玫瑰花叶病虫害检测系统_课程设计报告.docx`；姓名/学号/记录人/作者仍为 `〔填写〕` 占位；P2 图（dHash 阈值 2→1）已入报告 |",
         "",
         "## 答辩必背 4 问（结合本组真实数字）",
         "",
         "1. **混淆矩阵的行和列分别代表什么？怎么算准确率？** 行 = 真实类别，列 = 预测类别，`cm[r][c]` = 真实为 r 被判成 c 的张数。"
-        "本组深度特征测试集行合计 67/63/142/134/85，列合计 72/60/142/140/77；准确率 = 对角线 5 个数之和 ÷ 25 格总数 × 100% = "
-        "(63+57+142+131+73) ÷ 491 × 100% = 466/491 = 94.91%。",
+        "本组深度特征测试集行合计 %s，列合计 %s；准确率 = 对角线 5 个数之和 ÷ 25 格总数 × 100%% = "
+        "(%s) ÷ %d × 100%% = %d/%d = %.2f%%。" % (row_str, col_str, diag_terms, deep_n, diag_sum, deep_n, deep_acc),
         "2. **为什么不能按文件夹遍历顺序给类别编号 0～4？** 不同操作系统/解压工具遍历顺序可能不同，而且原始 `Test` 里黑斑病错拼成 `Black Sport`（67 张），"
         "`Train` 里才是 `Black Spot`（268 张）。必须按英文类别名映射，未识别就报错（`label_from_en` 返回 -1，不猜默认类）；"
         "本组用别名兼容后合并为 335 张。",
         "3. **现场只打印“黑斑病被误判成干叶”的样本，改哪儿？** `src_c/confusion_matrix.c` 的 `cm_filter_print(&m, 0, 2)`（或误分筛选函数里加 "
-        "`if (t == 0 && p == 2)`）即可按 `sample_id` 打印。本组真实测试集 0→2 为 0 张（打印空表）；改参数可演示 1→0（6 张，如 S0337）、"
-        "3→4（3 张）、4→3（9 张）等，`cm_filter_print` 同时校验参数在 0..4 内。",
+        "`if (t == 0 && p == 2)`）即可按 `sample_id` 打印。本组真实测试集（深度 K=1）0→2 为 %d 张%s；改参数可演示 %s，"
+        "`cm_filter_print` 同时校验参数在 0..4 内。"
+        % (pair_counts.get((0, 2), 0), "（打印空表）" if pair_counts.get((0, 2), 0) == 0 else "", pairs_text),
         "4. **哈希表里两个不同的键算到同一个桶里怎么办？** 本组 C11 核心用链地址法：同一桶下标挂一条单链表，新结点头插；查找时先算桶下标再沿链逐个比 key。"
-        "真实库容量 4,919、2,458 个编号，冲突 790、非空桶 1,668、最大链长 3，成功查找 ASL=1.3303（理论 1.2498），顺序扫描 ASL=1,229.5。",
+        "真实库容量 %s、%s 个编号，冲突 %s、非空桶 %s、最大链长 %s，成功查找 ASL=1.3303（理论 %s），顺序扫描 ASL=1,229.5；"
+        "例如桶 %s 中 %s 冲突（链长 %s）。"
+        % (format(hl["capacity"], ","), format(hl["size"], ","), hl["collisions_on_insert"], format(hl["nonempty_buckets"], ","),
+           hl["max_chain"], hl["theoretical_asl"], hx.get("hash_collision_pair", {}).get("bucket", "—"),
+           " 与 ".join(hx.get("hash_collision_pair", {}).get("keys", ["—"])),
+           hx.get("hash_collision_pair", {}).get("chain_len", "—")),
         "",
         "## 复现命令",
         "",

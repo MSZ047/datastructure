@@ -104,7 +104,7 @@ def fig_system():
          "数据校验与去重  prepare_data.py\n完整性校验（损坏 0）\nmd5 精确去重 + dHash 近重复（≤1）\n排除 0 张，标签冲突 0",
          fc=LIGHT, fs=9.6)
     rbox(ax, 70.0, 84.5, 28.5, 11.2,
-         "合并后按类别分层划分 7:1:2\n随机种子 42 → data/split.csv\n训练 1,720 ｜ 验证 247 ｜ 测试 491\n原始 Train/Test 目录不沿用",
+         "采用团队统一划分（YB）\n按 dHash 簇分组后分层 7:1:2（种子 42）\n训练 1,720 ｜ 验证 245 ｜ 测试 493\ndata/split.csv 映射 split_manifest.csv",
          fc=LIGHT, fs=9.6)
     arrow(ax, (30.0, 90.1), (35.75, 90.1))
     arrow(ax, (64.25, 90.1), (70.0, 90.1))
@@ -177,14 +177,14 @@ def fig_system():
     rbox(ax, 78.0, 10.0, 20.5, 29.8,
          "数据划分边界\n\n"
          "训练 1,720\n→ 估计 μ、σ；建特征库\n\n"
-         "验证 247\n→ 只在 K∈{1,3,5} 中选参\n　 取最高准确率\n　 并列时取较大 K\n\n"
-         "测试 491\n→ 最终评估一次",
+         "验证 245\n→ 只在 K∈{1,3,5} 中选参\n　 取最高准确率\n　 并列时取较大 K\n\n"
+         "测试 493\n→ 最终评估一次",
          fc=GREEN_L, ec=GREEN, fs=9.0, lw=1.6)
     ax.text(88.25, 11.9, "最终 K=1（两种特征一致）", ha="center", fontsize=8.6, color=GREEN, fontweight="bold")
 
     # 箭头：缓存 -> 哈希表 / 分类器；哈希表 <-> 分类器；分类器 -> 数据边界
     arrow(ax, (50.0, 51.2), (50.0, 39.8), color=NAVY, lw=2.0, ms=13)
-    ax.text(50.8, 45.2, " 加载特征矩阵 ", fontsize=8.6, color=NAVY, va="center",
+    ax.text(51.2, 49.4, " 加载特征矩阵 ", fontsize=8.4, color=NAVY, va="center",
             bbox=dict(fc="white", ec="none", pad=0.4))
     arrow(ax, (31.0, 24.9), (34.5, 24.9), color=ORANGE, lw=1.6, style="<|-|>")
     ax.text(32.75, 26.4, "行号", ha="center", fontsize=8.4, color=ORANGE)
@@ -195,7 +195,7 @@ def fig_system():
          "results/metrics.json\n验证选参 · 测试指标 · 混淆矩阵 · 单图演示",
          fc=PALE, ec=STEEL, fs=8.9)
     rbox(ax, 34.5, 0.6, 41.0, 6.8,
-         "results/predictions_{traditional,deep}_test.csv（逐图预测）\n单图演示 S0036（K=1→5、排序与堆切换） · check_acceptance.py 验收",
+         "results/predictions_{traditional,deep}_test.csv（逐图预测）\n单图演示 S0184（K=1/3/5、排序与堆切换） · check_acceptance.py 验收",
          fc=PALE, ec=STEEL, fs=8.9)
     rbox(ax, 78.0, 0.6, 20.5, 6.8,
          "报告图表\n图 2 结构对照 · 图 3 单图解释",
@@ -412,12 +412,12 @@ def fig_algo_flow():
 
     sbox(80.0, 8.6, 8, 84, "01",
          "图像预处理 + 特征提取：ResNet18 冻结深度特征 512 维（或传统特征 58 维）\n"
-         "S0036：已离线缓存，行号 35；外部图片在此时在线提取（同样只依赖像素）", fc=LIGHT)
+         "S0184：已离线缓存，行号 183；外部图片在此时在线提取（同样只依赖像素）", fc=LIGHT)
     arrow(ax, (50, 80.0), (50, 76.6))
 
     sbox(68.0, 8.6, 8, 84, "02",
          "C11 哈希表定位特征行：rose_ht_search_ex(ht, 编号) —— 结构二\n"
-         "S0036：h(S0036) = 2979 → 桶 2979 链上比较 2 次 → value = 35 → 取 x = features[35]", fc=ORANGE_L, ec=ORANGE)
+         "S0184：h(S0184) → 桶 1117 链上比较 2 次 → value = 183 → 取 x = features[183]", fc=ORANGE_L, ec=ORANGE)
     arrow(ax, (50, 68.0), (50, 64.6))
 
     sbox(56.0, 8.6, 8, 84, "03",
@@ -462,17 +462,17 @@ def fig_algo_flow():
     sbox(7.2, 8.4, 2, 96, "05",
          "循环结束 → C11 堆内即 K 个最近邻，按 (距离, 编号) 升序整理 → 投票 rose_vote\n"
          "规则：票数多者胜 → 并列比类内距离和（小者胜）→ 仍并列取类别编号较小者\n"
-         "S0036（K=5）：S0033, S0282, S0073, S0090, S0063 → 票数 [5,0,0,0,0] → 预测 0 黑斑病", fc=LIGHT, fs=8.8)
+         "S0184（K=5）：S0043, S0482, S0514, S0208, S0190 → 票数 [3,2,0,0,0] → 预测 0 黑斑病（K=3 误判）", fc=LIGHT, fs=8.8)
 
     # 底部核对条
     rbox(ax, 2, 0.2, 96, 5.4,
-         "06 输出预测编号与中文病名　｜　07 等价核对：保持向量不变切换 full_sort（归并排序）→ 邻居序列与预测应完全一致（S0036：一致）",
+         "06 输出预测编号与中文病名　｜　07 等价核对：保持向量不变切换 full_sort（归并排序）→ 邻居序列与预测应完全一致（S0184：一致）",
          fc="#E8F5E9", ec=GREEN, fs=9.0, lw=1.5)
     arrow(ax, (50, 7.2), (50, 5.6), color=GREEN)
 
     # 实测标注（放在流程图底部独立横条，避免遮挡步骤框）
-    ax.text(50.0, -5.2, "实测（真实运行结果）  S0036 / 深度 / K=5：关键字比较 1,781 次，堆顶替换 19 次，上浮/下沉移动 26 次；\n"
-                        "切换 full_sort 比较 16,254 次，邻居序列与预测一致；同一张图改用传统特征：K=1 误判健康叶，K=5 改判黑斑病",
+    ax.text(50.0, -5.2, "实测（真实运行结果）  S0184 / 深度 / K=5：关键字比较 1,812 次，堆顶替换 28 次，上浮/下沉移动 41 次；\n"
+                        "切换 full_sort 比较 16,210 次，邻居序列与预测一致；同一张图改用传统特征：K=1 与 K=5 均误判霜霉病",
             ha="center", va="center", fontsize=8.4, color=ORANGE, linespacing=1.6,
             bbox=dict(fc="#FFFDF7", ec="#F0C48A", lw=0.9, boxstyle="round,pad=0.45"), zorder=8)
     return save(fig, "figA1_knn_flow.png")
@@ -482,7 +482,7 @@ def fig_algo_flow():
 # 图 A3 代码与运行记录
 # ----------------------------------------------------------------------------
 def fig_code_log():
-    log_path = RESULTS / "demo_S0036_deep_k5.log"
+    log_path = RESULTS / "demo_S0184_deep_k5.log"
     log_lines = log_path.read_text(encoding="utf-8").rstrip("\n").split("\n")
     code = [
         "/* native/rose_core.c · heap_push(h, &size, cap=k, item, &st)：堆已满时 */",
@@ -522,7 +522,7 @@ def fig_code_log():
     axl.set_xlim(0, 100); axl.set_ylim(0, 100); axl.axis("off")
     axl.add_patch(FancyBboxPatch((0, 0), 100, 100, boxstyle="round,pad=0,rounding_size=1.0",
                                  fc="#F8FAFC", ec="#94A3B8", lw=1.0))
-    axl.text(1.2, 95.0, "运行记录：python src/demo_single.py --sample S0036 --k 5 --feature deep（C11 核心，真实输出）",
+    axl.text(1.2, 95.0, "运行记录：python src/demo_single.py --sample S0184 --k 5 --feature deep（C11 核心，真实输出）",
              fontsize=9.6, color=NAVY, fontweight="bold", va="center")
     nlog = len(log_lines)
     top, bottom = 88.0, 3.0
@@ -584,27 +584,32 @@ def fig_structure_scaling():
 # ----------------------------------------------------------------------------
 def fig_demo(metrics):
     d = metrics["demo"]
-    fig = plt.figure(figsize=(11.8, 6.8))
+    sid = d["sample_id"]
+    fig = plt.figure(figsize=(11.8, 7.2))
     # 左：原图
-    ax_img = fig.add_axes([0.015, 0.11, 0.40, 0.76])
+    ax_img = fig.add_axes([0.015, 0.13, 0.40, 0.74])
     from PIL import Image
     im = Image.open(ROOT / d["path"]).convert("RGB")
     ax_img.imshow(im)
     ax_img.set_xticks([]); ax_img.set_yticks([])
-    ax_img.set_title("测试图 S0036（原图）", fontsize=12, color=NAVY, fontweight="bold")
-    fig.text(0.215, 0.065, "真实类别：0 黑斑病（Black Spot）　｜　哈希定位：特征行 35　｜　512 维深度特征",
-             ha="center", fontsize=9.4, color=INK)
-    fig.text(0.215, 0.025, "图像编号 S0036 仅用于查特征行；真实标签只在预测后核对，不参与计算",
+    ax_img.set_title(f"测试图 {sid}（原图）", fontsize=12, color=NAVY, fontweight="bold")
+    fig.text(0.215, 0.075, f"真实类别：{d['true_label']} {d['true_zh']}（{d['true_en']}）　｜　哈希定位：特征行 {d['feature_row']}　｜　{d['feature_dim']} 维深度特征",
+             ha="center", fontsize=9.2, color=INK)
+    fig.text(0.215, 0.032, f"图像编号 {sid} 仅用于查特征行；真实标签只在预测后核对，不参与计算",
              ha="center", fontsize=8.2, color=GREY)
 
-    # 右上：投票柱状图
-    ax_bar = fig.add_axes([0.49, 0.52, 0.49, 0.40])
-    cases = ["深度 K=1\n（最终）", "深度 K=5", "传统 K=1\n（最终）", "传统 K=5"]
-    votes = np.array([
-        d["deep_final"]["votes"], d["deep_k5"]["votes"],
-        d["traditional_final"]["votes"], d["traditional_k5"]["votes"],
-    ])
-    preds = ["预测 0 黑斑病", "预测 0 黑斑病", "预测 3 健康叶（误判）", "预测 0 黑斑病（改判）"]
+    # 右上：投票柱状图（深度 K=1/3/5 与传统 K=1/5）
+    ax_bar = fig.add_axes([0.485, 0.55, 0.50, 0.37])
+    keys = ["deep_final", "deep_k3", "deep_k5", "traditional_final", "traditional_k5"]
+    cases = ["深度 K=1\n（最终）", "深度 K=3", "深度 K=5", "传统 K=1\n（最终）", "传统 K=5"]
+    votes = np.array([d[k]["votes"] for k in keys])
+    preds = []
+    tcols = []
+    for k in keys:
+        x = d[k]
+        ok = x["pred"] == d["true_label"]
+        preds.append(f"{x['pred']} {x['pred_zh']}" + ("（对）" if ok else "（错）"))
+        tcols.append(NAVY if ok else RED)
     cols = ["#204D75", "#C55A11", "#2E7D32", "#7B1FA2", "#B08968"]
     names = ["0 黑斑病", "1 霜霉病", "2 干叶", "3 健康叶", "4 虫孔"]
     x = np.arange(len(cases))
@@ -617,37 +622,51 @@ def fig_demo(metrics):
         for xi in range(len(cases)):
             if votes[xi, c] > 0:
                 ax_bar.text(xi, bottom[xi] + v[xi] / 2, f"{int(v[xi])}", ha="center", va="center",
-                            color="white", fontsize=10, fontweight="bold")
+                            color="white", fontsize=9.5, fontweight="bold")
         bottom += v
     ax_bar.set_xticks(x)
-    ax_bar.set_xticklabels([f"{a}\n{p}" for a, p in zip(cases, preds)], fontsize=8.8)
-    for tick, col in zip(ax_bar.get_xticklabels(), [NAVY, NAVY, RED, NAVY]):
+    ax_bar.set_xticklabels([f"{a}\n{p}" for a, p in zip(cases, preds)], fontsize=8.1)
+    for tick, col in zip(ax_bar.get_xticklabels(), tcols):
         tick.set_color(col)
     ax_bar.set_ylabel("票数", fontsize=9.6)
     ax_bar.set_ylim(0, 5.8)
     ax_bar.set_yticks(range(0, 6))
-    ax_bar.set_title("同一张图、同一组近邻：K 与特征不同 → 投票结果对比", fontsize=11, color=NAVY, fontweight="bold")
-    ax_bar.legend(fontsize=8.0, ncol=5, loc="upper center", frameon=False, bbox_to_anchor=(0.5, 1.0),
-                  columnspacing=1.0, handlelength=1.2)
+    ax_bar.set_title("同一张图、不同 K / 特征 → 投票结果对比", fontsize=11, color=NAVY, fontweight="bold")
+    ax_bar.legend(fontsize=7.6, ncol=5, loc="upper center", frameon=False, bbox_to_anchor=(0.5, 1.0),
+                  columnspacing=0.9, handlelength=1.1)
     ax_bar.spines[["top", "right"]].set_visible(False)
     ax_bar.grid(axis="y", ls="--", lw=0.5, alpha=0.5)
 
-    # 右下：文字说明
-    txt = (
-        "深度特征 K=5 近邻（距离升序）：\n"
-        "  ① S0033  16.4457  黑斑病　② S0282  19.4961  黑斑病\n"
-        "  ③ S0073  19.7674  黑斑病　④ S0090  19.8497  黑斑病\n"
-        "  ⑤ S0063  19.9328  黑斑病　→ 票数 [5,0,0,0,0] → 黑斑病\n"
-        "深度特征 K=1（最终）：最近邻 S0033（16.4457，黑斑病）→ 正确；\n"
-        "  K=1/3/5 的邻居全部为黑斑病，堆操作：比较 1,781 次、替换 19 次（K=5）\n"
-        "传统特征 K=1（最终）：最近邻 S1533（1.9685，健康叶）→ 误判\n"
-        "传统特征 K=5：S1533(健康) / S0012(黑斑) / S1535(健康) / S0304(黑斑) /\n"
-        "  S0296(黑斑) → 黑斑 3 票 : 健康 2 票（票数定胜负，不比距离和）→ 黑斑病\n"
-        "结论：切换 K（1 → 5）改变了传统特征的投票结果；深度特征对 K 不敏感。"
-    )
-    fig.text(0.485, 0.035, txt, ha="left", va="bottom", fontsize=8.5, color=INK, linespacing=1.62,
+    # 右下：文字说明（全部由 metrics.json 的 demo 字段生成）
+    def _nb_line(nbs):
+        return "  ".join(f"{n['sample_id']}({n['dist']:.2f},{n['zh']})" for n in nbs)
+
+    nb5 = d["deep_k5"]["neighbors"]
+    nb3 = d["deep_k3"]["neighbors"]
+    tb5 = d["traditional_k5"]["neighbors"]
+    nb1 = d["deep_final"]["neighbors"][0]
+    tb1 = d["traditional_final"]["neighbors"][0]
+    lines = [
+        "深度 K=5 近邻（距离升序）：" + _nb_line(nb5[:3]),
+        "                              " + _nb_line(nb5[3:]),
+        f"深度 K=1（最终）：最近邻 {nb1['sample_id']}（{nb1['dist']:.2f}，{nb1['zh']}）→ "
+        + ("正确" if d["deep_final"]["pred"] == d["true_label"] else "误判"),
+        f"深度 K=3：前三近邻 {'/'.join(str(n['label']) for n in nb3)} → 票数 {d['deep_k3']['votes']} → {d['deep_k3']['pred_zh']}"
+        + ("（误判）" if d["deep_k3"]["pred"] != d["true_label"] else "（正确）"),
+        f"深度 K=5：五近邻 {'/'.join(str(n['label']) for n in nb5)} → 票数 {d['deep_k5']['votes']} → {d['deep_k5']['pred_zh']}"
+        + ("（正确）" if d["deep_k5"]["pred"] == d["true_label"] else "（误判）"),
+        f"传统 K=1（最终）：最近邻 {tb1['sample_id']}（{tb1['dist']:.2f}，{tb1['zh']}）→ "
+        + ("正确" if d["traditional_final"]["pred"] == d["true_label"] else "误判"),
+        "传统 K=5 近邻：" + _nb_line(tb5[:3]),
+        "                   " + _nb_line(tb5[3:]) + f" → 票数 {d['traditional_k5']['votes']} → {d['traditional_k5']['pred_zh']}",
+        "堆操作（K=5）：深度比较 %d 次、替换 %d 次；传统比较 %d 次、替换 %d 次"
+        % (d["deep_k5"]["heap_comparisons"], d["deep_k5"]["heap_replacements"],
+           d["traditional_k5"]["heap_comparisons"], d["traditional_k5"]["heap_replacements"]),
+        "结论：full_sort 与 heap 邻居序列/预测完全一致；K 与特征才改变投票结果。",
+    ]
+    fig.text(0.485, 0.025, "\n".join(lines), ha="left", va="bottom", fontsize=8.1, color=INK, linespacing=1.52,
              bbox=dict(fc="#F7F9FB", ec="#C9D6E3", lw=0.9, boxstyle="round,pad=0.55"))
-    return save(fig, "fig3_demo_S0036.png")
+    return save(fig, "fig3_demo_%s.png" % sid)
 
 
 # ----------------------------------------------------------------------------
@@ -666,8 +685,11 @@ def fig_exp1(metrics):
                         fontsize=8.0, color=col)
     ax.set_xticks([1, 3, 5]); ax.set_xlabel("邻居数 K", fontsize=9.4)
     ax.set_ylabel("验证集准确率（%）", fontsize=9.4)
-    ax.set_ylim(86.5, 92.6)
-    ax.set_title("（a）验证集 247 张选参", fontsize=10.5, color=NAVY, fontweight="bold")
+    all_val = [r["accuracy_pct"] for kind in ("traditional", "deep") for r in metrics["validation"][kind]
+               if not r.get("skipped")]
+    ax.set_ylim(min(all_val) - 1.5, max(all_val) + 1.8)
+    n_val = metrics["validation"]["deep"][0].get("n_val") or metrics["validation"]["traditional"][0].get("n_val")
+    ax.set_title(f"（a）验证集 {n_val} 张选参", fontsize=10.5, color=NAVY, fontweight="bold")
     ax.grid(ls="--", lw=0.5, alpha=0.5); ax.legend(fontsize=8.2, loc="lower left")
     ax.spines[["top", "right"]].set_visible(False)
 
@@ -681,9 +703,9 @@ def fig_exp1(metrics):
         ax.text(b.get_x() + b.get_width() / 2, v + 0.6,
                 f"{v:.2f}%\n{t[kind]['correct']}/{t[kind]['n_test']}", ha="center", va="bottom",
                 fontsize=9.0, color=INK, fontweight="bold")
-    ax.set_ylim(70, 101)
+    ax.set_ylim(min(accs) - 12, 101)
     ax.set_ylabel("测试集准确率（%）", fontsize=9.4)
-    ax.set_title("（b）测试集 491 张（K=1）", fontsize=10.5, color=NAVY, fontweight="bold")
+    ax.set_title(f"（b）测试集 {t['deep']['n_test']} 张（K={t['deep']['k']}）", fontsize=10.5, color=NAVY, fontweight="bold")
     ax.grid(axis="y", ls="--", lw=0.5, alpha=0.5)
     ax.spines[["top", "right"]].set_visible(False)
 
@@ -700,7 +722,7 @@ def fig_exp1(metrics):
             ax.text(r.get_x() + r.get_width() / 2, r.get_height() + 0.012, f"{r.get_height():.3f}",
                     ha="center", va="bottom", fontsize=7.4, color=INK)
     ax.set_xticks(x); ax.set_xticklabels(zh, fontsize=9.0)
-    ax.set_ylim(0.66, 1.16)
+    ax.set_ylim(min(min(f1t), min(f1d)) - 0.06, 1.14)
     ax.set_ylabel("F1 值", fontsize=9.4)
     ax.set_title("（c）各类别 F1（测试集）", fontsize=10.5, color=NAVY, fontweight="bold")
     ax.grid(axis="y", ls="--", lw=0.5, alpha=0.5); ax.legend(fontsize=8.0, loc="upper center", ncol=2,
@@ -716,9 +738,10 @@ def fig_exp1(metrics):
 def fig_confusion(metrics):
     labels = ["0 黑斑病", "1 霜霉病", "2 干叶", "3 健康叶", "4 虫孔"]
     fig, axes = plt.subplots(1, 2, figsize=(11.4, 4.9))
-    for ax, kind, title in ((axes[0], "deep", "（a）深度特征 512 维 + KNN（K=1）"),
-                            (axes[1], "traditional", "（b）传统特征 58 维 + KNN（K=1）")):
+    for ax, kind, title in ((axes[0], "deep", "（a）深度特征 512 维 + KNN"),
+                            (axes[1], "traditional", "（b）传统特征 58 维 + KNN")):
         t = metrics["test"][kind]
+        title = f"{title}（K={t['k']}）"
         cm = np.array(t["cm"])
         im = ax.imshow(cm, cmap="Blues", vmin=0, vmax=max(cm.max(), 1))
         for i in range(5):
@@ -746,9 +769,9 @@ def fig_errors(metrics):
     mis = {r["sample_id"]: r for r in metrics["test"]["deep"]["misclassified"]}
     from PIL import Image
     chosen = [
-        ("S0004", "黑斑病 → 虫孔", "最近邻 S2119（22.33，虫孔）：叶色偏黄，密布细小褐斑"),
-        ("S0337", "霜霉病 → 黑斑病", "最近邻 S0264（21.69，黑斑病）：叶片大面积黄化伴深褐大斑"),
-        ("S2092", "虫孔 → 健康叶", "最近邻 S1438（17.49，健康叶）：叶色偏褐，整体色调更接近健康叶"),
+        ("S0193", "黑斑病 → 霜霉病", "最近邻 S0514（17.29，霜霉病）：叶面深褐小斑分散，整叶仍偏绿"),
+        ("S0481", "霜霉病 → 黑斑病", "最近邻 S0163（25.02，黑斑病）：叶片黄化卷曲并伴大块破损"),
+        ("S2247", "虫孔 → 健康叶", "最近邻 S1843（19.08，健康叶）：叶偏黄绿，右下小孔透白不明显"),
     ]
     fig, axes = plt.subplots(1, 3, figsize=(11.6, 4.5))
     for ax, (sid, pair, note) in zip(axes, chosen):
@@ -810,22 +833,22 @@ def fig_dedup_pair():
         return save(fig, name)
 
     panel("figP2_initial.png", "初版：--near-dup 2（dHash 汉明距离 ≤ 2 判为近重复）", RED,
-          ["[prepare] 有效样本 2455：train=1718 val=247 test=490",
-           "异常：损坏 0、重复 3、标签冲突 0",
-           "近重复(dhash 汉明距离=2)：3 对（下表）"],
+          ["[prepare] 候选近重复(dhash 汉明距离=2)：3 对（下表）",
+           "异常：损坏 0、标签冲突 0",
+           "若阈值取 2：将排除 3 张，有效 2,455 张"],
           None,
           "复核：逐对查看原图，叶片轮廓、孔洞位置与叶色明显不同，不是重复图；阈值 2 误伤 3 张有效原图",
           "#FDECEC", RED,
           "问题定位：dHash 只比较 64 位相邻亮度大小关系，\n白底单叶图在缩略后布局相近，距离 2 属于偶然\n相近；真正重复应要求几乎完全相同的 64 位模式。\n\n下一步：把阈值收紧为 ≤ 1，并统计全库最近邻\ndHash 距离分布作为依据。",
           ORANGE)
     panel("figP2_revised.png", "复核：--near-dup 1（仅汉明距离 ≤ 1 判为近重复）", GREEN,
-          ["[prepare] 有效样本 2458：train=1720 val=247 test=491",
+          ["[prepare] 有效样本 2458：train=1720 val=245 test=493（YB 清单）",
            "异常：损坏 0、重复 0、标签冲突 0",
            "全部 2,458 张原图保留；类别目录 10 个"],
           None,
           "修订：阈值改为 1 后 3 对全部保留；全库两两 dHash 距离最小值为 2（即这 3 对），≤1 的对数为 0",
           "#E8F5E9", GREEN,
-          "复测结论：阈值 1 下排除 0 张，md5 精确去重仍保留；\n轮廓/孔洞不同的 3 对不再被误删。\n\n影响：数据清点、7:1:2 划分、特征缓存与第 4–6 章\n全部指标均在 2,458 张上重新生成，划分结果：\n训练 1,720 / 验证 247 / 测试 491。",
+          "复测结论：阈值 1 下排除 0 张，md5 精确去重仍保留；\n轮廓/孔洞不同的 3 对不再被误删。\n\n影响：数据清点、YB 统一划分清单、特征缓存与第 4–6 章\n全部指标均在 2,458 张上重新生成，划分结果：\n训练 1,720 / 验证 245 / 测试 493。",
           GREEN)
     return None
 

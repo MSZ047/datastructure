@@ -268,8 +268,16 @@ def test_single_vs_batch():
         f = traditional_features(ROOT / path_by_id[sid])
         diffs.append(float(np.max(np.abs(f - zt["X"][i]))))
     out["single_vs_batch_traditional"] = {"passed": max(diffs) < 1e-10, "max_abs_diff": diffs}
-    # 单图深度特征 vs 缓存矩阵（重新提取 1 张）
-    sid = "S0036"; i = ids.index(sid)
+    # 单图深度特征 vs 缓存矩阵（重新提取 1 张测试样本；与当前划分/演示样本保持一致）
+    pred_rows = {r["sample_id"]: r for r in csv.DictReader(
+        open(RESULTS / "predictions_deep_test.csv", encoding="utf-8-sig"))}
+    test_ids = [ids[j] for j in np.where(sp == "test")[0] if ids[j] in pred_rows]
+    demo_sid = None
+    metrics_path = RESULTS / "metrics.json"
+    if metrics_path.exists():
+        demo_sid = json.loads(metrics_path.read_text(encoding="utf-8")).get("demo", {}).get("sample_id")
+    sid = demo_sid if demo_sid in pred_rows else (test_ids[0] if test_ids else ids[-1])
+    i = ids.index(sid)
     X1, _ = extract_deep_features([str(ROOT / path_by_id[sid])], batch_size=1, progress=False)
     dmax = float(np.max(np.abs(X1[0] - zd["X"][i])))
     out["single_vs_batch_deep"] = {"passed": dmax < 1e-5, "max_abs_diff": dmax, "sample_id": sid}
@@ -279,8 +287,6 @@ def test_single_vs_batch():
     ids_tr = [ids[j] for j in np.where(tr)[0]]
     cknn = RoseKNN(k=1, method="heap").fit(X[tr], y[tr], ids_tr)
     r1 = cknn.predict_one(X[i], k=1, method="heap", return_detail=True)
-    pred_rows = {r["sample_id"]: r for r in csv.DictReader(
-        open(RESULTS / "predictions_deep_test.csv", encoding="utf-8-sig"))}
     out["single_vs_batch_prediction"] = {
         "passed": int(pred_rows[sid]["pred_label"]) == r1["pred"], "sample_id": sid,
         "single_pred": r1["pred"], "batch_pred": int(pred_rows[sid]["pred_label"]),

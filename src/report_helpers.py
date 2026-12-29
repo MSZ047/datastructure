@@ -84,8 +84,9 @@ def add_rich(par: Paragraph, text: str, size: float = 10.2, color: str = DARK, b
         if not part:
             continue
         if part.startswith("**") and part.endswith("**") and len(part) >= 4:
-            r = par.add_run(part[2:-2])
-            set_run(r, size, color, True, ascii_font, east_asia)
+            # 加粗块内部可能还嵌套 `代码`，递归解析，避免把反引号原样留下
+            add_rich(par, part[2:-2], size=size, color=color, bold=True,
+                     ascii_font=ascii_font, east_asia=east_asia)
         elif part.startswith("`") and part.endswith("`") and len(part) >= 3:
             r = par.add_run(part[1:-1])
             set_run(r, max(size - 0.6, 7.6), CODE_COLOR, bold, CODE_FONT, east_asia)
@@ -282,6 +283,14 @@ def set_repeat_header(row):
     trPr = row._tr.get_or_add_trPr()
     if trPr.find(qn("w:tblHeader")) is None:
         trPr.append(OxmlElement("w:tblHeader"))
+
+
+def no_split_rows(table, start_row: int = 1):
+    """禁止表格行在分页处被从中间拆开（整行移到下一页）。"""
+    for row in list(table.rows)[start_row:]:
+        trPr = row._tr.get_or_add_trPr()
+        if trPr.find(qn("w:cantSplit")) is None:
+            trPr.append(OxmlElement("w:cantSplit"))
 
 
 def set_row_fill(row, fill: str | None):

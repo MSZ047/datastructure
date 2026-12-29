@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28 15:36:51",
+  "generated_at": "2026-12-29 14:08:28",
   "synthetic": false,
   "selection_rule": "在验证集上比较 K=1、3、5（只采用不超过训练样本数的 K）；取验证准确率最高者；准确率并列时取较大的 K，使投票更平滑、方差更小。测试集不参与选参。",
   "k_candidates": [
@@ -13,8 +13,8 @@
     "excluded": 0,
     "kept": 2458,
     "train": 1720,
-    "val": 247,
-    "test": 491
+    "val": 245,
+    "test": 493
   },
   "inventory_stats": [
     {
@@ -24,9 +24,9 @@
       "received": 335,
       "excluded": 0,
       "kept": 335,
-      "train": 234,
+      "train": 232,
       "val": 34,
-      "test": 67
+      "test": 69
     },
     {
       "id": 1,
@@ -35,8 +35,8 @@
       "received": 316,
       "excluded": 0,
       "kept": 316,
-      "train": 221,
-      "val": 32,
+      "train": 222,
+      "val": 31,
       "test": 63
     },
     {
@@ -57,8 +57,8 @@
       "received": 668,
       "excluded": 0,
       "kept": 668,
-      "train": 467,
-      "val": 67,
+      "train": 468,
+      "val": 66,
       "test": 134
     },
     {
@@ -77,57 +77,57 @@
   "inventory": {
     "dataset": "Rose Leaf Disease Dataset（Kaggle 原图）",
     "synthetic": false,
-    "raw_dir": "data\\real",
+    "raw_dir": "data\\real\\Original_Rose_leaf_Disease_Dataset",
     "dedup_mode": "md5 精确去重 + dHash 汉明距离<=1 近重复检查",
-    "split_rule": "按类别分层：每类按相对路径排序后以 random.Random(42).shuffle 洗牌；test=round(0.2n)，val=round(0.1n)，其余为 train。原始目录自带的 Train/Test 划分不作为本课程划分，合并全部原图后重新按 7:1:2 划分。",
+    "split_rule": "采用团队统一划分 artifacts/split_manifest.csv（YB）：按 dHash 簇分组后分层 7:1:2，test=round(0.2n)，val=round(0.1n)，其余为 train；本项目 split.csv 按 rel_path 逐张映射其 split，保留 S0001… 稳定编号用于特征缓存。原始目录自带的 Train/Test 划分不作为本课程划分。",
     "source_layout": [
       {
-        "dir": "Original_Rose_leaf_Disease_Dataset/Test/Black Sport",
+        "dir": "Test/Black Sport",
         "label": 0,
         "count": 67
       },
       {
-        "dir": "Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew",
+        "dir": "Test/Downy Mildew",
         "label": 1,
         "count": 64
       },
       {
-        "dir": "Original_Rose_leaf_Disease_Dataset/Test/Dry Leaf",
+        "dir": "Test/Dry Leaf",
         "label": 2,
         "count": 141
       },
       {
-        "dir": "Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf",
+        "dir": "Test/Healthy Leaf",
         "label": 3,
         "count": 134
       },
       {
-        "dir": "Original_Rose_leaf_Disease_Dataset/Test/Insect Hole",
+        "dir": "Test/Insect Hole",
         "label": 4,
         "count": 85
       },
       {
-        "dir": "Original_Rose_leaf_Disease_Dataset/Train/Black Spot",
+        "dir": "Train/Black Spot",
         "label": 0,
         "count": 268
       },
       {
-        "dir": "Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew",
+        "dir": "Train/Downy Mildew",
         "label": 1,
         "count": 252
       },
       {
-        "dir": "Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf",
+        "dir": "Train/Dry Leaf",
         "label": 2,
         "count": 571
       },
       {
-        "dir": "Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf",
+        "dir": "Train/Healthy Leaf",
         "label": 3,
         "count": 534
       },
       {
-        "dir": "Original_Rose_leaf_Disease_Dataset/Train/Insect Hole",
+        "dir": "Train/Insect Hole",
         "label": 4,
         "count": 342
       }
@@ -147,7 +147,7 @@
       "label_conflicts": []
     },
     "augmentation": "未使用图像增强；增强训练集（Augmented_Train_Rose_Leaf_Dataset，12,991 张）未纳入，仅使用 Original 原图。",
-    "prepared_at": "2026-12-28 15:26:36"
+    "prepared_at": "2026-12-29 13:01:47"
   },
   "feature_meta": {
     "traditional": {
@@ -244,77 +244,77 @@
     "traditional": [
       {
         "k": 1,
-        "n_val": 247,
-        "correct": 221,
-        "accuracy": 0.894737,
-        "accuracy_pct": 89.47,
-        "predict_ms": 22.25,
-        "ms_per_query": 0.0901,
-        "heap_comparisons": 424593,
+        "n_val": 245,
+        "correct": 213,
+        "accuracy": 0.869388,
+        "accuracy_pct": 86.94,
+        "predict_ms": 26.54,
+        "ms_per_query": 0.1083,
+        "heap_comparisons": 421155,
         "heap_swaps": 0,
-        "heap_replacements": 3272
+        "heap_replacements": 3072
       },
       {
         "k": 3,
-        "n_val": 247,
-        "correct": 219,
-        "accuracy": 0.88664,
-        "accuracy_pct": 88.66,
-        "predict_ms": 17.51,
-        "ms_per_query": 0.0709,
-        "heap_comparisons": 440743,
-        "heap_swaps": 5919,
-        "heap_replacements": 8075
+        "n_val": 245,
+        "correct": 209,
+        "accuracy": 0.853061,
+        "accuracy_pct": 85.31,
+        "predict_ms": 26.39,
+        "ms_per_query": 0.1077,
+        "heap_comparisons": 436927,
+        "heap_swaps": 5764,
+        "heap_replacements": 7886
       },
       {
         "k": 5,
-        "n_val": 247,
-        "correct": 219,
-        "accuracy": 0.88664,
-        "accuracy_pct": 88.66,
-        "predict_ms": 20.48,
-        "ms_per_query": 0.0829,
-        "heap_comparisons": 463872,
-        "heap_swaps": 15604,
-        "heap_replacements": 12193
+        "n_val": 245,
+        "correct": 205,
+        "accuracy": 0.836735,
+        "accuracy_pct": 83.67,
+        "predict_ms": 26.94,
+        "ms_per_query": 0.1099,
+        "heap_comparisons": 459690,
+        "heap_swaps": 15390,
+        "heap_replacements": 11972
       }
     ],
     "deep": [
       {
         "k": 1,
-        "n_val": 247,
-        "correct": 225,
-        "accuracy": 0.910931,
-        "accuracy_pct": 91.09,
-        "predict_ms": 382.24,
-        "ms_per_query": 1.5475,
-        "heap_comparisons": 424593,
+        "n_val": 245,
+        "correct": 219,
+        "accuracy": 0.893878,
+        "accuracy_pct": 89.39,
+        "predict_ms": 403.87,
+        "ms_per_query": 1.6484,
+        "heap_comparisons": 421155,
         "heap_swaps": 0,
-        "heap_replacements": 2240
+        "heap_replacements": 2210
       },
       {
         "k": 3,
-        "n_val": 247,
-        "correct": 224,
-        "accuracy": 0.906883,
-        "accuracy_pct": 90.69,
-        "predict_ms": 346.21,
-        "ms_per_query": 1.4017,
-        "heap_comparisons": 437627,
-        "heap_swaps": 4901,
-        "heap_replacements": 6517
+        "n_val": 245,
+        "correct": 218,
+        "accuracy": 0.889796,
+        "accuracy_pct": 88.98,
+        "predict_ms": 415.65,
+        "ms_per_query": 1.6965,
+        "heap_comparisons": 434673,
+        "heap_swaps": 4946,
+        "heap_replacements": 6759
       },
       {
         "k": 5,
-        "n_val": 247,
-        "correct": 221,
-        "accuracy": 0.894737,
-        "accuracy_pct": 89.47,
-        "predict_ms": 459.7,
-        "ms_per_query": 1.8611,
-        "heap_comparisons": 456485,
-        "heap_swaps": 13071,
-        "heap_replacements": 9696
+        "n_val": 245,
+        "correct": 216,
+        "accuracy": 0.881633,
+        "accuracy_pct": 88.16,
+        "predict_ms": 407.29,
+        "ms_per_query": 1.6624,
+        "heap_comparisons": 454354,
+        "heap_swaps": 13385,
+        "heap_replacements": 10204
       }
     ]
   },
@@ -327,45 +327,45 @@
       "feature_dim": 58,
       "k": 1,
       "n_train": 1720,
-      "n_test": 491,
-      "correct": 419,
-      "accuracy": 0.85336,
-      "accuracy_pct": 85.34,
+      "n_test": 493,
+      "correct": 415,
+      "accuracy": 0.841785,
+      "accuracy_pct": 84.18,
       "cm": [
         [
+          58,
+          8,
+          0,
+          3,
+          0
+        ],
+        [
+          3,
           56,
-          4,
-          0,
-          7,
-          0
-        ],
-        [
-          5,
-          56,
-          1,
+          3,
           1,
           0
         ],
         [
           0,
           0,
-          142,
-          0,
+          141,
+          1,
           0
         ],
         [
-          10,
-          1,
+          6,
           0,
-          105,
-          18
+          0,
+          109,
+          19
         ],
         [
           0,
           0,
-          0,
-          25,
-          60
+          2,
+          32,
+          51
         ]
       ],
       "per_class": [
@@ -373,11 +373,11 @@
           "id": 0,
           "en": "Black Spot",
           "zh": "黑斑病",
-          "support": 67,
-          "correct": 56,
-          "precision": 0.7887,
-          "recall": 0.8358,
-          "f1": 0.8116
+          "support": 69,
+          "correct": 58,
+          "precision": 0.8657,
+          "recall": 0.8406,
+          "f1": 0.8529
         },
         {
           "id": 1,
@@ -385,147 +385,63 @@
           "zh": "霜霉病",
           "support": 63,
           "correct": 56,
-          "precision": 0.918,
+          "precision": 0.875,
           "recall": 0.8889,
-          "f1": 0.9032
+          "f1": 0.8819
         },
         {
           "id": 2,
           "en": "Dry Leaf",
           "zh": "干叶",
           "support": 142,
-          "correct": 142,
-          "precision": 0.993,
-          "recall": 1.0,
-          "f1": 0.9965
+          "correct": 141,
+          "precision": 0.9658,
+          "recall": 0.993,
+          "f1": 0.9792
         },
         {
           "id": 3,
           "en": "Healthy Leaf",
           "zh": "健康叶",
           "support": 134,
-          "correct": 105,
-          "precision": 0.7609,
-          "recall": 0.7836,
-          "f1": 0.7721
+          "correct": 109,
+          "precision": 0.7466,
+          "recall": 0.8134,
+          "f1": 0.7786
         },
         {
           "id": 4,
           "en": "Insect Hole",
           "zh": "虫孔",
           "support": 85,
-          "correct": 60,
-          "precision": 0.7692,
-          "recall": 0.7059,
-          "f1": 0.7362
+          "correct": 51,
+          "precision": 0.7286,
+          "recall": 0.6,
+          "f1": 0.6581
         }
       ],
-      "fit_ms": 2.63,
-      "predict_ms_heap": 38.92,
-      "ms_per_query_heap": 0.079,
+      "fit_ms": 3.6,
+      "predict_ms_heap": 53.97,
+      "ms_per_query_heap": 0.109,
       "heap_stats": {
-        "comparisons": 844029,
+        "comparisons": 847467,
         "swaps": 0,
-        "replacements": 6642,
-        "n_queries": 491,
+        "replacements": 6607,
+        "n_queries": 493,
         "k": 1,
         "method": "heap"
       },
-      "consistent_pred": 491,
-      "consistent_neighbor_set": 491,
+      "consistent_pred": 493,
+      "consistent_neighbor_set": 493,
       "full_sort_stats": {
-        "comparisons": 7929788,
+        "comparisons": 7968445,
         "swaps": 0,
         "replacements": 0
       },
       "predictions_csv": "results/predictions_traditional_test.csv",
       "misclassified": [
         {
-          "sample_id": "S0004",
-          "split": "test",
-          "true_label": 0,
-          "true_en": "Black Spot",
-          "true_zh": "黑斑病",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (12).jpg"
-        },
-        {
-          "sample_id": "S0036",
-          "split": "test",
-          "true_label": 0,
-          "true_en": "Black Spot",
-          "true_zh": "黑斑病",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (41).jpg"
-        },
-        {
-          "sample_id": "S0050",
-          "split": "test",
-          "true_label": 0,
-          "true_en": "Black Spot",
-          "true_zh": "黑斑病",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (54).jpg"
-        },
-        {
-          "sample_id": "S0052",
-          "split": "test",
-          "true_label": 0,
-          "true_en": "Black Spot",
-          "true_zh": "黑斑病",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (56).jpg"
-        },
-        {
-          "sample_id": "S0112",
-          "split": "test",
-          "true_label": 0,
-          "true_en": "Black Spot",
-          "true_zh": "黑斑病",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (139).jpg"
-        },
-        {
-          "sample_id": "S0113",
-          "split": "test",
-          "true_label": 0,
-          "true_en": "Black Spot",
-          "true_zh": "黑斑病",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (14).jpg"
-        },
-        {
-          "sample_id": "S0141",
+          "sample_id": "S0184",
           "split": "test",
           "true_label": 0,
           "true_en": "Black Spot",
@@ -536,52 +452,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (165).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (203).jpg"
         },
         {
-          "sample_id": "S0149",
-          "split": "test",
-          "true_label": 0,
-          "true_en": "Black Spot",
-          "true_zh": "黑斑病",
-          "pred_label": 1,
-          "pred_en": "Downy Mildew",
-          "pred_zh": "霜霉病",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (172).jpg"
-        },
-        {
-          "sample_id": "S0151",
-          "split": "test",
-          "true_label": 0,
-          "true_en": "Black Spot",
-          "true_zh": "黑斑病",
-          "pred_label": 1,
-          "pred_en": "Downy Mildew",
-          "pred_zh": "霜霉病",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (174).jpg"
-        },
-        {
-          "sample_id": "S0233",
-          "split": "test",
-          "true_label": 0,
-          "true_en": "Black Spot",
-          "true_zh": "黑斑病",
-          "pred_label": 1,
-          "pred_en": "Downy Mildew",
-          "pred_zh": "霜霉病",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (248).jpg"
-        },
-        {
-          "sample_id": "S0335",
+          "sample_id": "S0191",
           "split": "test",
           "true_label": 0,
           "true_en": "Black Spot",
@@ -592,24 +466,136 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (99).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (21).jpg"
         },
         {
-          "sample_id": "S0337",
+          "sample_id": "S0202",
           "split": "test",
-          "true_label": 1,
-          "true_en": "Downy Mildew",
-          "true_zh": "霜霉病",
+          "true_label": 0,
+          "true_en": "Black Spot",
+          "true_zh": "黑斑病",
+          "pred_label": 1,
+          "pred_en": "Downy Mildew",
+          "pred_zh": "霜霉病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (22).jpg"
+        },
+        {
+          "sample_id": "S0219",
+          "split": "test",
+          "true_label": 0,
+          "true_en": "Black Spot",
+          "true_zh": "黑斑病",
+          "pred_label": 1,
+          "pred_en": "Downy Mildew",
+          "pred_zh": "霜霉病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (235).jpg"
+        },
+        {
+          "sample_id": "S0250",
+          "split": "test",
+          "true_label": 0,
+          "true_en": "Black Spot",
+          "true_zh": "黑斑病",
+          "pred_label": 1,
+          "pred_en": "Downy Mildew",
+          "pred_zh": "霜霉病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (263).jpg"
+        },
+        {
+          "sample_id": "S0268",
+          "split": "test",
+          "true_label": 0,
+          "true_en": "Black Spot",
+          "true_zh": "黑斑病",
+          "pred_label": 1,
+          "pred_en": "Downy Mildew",
+          "pred_zh": "霜霉病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (38).jpg"
+        },
+        {
+          "sample_id": "S0286",
+          "split": "test",
+          "true_label": 0,
+          "true_en": "Black Spot",
+          "true_zh": "黑斑病",
+          "pred_label": 1,
+          "pred_en": "Downy Mildew",
+          "pred_zh": "霜霉病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (54).jpg"
+        },
+        {
+          "sample_id": "S0301",
+          "split": "test",
+          "true_label": 0,
+          "true_en": "Black Spot",
+          "true_zh": "黑斑病",
           "pred_label": 3,
           "pred_en": "Healthy Leaf",
           "pred_zh": "健康叶",
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (10).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (68).jpg"
         },
         {
-          "sample_id": "S0340",
+          "sample_id": "S0310",
+          "split": "test",
+          "true_label": 0,
+          "true_en": "Black Spot",
+          "true_zh": "黑斑病",
+          "pred_label": 1,
+          "pred_en": "Downy Mildew",
+          "pred_zh": "霜霉病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (76).jpg"
+        },
+        {
+          "sample_id": "S0328",
+          "split": "test",
+          "true_label": 0,
+          "true_en": "Black Spot",
+          "true_zh": "黑斑病",
+          "pred_label": 1,
+          "pred_en": "Downy Mildew",
+          "pred_zh": "霜霉病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (92).jpg"
+        },
+        {
+          "sample_id": "S0331",
+          "split": "test",
+          "true_label": 0,
+          "true_en": "Black Spot",
+          "true_zh": "黑斑病",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (95).jpg"
+        },
+        {
+          "sample_id": "S0528",
           "split": "test",
           "true_label": 1,
           "true_en": "Downy Mildew",
@@ -620,10 +606,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (13).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (214).jpg"
         },
         {
-          "sample_id": "S0355",
+          "sample_id": "S0579",
           "split": "test",
           "true_label": 1,
           "true_en": "Downy Mildew",
@@ -634,52 +620,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (27).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (33).jpg"
         },
         {
-          "sample_id": "S0371",
-          "split": "test",
-          "true_label": 1,
-          "true_en": "Downy Mildew",
-          "true_zh": "霜霉病",
-          "pred_label": 0,
-          "pred_en": "Black Spot",
-          "pred_zh": "黑斑病",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (41).jpg"
-        },
-        {
-          "sample_id": "S0383",
-          "split": "test",
-          "true_label": 1,
-          "true_en": "Downy Mildew",
-          "true_zh": "霜霉病",
-          "pred_label": 0,
-          "pred_en": "Black Spot",
-          "pred_zh": "黑斑病",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (52).jpg"
-        },
-        {
-          "sample_id": "S0497",
-          "split": "test",
-          "true_label": 1,
-          "true_en": "Downy Mildew",
-          "true_zh": "霜霉病",
-          "pred_label": 0,
-          "pred_en": "Black Spot",
-          "pred_zh": "黑斑病",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (187).jpg"
-        },
-        {
-          "sample_id": "S0511",
+          "sample_id": "S0594",
           "split": "test",
           "true_label": 1,
           "true_en": "Downy Mildew",
@@ -690,150 +634,80 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (2).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (47).jpg"
         },
         {
-          "sample_id": "S1366",
+          "sample_id": "S0600",
           "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 4,
-          "pred_en": "Insect Hole",
-          "pred_zh": "虫孔",
+          "true_label": 1,
+          "true_en": "Downy Mildew",
+          "true_zh": "霜霉病",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (100).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (52).jpg"
         },
         {
-          "sample_id": "S1390",
+          "sample_id": "S0618",
           "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 4,
-          "pred_en": "Insect Hole",
-          "pred_zh": "虫孔",
+          "true_label": 1,
+          "true_en": "Downy Mildew",
+          "true_zh": "霜霉病",
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (122).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (69).jpg"
         },
         {
-          "sample_id": "S1416",
+          "sample_id": "S0627",
           "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 4,
-          "pred_en": "Insect Hole",
-          "pred_zh": "虫孔",
+          "true_label": 1,
+          "true_en": "Downy Mildew",
+          "true_zh": "霜霉病",
+          "pred_label": 2,
+          "pred_en": "Dry Leaf",
+          "pred_zh": "干叶",
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (25).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (77).jpg"
         },
         {
-          "sample_id": "S1426",
+          "sample_id": "S0640",
           "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 4,
-          "pred_en": "Insect Hole",
-          "pred_zh": "虫孔",
+          "true_label": 1,
+          "true_en": "Downy Mildew",
+          "true_zh": "霜霉病",
+          "pred_label": 2,
+          "pred_en": "Dry Leaf",
+          "pred_zh": "干叶",
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (34).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (89).jpg"
         },
         {
-          "sample_id": "S1431",
+          "sample_id": "S1272",
           "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 4,
-          "pred_en": "Insect Hole",
-          "pred_zh": "虫孔",
+          "true_label": 2,
+          "true_en": "Dry Leaf",
+          "true_zh": "干叶",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (39).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Dry Leaf/Dry_Leaf (530).jpg"
         },
         {
-          "sample_id": "S1446",
-          "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 4,
-          "pred_en": "Insect Hole",
-          "pred_zh": "虫孔",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (52).jpg"
-        },
-        {
-          "sample_id": "S1462",
-          "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 4,
-          "pred_en": "Insect Hole",
-          "pred_zh": "虫孔",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (67).jpg"
-        },
-        {
-          "sample_id": "S1481",
-          "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 4,
-          "pred_en": "Insect Hole",
-          "pred_zh": "虫孔",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (84).jpg"
-        },
-        {
-          "sample_id": "S1497",
-          "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 4,
-          "pred_en": "Insect Hole",
-          "pred_zh": "虫孔",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (99).jpg"
-        },
-        {
-          "sample_id": "S1498",
-          "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 4,
-          "pred_en": "Insect Hole",
-          "pred_zh": "虫孔",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (1).jpg"
-        },
-        {
-          "sample_id": "S1509",
+          "sample_id": "S1692",
           "split": "test",
           "true_label": 3,
           "true_en": "Healthy Leaf",
@@ -844,24 +718,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (109).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (274).jpg"
         },
         {
-          "sample_id": "S1510",
-          "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 4,
-          "pred_en": "Insect Hole",
-          "pred_zh": "虫孔",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (11).jpg"
-        },
-        {
-          "sample_id": "S1515",
+          "sample_id": "S1694",
           "split": "test",
           "true_label": 3,
           "true_en": "Healthy Leaf",
@@ -872,10 +732,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (114).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (276).jpg"
         },
         {
-          "sample_id": "S1520",
+          "sample_id": "S1699",
           "split": "test",
           "true_label": 3,
           "true_en": "Healthy Leaf",
@@ -886,77 +746,7 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (119).jpg"
-        },
-        {
-          "sample_id": "S1522",
-          "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 1,
-          "pred_en": "Downy Mildew",
-          "pred_zh": "霜霉病",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (120).jpg"
-        },
-        {
-          "sample_id": "S1548",
-          "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 0,
-          "pred_en": "Black Spot",
-          "pred_zh": "黑斑病",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (144).jpg"
-        },
-        {
-          "sample_id": "S1595",
-          "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 0,
-          "pred_en": "Black Spot",
-          "pred_zh": "黑斑病",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (187).jpg"
-        },
-        {
-          "sample_id": "S1658",
-          "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 0,
-          "pred_en": "Black Spot",
-          "pred_zh": "黑斑病",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (243).jpg"
-        },
-        {
-          "sample_id": "S1665",
-          "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 4,
-          "pred_en": "Insect Hole",
-          "pred_zh": "虫孔",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (25).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (280).jpg"
         },
         {
           "sample_id": "S1723",
@@ -973,6 +763,90 @@
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (301).jpg"
         },
         {
+          "sample_id": "S1743",
+          "split": "test",
+          "true_label": 3,
+          "true_en": "Healthy Leaf",
+          "true_zh": "健康叶",
+          "pred_label": 4,
+          "pred_en": "Insect Hole",
+          "pred_zh": "虫孔",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (32).jpg"
+        },
+        {
+          "sample_id": "S1749",
+          "split": "test",
+          "true_label": 3,
+          "true_en": "Healthy Leaf",
+          "true_zh": "健康叶",
+          "pred_label": 4,
+          "pred_en": "Insect Hole",
+          "pred_zh": "虫孔",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (325).jpg"
+        },
+        {
+          "sample_id": "S1753",
+          "split": "test",
+          "true_label": 3,
+          "true_en": "Healthy Leaf",
+          "true_zh": "健康叶",
+          "pred_label": 4,
+          "pred_en": "Insect Hole",
+          "pred_zh": "虫孔",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (329).jpg"
+        },
+        {
+          "sample_id": "S1761",
+          "split": "test",
+          "true_label": 3,
+          "true_en": "Healthy Leaf",
+          "true_zh": "健康叶",
+          "pred_label": 4,
+          "pred_en": "Insect Hole",
+          "pred_zh": "虫孔",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (336).jpg"
+        },
+        {
+          "sample_id": "S1763",
+          "split": "test",
+          "true_label": 3,
+          "true_en": "Healthy Leaf",
+          "true_zh": "健康叶",
+          "pred_label": 4,
+          "pred_en": "Insect Hole",
+          "pred_zh": "虫孔",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (338).jpg"
+        },
+        {
+          "sample_id": "S1773",
+          "split": "test",
+          "true_label": 3,
+          "true_en": "Healthy Leaf",
+          "true_zh": "健康叶",
+          "pred_label": 4,
+          "pred_en": "Insect Hole",
+          "pred_zh": "虫孔",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (347).jpg"
+        },
+        {
           "sample_id": "S1775",
           "split": "test",
           "true_label": 3,
@@ -985,6 +859,48 @@
           "k": 1,
           "method": "heap",
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (349).jpg"
+        },
+        {
+          "sample_id": "S1787",
+          "split": "test",
+          "true_label": 3,
+          "true_en": "Healthy Leaf",
+          "true_zh": "健康叶",
+          "pred_label": 4,
+          "pred_en": "Insect Hole",
+          "pred_zh": "虫孔",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (36).jpg"
+        },
+        {
+          "sample_id": "S1789",
+          "split": "test",
+          "true_label": 3,
+          "true_en": "Healthy Leaf",
+          "true_zh": "健康叶",
+          "pred_label": 4,
+          "pred_en": "Insect Hole",
+          "pred_zh": "虫孔",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (361).jpg"
+        },
+        {
+          "sample_id": "S1791",
+          "split": "test",
+          "true_label": 3,
+          "true_en": "Healthy Leaf",
+          "true_zh": "健康叶",
+          "pred_label": 4,
+          "pred_en": "Insect Hole",
+          "pred_zh": "虫孔",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (363).jpg"
         },
         {
           "sample_id": "S1795",
@@ -1001,7 +917,7 @@
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (367).jpg"
         },
         {
-          "sample_id": "S1883",
+          "sample_id": "S1854",
           "split": "test",
           "true_label": 3,
           "true_en": "Healthy Leaf",
@@ -1012,10 +928,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (446).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (42).jpg"
         },
         {
-          "sample_id": "S1928",
+          "sample_id": "S1875",
           "split": "test",
           "true_label": 3,
           "true_en": "Healthy Leaf",
@@ -1026,38 +942,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (487).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (439).jpg"
         },
         {
-          "sample_id": "S1933",
-          "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 0,
-          "pred_en": "Black Spot",
-          "pred_zh": "黑斑病",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (491).jpg"
-        },
-        {
-          "sample_id": "S1971",
-          "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 0,
-          "pred_en": "Black Spot",
-          "pred_zh": "黑斑病",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (525).jpg"
-        },
-        {
-          "sample_id": "S1988",
+          "sample_id": "S1878",
           "split": "test",
           "true_label": 3,
           "true_en": "Healthy Leaf",
@@ -1068,7 +956,63 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (6).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (441).jpg"
+        },
+        {
+          "sample_id": "S1881",
+          "split": "test",
+          "true_label": 3,
+          "true_en": "Healthy Leaf",
+          "true_zh": "健康叶",
+          "pred_label": 4,
+          "pred_en": "Insect Hole",
+          "pred_zh": "虫孔",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (444).jpg"
+        },
+        {
+          "sample_id": "S1905",
+          "split": "test",
+          "true_label": 3,
+          "true_en": "Healthy Leaf",
+          "true_zh": "健康叶",
+          "pred_label": 4,
+          "pred_en": "Insect Hole",
+          "pred_zh": "虫孔",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (466).jpg"
+        },
+        {
+          "sample_id": "S1942",
+          "split": "test",
+          "true_label": 3,
+          "true_en": "Healthy Leaf",
+          "true_zh": "健康叶",
+          "pred_label": 4,
+          "pred_en": "Insect Hole",
+          "pred_zh": "虫孔",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (5).jpg"
+        },
+        {
+          "sample_id": "S1963",
+          "split": "test",
+          "true_label": 3,
+          "true_en": "Healthy Leaf",
+          "true_zh": "健康叶",
+          "pred_label": 4,
+          "pred_en": "Insect Hole",
+          "pred_zh": "虫孔",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (518).jpg"
         },
         {
           "sample_id": "S2006",
@@ -1085,7 +1029,7 @@
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (76).jpg"
         },
         {
-          "sample_id": "S2019",
+          "sample_id": "S2009",
           "split": "test",
           "true_label": 3,
           "true_en": "Healthy Leaf",
@@ -1096,10 +1040,24 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (88).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (79).jpg"
         },
         {
-          "sample_id": "S2092",
+          "sample_id": "S2024",
+          "split": "test",
+          "true_label": 3,
+          "true_en": "Healthy Leaf",
+          "true_zh": "健康叶",
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (92).jpg"
+        },
+        {
+          "sample_id": "S2247",
           "split": "test",
           "true_label": 4,
           "true_en": "Insect Hole",
@@ -1110,77 +1068,7 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (64).jpg"
-        },
-        {
-          "sample_id": "S2159",
-          "split": "test",
-          "true_label": 4,
-          "true_en": "Insect Hole",
-          "true_zh": "虫孔",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (137).jpg"
-        },
-        {
-          "sample_id": "S2165",
-          "split": "test",
-          "true_label": 4,
-          "true_en": "Insect Hole",
-          "true_zh": "虫孔",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (142).jpg"
-        },
-        {
-          "sample_id": "S2166",
-          "split": "test",
-          "true_label": 4,
-          "true_en": "Insect Hole",
-          "true_zh": "虫孔",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (143).jpg"
-        },
-        {
-          "sample_id": "S2180",
-          "split": "test",
-          "true_label": 4,
-          "true_en": "Insect Hole",
-          "true_zh": "虫孔",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (156).jpg"
-        },
-        {
-          "sample_id": "S2195",
-          "split": "test",
-          "true_label": 4,
-          "true_en": "Insect Hole",
-          "true_zh": "虫孔",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (17).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (216).jpg"
         },
         {
           "sample_id": "S2259",
@@ -1197,20 +1085,6 @@
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (227).jpg"
         },
         {
-          "sample_id": "S2260",
-          "split": "test",
-          "true_label": 4,
-          "true_en": "Insect Hole",
-          "true_zh": "虫孔",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (228).jpg"
-        },
-        {
           "sample_id": "S2263",
           "split": "test",
           "true_label": 4,
@@ -1223,6 +1097,48 @@
           "k": 1,
           "method": "heap",
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (230).jpg"
+        },
+        {
+          "sample_id": "S2265",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 2,
+          "pred_en": "Dry Leaf",
+          "pred_zh": "干叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (232).jpg"
+        },
+        {
+          "sample_id": "S2267",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 2,
+          "pred_en": "Dry Leaf",
+          "pred_zh": "干叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (234).jpg"
+        },
+        {
+          "sample_id": "S2269",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (236).jpg"
         },
         {
           "sample_id": "S2271",
@@ -1239,7 +1155,7 @@
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (238).jpg"
         },
         {
-          "sample_id": "S2284",
+          "sample_id": "S2279",
           "split": "test",
           "true_label": 4,
           "true_en": "Insect Hole",
@@ -1250,7 +1166,7 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (25).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (245).jpg"
         },
         {
           "sample_id": "S2287",
@@ -1265,6 +1181,20 @@
           "k": 1,
           "method": "heap",
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (252).jpg"
+        },
+        {
+          "sample_id": "S2293",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (258).jpg"
         },
         {
           "sample_id": "S2309",
@@ -1323,6 +1253,20 @@
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (281).jpg"
         },
         {
+          "sample_id": "S2321",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (283).jpg"
+        },
+        {
           "sample_id": "S2325",
           "split": "test",
           "true_label": 4,
@@ -1337,7 +1281,7 @@
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (287).jpg"
         },
         {
-          "sample_id": "S2341",
+          "sample_id": "S2327",
           "split": "test",
           "true_label": 4,
           "true_en": "Insect Hole",
@@ -1348,7 +1292,21 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (300).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (289).jpg"
+        },
+        {
+          "sample_id": "S2342",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (301).jpg"
         },
         {
           "sample_id": "S2345",
@@ -1365,6 +1323,48 @@
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (304).jpg"
         },
         {
+          "sample_id": "S2363",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (320).jpg"
+        },
+        {
+          "sample_id": "S2367",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (324).jpg"
+        },
+        {
+          "sample_id": "S2370",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (327).jpg"
+        },
+        {
           "sample_id": "S2373",
           "split": "test",
           "true_label": 4,
@@ -1377,6 +1377,20 @@
           "k": 1,
           "method": "heap",
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (33).jpg"
+        },
+        {
+          "sample_id": "S2376",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (332).jpg"
         },
         {
           "sample_id": "S2379",
@@ -1393,7 +1407,7 @@
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (335).jpg"
         },
         {
-          "sample_id": "S2390",
+          "sample_id": "S2382",
           "split": "test",
           "true_label": 4,
           "true_en": "Insect Hole",
@@ -1404,10 +1418,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (37).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (338).jpg"
         },
         {
-          "sample_id": "S2395",
+          "sample_id": "S2391",
           "split": "test",
           "true_label": 4,
           "true_en": "Insect Hole",
@@ -1418,7 +1432,21 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (41).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (38).jpg"
+        },
+        {
+          "sample_id": "S2394",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (40).jpg"
         },
         {
           "sample_id": "S2397",
@@ -1435,7 +1463,7 @@
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (43).jpg"
         },
         {
-          "sample_id": "S2428",
+          "sample_id": "S2412",
           "split": "test",
           "true_label": 4,
           "true_en": "Insect Hole",
@@ -1446,7 +1474,63 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (71).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (57).jpg"
+        },
+        {
+          "sample_id": "S2415",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (6).jpg"
+        },
+        {
+          "sample_id": "S2430",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (73).jpg"
+        },
+        {
+          "sample_id": "S2442",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (84).jpg"
+        },
+        {
+          "sample_id": "S2454",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (95).jpg"
         }
       ]
     },
@@ -1454,21 +1538,21 @@
       "feature_dim": 512,
       "k": 1,
       "n_train": 1720,
-      "n_test": 491,
-      "correct": 466,
-      "accuracy": 0.949084,
-      "accuracy_pct": 94.91,
+      "n_test": 493,
+      "correct": 453,
+      "accuracy": 0.918864,
+      "accuracy_pct": 91.89,
       "cm": [
         [
           63,
-          3,
+          5,
           0,
-          0,
-          1
+          1,
+          0
         ],
         [
-          6,
-          57,
+          11,
+          52,
           0,
           0,
           0
@@ -1484,15 +1568,15 @@
           0,
           0,
           0,
-          131,
-          3
+          132,
+          2
         ],
         [
-          3,
+          4,
           0,
           0,
-          9,
-          73
+          17,
+          64
         ]
       ],
       "per_class": [
@@ -1500,21 +1584,21 @@
           "id": 0,
           "en": "Black Spot",
           "zh": "黑斑病",
-          "support": 67,
+          "support": 69,
           "correct": 63,
-          "precision": 0.875,
-          "recall": 0.9403,
-          "f1": 0.9065
+          "precision": 0.8077,
+          "recall": 0.913,
+          "f1": 0.8571
         },
         {
           "id": 1,
           "en": "Downy Mildew",
           "zh": "霜霉病",
           "support": 63,
-          "correct": 57,
-          "precision": 0.95,
-          "recall": 0.9048,
-          "f1": 0.9268
+          "correct": 52,
+          "precision": 0.9123,
+          "recall": 0.8254,
+          "f1": 0.8667
         },
         {
           "id": 2,
@@ -1531,58 +1615,44 @@
           "en": "Healthy Leaf",
           "zh": "健康叶",
           "support": 134,
-          "correct": 131,
-          "precision": 0.9357,
-          "recall": 0.9776,
-          "f1": 0.9562
+          "correct": 132,
+          "precision": 0.88,
+          "recall": 0.9851,
+          "f1": 0.9296
         },
         {
           "id": 4,
           "en": "Insect Hole",
           "zh": "虫孔",
           "support": 85,
-          "correct": 73,
-          "precision": 0.9481,
-          "recall": 0.8588,
-          "f1": 0.9012
+          "correct": 64,
+          "precision": 0.9697,
+          "recall": 0.7529,
+          "f1": 0.8477
         }
       ],
-      "fit_ms": 27.36,
-      "predict_ms_heap": 785.02,
-      "ms_per_query_heap": 1.599,
+      "fit_ms": 30.04,
+      "predict_ms_heap": 823.64,
+      "ms_per_query_heap": 1.671,
       "heap_stats": {
-        "comparisons": 844029,
+        "comparisons": 847467,
         "swaps": 0,
-        "replacements": 4498,
-        "n_queries": 491,
+        "replacements": 4730,
+        "n_queries": 493,
         "k": 1,
         "method": "heap"
       },
-      "consistent_pred": 491,
-      "consistent_neighbor_set": 491,
+      "consistent_pred": 493,
+      "consistent_neighbor_set": 493,
       "full_sort_stats": {
-        "comparisons": 7977271,
+        "comparisons": 7985908,
         "swaps": 0,
         "replacements": 0
       },
       "predictions_csv": "results/predictions_deep_test.csv",
       "misclassified": [
         {
-          "sample_id": "S0004",
-          "split": "test",
-          "true_label": 0,
-          "true_en": "Black Spot",
-          "true_zh": "黑斑病",
-          "pred_label": 4,
-          "pred_en": "Insect Hole",
-          "pred_zh": "虫孔",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (12).jpg"
-        },
-        {
-          "sample_id": "S0187",
+          "sample_id": "S0193",
           "split": "test",
           "true_label": 0,
           "true_en": "Black Spot",
@@ -1593,10 +1663,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (206).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (211).jpg"
         },
         {
-          "sample_id": "S0327",
+          "sample_id": "S0265",
           "split": "test",
           "true_label": 0,
           "true_en": "Black Spot",
@@ -1607,7 +1677,35 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (91).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (35).jpg"
+        },
+        {
+          "sample_id": "S0295",
+          "split": "test",
+          "true_label": 0,
+          "true_en": "Black Spot",
+          "true_zh": "黑斑病",
+          "pred_label": 1,
+          "pred_en": "Downy Mildew",
+          "pred_zh": "霜霉病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (62).jpg"
+        },
+        {
+          "sample_id": "S0313",
+          "split": "test",
+          "true_label": 0,
+          "true_en": "Black Spot",
+          "true_zh": "黑斑病",
+          "pred_label": 1,
+          "pred_en": "Downy Mildew",
+          "pred_zh": "霜霉病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (79).jpg"
         },
         {
           "sample_id": "S0328",
@@ -1624,32 +1722,18 @@
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (92).jpg"
         },
         {
-          "sample_id": "S0337",
+          "sample_id": "S0331",
           "split": "test",
-          "true_label": 1,
-          "true_en": "Downy Mildew",
-          "true_zh": "霜霉病",
-          "pred_label": 0,
-          "pred_en": "Black Spot",
-          "pred_zh": "黑斑病",
+          "true_label": 0,
+          "true_en": "Black Spot",
+          "true_zh": "黑斑病",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (10).jpg"
-        },
-        {
-          "sample_id": "S0355",
-          "split": "test",
-          "true_label": 1,
-          "true_en": "Downy Mildew",
-          "true_zh": "霜霉病",
-          "pred_label": 0,
-          "pred_en": "Black Spot",
-          "pred_zh": "黑斑病",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Downy Mildew/Downy_Mildew (27).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (95).jpg"
         },
         {
           "sample_id": "S0481",
@@ -1680,7 +1764,7 @@
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (187).jpg"
         },
         {
-          "sample_id": "S0514",
+          "sample_id": "S0523",
           "split": "test",
           "true_label": 1,
           "true_en": "Downy Mildew",
@@ -1691,10 +1775,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (201).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (21).jpg"
         },
         {
-          "sample_id": "S0595",
+          "sample_id": "S0535",
           "split": "test",
           "true_label": 1,
           "true_en": "Downy Mildew",
@@ -1705,10 +1789,108 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (48).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (220).jpg"
         },
         {
-          "sample_id": "S1459",
+          "sample_id": "S0545",
+          "split": "test",
+          "true_label": 1,
+          "true_en": "Downy Mildew",
+          "true_zh": "霜霉病",
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (23).jpg"
+        },
+        {
+          "sample_id": "S0585",
+          "split": "test",
+          "true_label": 1,
+          "true_en": "Downy Mildew",
+          "true_zh": "霜霉病",
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (39).jpg"
+        },
+        {
+          "sample_id": "S0588",
+          "split": "test",
+          "true_label": 1,
+          "true_en": "Downy Mildew",
+          "true_zh": "霜霉病",
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (41).jpg"
+        },
+        {
+          "sample_id": "S0597",
+          "split": "test",
+          "true_label": 1,
+          "true_en": "Downy Mildew",
+          "true_zh": "霜霉病",
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (5).jpg"
+        },
+        {
+          "sample_id": "S0600",
+          "split": "test",
+          "true_label": 1,
+          "true_en": "Downy Mildew",
+          "true_zh": "霜霉病",
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (52).jpg"
+        },
+        {
+          "sample_id": "S0618",
+          "split": "test",
+          "true_label": 1,
+          "true_en": "Downy Mildew",
+          "true_zh": "霜霉病",
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (69).jpg"
+        },
+        {
+          "sample_id": "S0630",
+          "split": "test",
+          "true_label": 1,
+          "true_en": "Downy Mildew",
+          "true_zh": "霜霉病",
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Downy Mildew/Downy Mildew (8).jpg"
+        },
+        {
+          "sample_id": "S1707",
           "split": "test",
           "true_label": 3,
           "true_en": "Healthy Leaf",
@@ -1719,10 +1901,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (64).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (288).jpg"
         },
         {
-          "sample_id": "S1470",
+          "sample_id": "S1777",
           "split": "test",
           "true_label": 3,
           "true_en": "Healthy Leaf",
@@ -1733,24 +1915,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Healthy Leaf/Healthy_Leaf (74).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (350).jpg"
         },
         {
-          "sample_id": "S1879",
-          "split": "test",
-          "true_label": 3,
-          "true_en": "Healthy Leaf",
-          "true_zh": "健康叶",
-          "pred_label": 4,
-          "pred_en": "Insect Hole",
-          "pred_zh": "虫孔",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Healthy Leaf/Healthy_Leaf (442).jpg"
-        },
-        {
-          "sample_id": "S2092",
+          "sample_id": "S2247",
           "split": "test",
           "true_label": 4,
           "true_en": "Insect Hole",
@@ -1761,10 +1929,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Insect Hole/Insect_Hole (64).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (216).jpg"
         },
         {
-          "sample_id": "S2121",
+          "sample_id": "S2255",
           "split": "test",
           "true_label": 4,
           "true_en": "Insect Hole",
@@ -1775,10 +1943,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (102).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (223).jpg"
         },
         {
-          "sample_id": "S2127",
+          "sample_id": "S2257",
           "split": "test",
           "true_label": 4,
           "true_en": "Insect Hole",
@@ -1789,10 +1957,38 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (108).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (225).jpg"
         },
         {
-          "sample_id": "S2174",
+          "sample_id": "S2269",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (236).jpg"
+        },
+        {
+          "sample_id": "S2281",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (247).jpg"
+        },
+        {
+          "sample_id": "S2285",
           "split": "test",
           "true_label": 4,
           "true_en": "Insect Hole",
@@ -1803,24 +1999,10 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (150).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (250).jpg"
         },
         {
-          "sample_id": "S2180",
-          "split": "test",
-          "true_label": 4,
-          "true_en": "Insect Hole",
-          "true_zh": "虫孔",
-          "pred_label": 0,
-          "pred_en": "Black Spot",
-          "pred_zh": "黑斑病",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (156).jpg"
-        },
-        {
-          "sample_id": "S2195",
+          "sample_id": "S2291",
           "split": "test",
           "true_label": 4,
           "true_en": "Insect Hole",
@@ -1831,49 +2013,7 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (17).jpg"
-        },
-        {
-          "sample_id": "S2219",
-          "split": "test",
-          "true_label": 4,
-          "true_en": "Insect Hole",
-          "true_zh": "虫孔",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (191).jpg"
-        },
-        {
-          "sample_id": "S2221",
-          "split": "test",
-          "true_label": 4,
-          "true_en": "Insect Hole",
-          "true_zh": "虫孔",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (193).jpg"
-        },
-        {
-          "sample_id": "S2230",
-          "split": "test",
-          "true_label": 4,
-          "true_en": "Insect Hole",
-          "true_zh": "虫孔",
-          "pred_label": 3,
-          "pred_en": "Healthy Leaf",
-          "pred_zh": "健康叶",
-          "correct": 0,
-          "k": 1,
-          "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (200).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (256).jpg"
         },
         {
           "sample_id": "S2297",
@@ -1904,7 +2044,7 @@
           "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (276).jpg"
         },
         {
-          "sample_id": "S2315",
+          "sample_id": "S2319",
           "split": "test",
           "true_label": 4,
           "true_en": "Insect Hole",
@@ -1915,18 +2055,172 @@
           "correct": 0,
           "k": 1,
           "method": "heap",
-          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (278).jpg"
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (281).jpg"
+        },
+        {
+          "sample_id": "S2321",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (283).jpg"
+        },
+        {
+          "sample_id": "S2333",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (294).jpg"
+        },
+        {
+          "sample_id": "S2360",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 0,
+          "pred_en": "Black Spot",
+          "pred_zh": "黑斑病",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (318).jpg"
+        },
+        {
+          "sample_id": "S2367",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (324).jpg"
+        },
+        {
+          "sample_id": "S2370",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (327).jpg"
+        },
+        {
+          "sample_id": "S2376",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (332).jpg"
+        },
+        {
+          "sample_id": "S2388",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (35).jpg"
+        },
+        {
+          "sample_id": "S2391",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (38).jpg"
+        },
+        {
+          "sample_id": "S2412",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (57).jpg"
+        },
+        {
+          "sample_id": "S2427",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (70).jpg"
+        },
+        {
+          "sample_id": "S2454",
+          "split": "test",
+          "true_label": 4,
+          "true_en": "Insect Hole",
+          "true_zh": "虫孔",
+          "pred_label": 3,
+          "pred_en": "Healthy Leaf",
+          "pred_zh": "健康叶",
+          "correct": 0,
+          "k": 1,
+          "method": "heap",
+          "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Insect Hole/Insect_Hole (95).jpg"
         }
       ]
     }
   },
   "demo": {
-    "sample_id": "S0036",
+    "sample_id": "S0184",
     "true_label": 0,
     "true_en": "Black Spot",
     "true_zh": "黑斑病",
-    "path": "data/real/Original_Rose_leaf_Disease_Dataset/Test/Black Sport/Black_Sport (41).jpg",
-    "feature_row": 35,
+    "path": "data/real/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (203).jpg",
+    "feature_row": 183,
     "feature_dim": 512,
     "deep_final": {
       "k": 1,
@@ -1942,7 +2236,7 @@
         0
       ],
       "dist_sums": [
-        16.445747665064555,
+        17.710606326204385,
         0.0,
         0.0,
         0.0,
@@ -1952,9 +2246,9 @@
       "neighbors": [
         {
           "rank": 1,
-          "sample_id": "S0033",
-          "index": 23,
-          "dist": 16.445747665064555,
+          "sample_id": "S0043",
+          "index": 42,
+          "dist": 17.710606326204385,
           "label": 0,
           "en": "Black Spot",
           "zh": "黑斑病"
@@ -1962,7 +2256,7 @@
       ],
       "heap_comparisons": 1719,
       "heap_swaps": 0,
-      "heap_replacements": 2
+      "heap_replacements": 6
     },
     "deep_full_sort": {
       "k": 1,
@@ -1978,7 +2272,7 @@
         0
       ],
       "dist_sums": [
-        16.445747665064555,
+        17.710606326204385,
         0.0,
         0.0,
         0.0,
@@ -1988,34 +2282,34 @@
       "neighbors": [
         {
           "rank": 1,
-          "sample_id": "S0033",
-          "index": 23,
-          "dist": 16.445747665064555,
+          "sample_id": "S0043",
+          "index": 42,
+          "dist": 17.710606326204385,
           "label": 0,
           "en": "Black Spot",
           "zh": "黑斑病"
         }
       ],
-      "heap_comparisons": 16254,
+      "heap_comparisons": 16210,
       "heap_swaps": 0,
       "heap_replacements": 0
     },
     "deep_k3": {
       "k": 3,
       "method": "heap",
-      "pred": 0,
-      "pred_en": "Black Spot",
-      "pred_zh": "黑斑病",
+      "pred": 1,
+      "pred_en": "Downy Mildew",
+      "pred_zh": "霜霉病",
       "votes": [
-        3,
-        0,
+        1,
+        2,
         0,
         0,
         0
       ],
       "dist_sums": [
-        55.70923518853851,
-        0.0,
+        17.710606326204385,
+        36.4949880397277,
         0.0,
         0.0,
         0.0
@@ -2024,35 +2318,35 @@
       "neighbors": [
         {
           "rank": 1,
-          "sample_id": "S0033",
-          "index": 23,
-          "dist": 16.445747665064555,
+          "sample_id": "S0043",
+          "index": 42,
+          "dist": 17.710606326204385,
           "label": 0,
           "en": "Black Spot",
           "zh": "黑斑病"
         },
         {
           "rank": 2,
-          "sample_id": "S0282",
-          "index": 201,
-          "dist": 19.496106479274303,
-          "label": 0,
-          "en": "Black Spot",
-          "zh": "黑斑病"
+          "sample_id": "S0482",
+          "index": 377,
+          "dist": 18.017186391577233,
+          "label": 1,
+          "en": "Downy Mildew",
+          "zh": "霜霉病"
         },
         {
           "rank": 3,
-          "sample_id": "S0073",
-          "index": 50,
-          "dist": 19.767381044199645,
-          "label": 0,
-          "en": "Black Spot",
-          "zh": "黑斑病"
+          "sample_id": "S0514",
+          "index": 396,
+          "dist": 18.477801648150464,
+          "label": 1,
+          "en": "Downy Mildew",
+          "zh": "霜霉病"
         }
       ],
-      "heap_comparisons": 1743,
-      "heap_swaps": 8,
-      "heap_replacements": 12
+      "heap_comparisons": 1761,
+      "heap_swaps": 11,
+      "heap_replacements": 21
     },
     "deep_k5": {
       "k": 5,
@@ -2061,15 +2355,15 @@
       "pred_en": "Black Spot",
       "pred_zh": "黑斑病",
       "votes": [
-        5,
-        0,
+        3,
+        2,
         0,
         0,
         0
       ],
       "dist_sums": [
-        95.49169248111447,
-        0.0,
+        55.32172784658616,
+        36.4949880397277,
         0.0,
         0.0,
         0.0
@@ -2078,161 +2372,161 @@
       "neighbors": [
         {
           "rank": 1,
-          "sample_id": "S0033",
-          "index": 23,
-          "dist": 16.445747665064555,
+          "sample_id": "S0043",
+          "index": 42,
+          "dist": 17.710606326204385,
           "label": 0,
           "en": "Black Spot",
           "zh": "黑斑病"
         },
         {
           "rank": 2,
-          "sample_id": "S0282",
-          "index": 201,
-          "dist": 19.496106479274303,
-          "label": 0,
-          "en": "Black Spot",
-          "zh": "黑斑病"
+          "sample_id": "S0482",
+          "index": 377,
+          "dist": 18.017186391577233,
+          "label": 1,
+          "en": "Downy Mildew",
+          "zh": "霜霉病"
         },
         {
           "rank": 3,
-          "sample_id": "S0073",
-          "index": 50,
-          "dist": 19.767381044199645,
-          "label": 0,
-          "en": "Black Spot",
-          "zh": "黑斑病"
+          "sample_id": "S0514",
+          "index": 396,
+          "dist": 18.477801648150464,
+          "label": 1,
+          "en": "Downy Mildew",
+          "zh": "霜霉病"
         },
         {
           "rank": 4,
-          "sample_id": "S0090",
-          "index": 62,
-          "dist": 19.84968216690479,
+          "sample_id": "S0208",
+          "index": 182,
+          "dist": 18.697610708990346,
           "label": 0,
           "en": "Black Spot",
           "zh": "黑斑病"
         },
         {
           "rank": 5,
-          "sample_id": "S0063",
-          "index": 43,
-          "dist": 19.932775125671174,
+          "sample_id": "S0190",
+          "index": 172,
+          "dist": 18.913510811391422,
           "label": 0,
           "en": "Black Spot",
           "zh": "黑斑病"
         }
       ],
-      "heap_comparisons": 1781,
-      "heap_swaps": 26,
-      "heap_replacements": 19
+      "heap_comparisons": 1812,
+      "heap_swaps": 41,
+      "heap_replacements": 28
     },
     "traditional_final": {
       "k": 1,
       "method": "heap",
-      "pred": 3,
-      "pred_en": "Healthy Leaf",
-      "pred_zh": "健康叶",
+      "pred": 1,
+      "pred_en": "Downy Mildew",
+      "pred_zh": "霜霉病",
       "votes": [
         0,
-        0,
-        0,
         1,
+        0,
+        0,
         0
       ],
       "dist_sums": [
         0.0,
+        2.8060567324246177,
         0.0,
         0.0,
-        1.9685077373260367,
         0.0
       ],
       "tied_on_votes": false,
       "neighbors": [
         {
           "rank": 1,
-          "sample_id": "S1533",
-          "index": 1064,
-          "dist": 1.9685077373260367,
-          "label": 3,
-          "en": "Healthy Leaf",
-          "zh": "健康叶"
+          "sample_id": "S0520",
+          "index": 400,
+          "dist": 2.8060567324246177,
+          "label": 1,
+          "en": "Downy Mildew",
+          "zh": "霜霉病"
         }
       ],
       "heap_comparisons": 1719,
       "heap_swaps": 0,
-      "heap_replacements": 3
+      "heap_replacements": 12
     },
     "traditional_k5": {
       "k": 5,
       "method": "heap",
-      "pred": 0,
-      "pred_en": "Black Spot",
-      "pred_zh": "黑斑病",
+      "pred": 1,
+      "pred_en": "Downy Mildew",
+      "pred_zh": "霜霉病",
       "votes": [
-        3,
+        1,
+        4,
         0,
         0,
-        2,
         0
       ],
       "dist_sums": [
-        10.134549184043465,
+        3.3342939873386603,
+        12.245682667602189,
         0.0,
         0.0,
-        5.2093608548227675,
         0.0
       ],
       "tied_on_votes": false,
       "neighbors": [
         {
           "rank": 1,
-          "sample_id": "S1533",
-          "index": 1064,
-          "dist": 1.9685077373260367,
-          "label": 3,
-          "en": "Healthy Leaf",
-          "zh": "健康叶"
+          "sample_id": "S0520",
+          "index": 400,
+          "dist": 2.8060567324246177,
+          "label": 1,
+          "en": "Downy Mildew",
+          "zh": "霜霉病"
         },
         {
           "rank": 2,
-          "sample_id": "S0012",
-          "index": 9,
-          "dist": 3.1941818705541003,
-          "label": 0,
-          "en": "Black Spot",
-          "zh": "黑斑病"
+          "sample_id": "S0522",
+          "index": 401,
+          "dist": 3.0753905517017768,
+          "label": 1,
+          "en": "Downy Mildew",
+          "zh": "霜霉病"
         },
         {
           "rank": 3,
-          "sample_id": "S1535",
-          "index": 1066,
-          "dist": 3.2408531174967306,
-          "label": 3,
-          "en": "Healthy Leaf",
-          "zh": "健康叶"
+          "sample_id": "S0463",
+          "index": 359,
+          "dist": 3.1531122314934072,
+          "label": 1,
+          "en": "Downy Mildew",
+          "zh": "霜霉病"
         },
         {
           "rank": 4,
-          "sample_id": "S0304",
-          "index": 215,
-          "dist": 3.312439766843655,
-          "label": 0,
-          "en": "Black Spot",
-          "zh": "黑斑病"
+          "sample_id": "S0411",
+          "index": 307,
+          "dist": 3.2111231519823873,
+          "label": 1,
+          "en": "Downy Mildew",
+          "zh": "霜霉病"
         },
         {
           "rank": 5,
-          "sample_id": "S0296",
-          "index": 210,
-          "dist": 3.6279275466457097,
+          "sample_id": "S0205",
+          "index": 180,
+          "dist": 3.3342939873386603,
           "label": 0,
           "en": "Black Spot",
           "zh": "黑斑病"
         }
       ],
-      "heap_comparisons": 1774,
-      "heap_swaps": 26,
-      "heap_replacements": 17
+      "heap_comparisons": 1846,
+      "heap_swaps": 47,
+      "heap_replacements": 38
     },
     "n_candidates_deep_correct_trad_wrong": 63,
     "hash_collision_pair": {

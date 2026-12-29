@@ -185,8 +185,53 @@ def stratified_split(records: list[dict], seed: int = 42, ratios=(0.7, 0.1, 0.2)
     return records
 
 
+def apply_manifest_split(records: list[dict], raw_dir: Path, manifest_path: Path):
+    """采用团队统一划分清单（artifacts/split_manifest.csv，YB 维护）的 split 列。
+
+    清单以相对数据集根目录的 rel_path 为键（编号 R00000…）；本项目的 split.csv
+    保留自己的稳定编号 S0001… 与按路径缓存的图像/哈希字段，只覆盖 split 归属。
+    逐张校验：清单与扫描到的原图必须一一对应，且类别一致，否则直接报错。
+    返回 (manifest_sha256, manifest_meta)。"""
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"划分清单不存在：{manifest_path}")
+    raw_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+    with open(manifest_path, encoding="utf-8-sig") as f:
+        rows = list(csv.DictReader(f))
+    by_rel = {}
+    for row in rows:
+        rel = row["rel_path"].replace("\\", "/").lstrip("/")
+        if rel in by_rel:
+            raise RuntimeError(f"划分清单 rel_path 重复：{rel}")
+        by_rel[rel] = row
+    raw_root = raw_dir.resolve()
+    seen = set()
+    for r in records:
+        rel = r["path"].resolve().relative_to(raw_root).as_posix()
+        row = by_rel.get(rel)
+        if row is None:
+            raise RuntimeError(f"划分清单缺少样本：{rel}")
+        if int(row["label_id"]) != int(r["label"]):
+            raise RuntimeError(f"标签与划分清单不一致：{rel} 扫描={r['label']} 清单={row['label_id']}")
+        if row["split"] not in ("train", "val", "test"):
+            raise RuntimeError(f"划分清单 split 非法：{rel} -> {row['split']!r}")
+        r["split"] = row["split"]
+        r["yb_sample_id"] = row.get("sample_id", "")
+        seen.add(rel)
+    if len(seen) != len(by_rel) or len(seen) != len(records):
+        raise RuntimeError(f"样本数不一致：扫描 {len(records)}，清单 {len(by_rel)}，匹配 {len(seen)}")
+    meta = {
+        "manifest_path": manifest_path.as_posix(),
+        "manifest_sha256": raw_sha,
+        "manifest_rows": len(by_rel),
+        "seed": 42,
+        "dhash_hamming_threshold": 0,
+        "split_method": "YB：按 dHash 簇分组后分层 7:1:2（cluster-stratified），test=round(0.2n)、val=round(0.1n)、其余 train",
+    }
+    return raw_sha, meta
+
+
 def prepare(raw_dir: Path, data_dir: Path, seed: int = 42, near_dup_threshold: int = 1,
-            project_root: Path | None = None):
+            project_root: Path | None = None, split_manifest: Path | None = None):
     t0 = time.time()
     data_dir.mkdir(parents=True, exist_ok=True)
     project_root = project_root or Path.cwd()
@@ -195,6 +240,11 @@ def prepare(raw_dir: Path, data_dir: Path, seed: int = 42, near_dup_threshold: i
     use_dhash = not synthetic
     records, anomalies, kept_counts, raw_counts, layout = scan_raw(raw_dir, near_dup_threshold, use_dhash)
     records = stratified_split(records, seed=seed)
+    manifest_meta = None
+    if split_manifest is not None:
+        if synthetic:
+            raise RuntimeError("合成示例数据不使用团队真实数据划分清单")
+        _sha, manifest_meta = apply_manifest_split(records, raw_dir, split_manifest)
 
     # 写 split.csv
     split_csv = data_dir / "split.csv"
@@ -246,9 +296,15 @@ def prepare(raw_dir: Path, data_dir: Path, seed: int = 42, near_dup_threshold: i
         "near_dup_threshold": near_dup_threshold if use_dhash else None,
         "dedup_mode": ("md5 精确去重 + dHash 汉明距离<=%d 近重复检查" % near_dup_threshold)
                       if use_dhash else "仅 md5 精确去重（合成示例数据各图由不同随机种子生成，不做 dHash 近重复判定）",
-        "split_rule": "按类别分层：每类按相对路径排序后以 random.Random(42).shuffle 洗牌；"
-                      "test=round(0.2n)，val=round(0.1n)，其余为 train。原始目录自带的 Train/Test 划分不作为本课程划分，"
-                      "合并全部原图后重新按 7:1:2 划分。",
+        "split_rule": ("采用团队统一划分 artifacts/split_manifest.csv（YB）：按 dHash 簇分组后分层 7:1:2，"
+                       "test=round(0.2n)，val=round(0.1n)，其余为 train；本项目 split.csv 按 rel_path 逐张映射其 split，"
+                       "保留 S0001… 稳定编号用于特征缓存。原始目录自带的 Train/Test 划分不作为本课程划分。")
+                      if manifest_meta else
+                      ("按类别分层：每类按相对路径排序后以 random.Random(42).shuffle 洗牌；"
+                       "test=round(0.2n)，val=round(0.1n)，其余为 train。原始目录自带的 Train/Test 划分不作为本课程划分，"
+                       "合并全部原图后重新按 7:1:2 划分。"),
+        "split_source": "team_manifest" if manifest_meta else "local_stratified",
+        "split_manifest": manifest_meta,
         "stats": stats,
         "totals": totals,
         "anomalies": anomalies,
@@ -262,6 +318,9 @@ def prepare(raw_dir: Path, data_dir: Path, seed: int = 42, near_dup_threshold: i
           f"异常：损坏 {len(anomalies['corrupted'])}、重复 {len(anomalies['duplicates'])}、"
           f"标签冲突 {len(anomalies['label_conflicts'])}")
     print(f"[prepare] 实收 {totals['received']}，排除 {totals['excluded']}；类别目录 {len(layout)} 个")
+    if manifest_meta:
+        print(f"[prepare] 划分来源：{manifest_meta['manifest_path']}（sha256 {manifest_meta['manifest_sha256'][:12]}…，"
+              f"{manifest_meta['manifest_rows']} 行）")
     return inventory, records
 
 
@@ -271,5 +330,8 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="data")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--near-dup", type=int, default=1)
+    ap.add_argument("--split-manifest", default=None,
+                    help="采用团队统一划分清单（如 artifacts/split_manifest.csv），按 rel_path 映射 split")
     args = ap.parse_args()
-    prepare(Path(args.raw), Path(args.out), args.seed, args.near_dup)
+    prepare(Path(args.raw), Path(args.out), args.seed, args.near_dup,
+            split_manifest=Path(args.split_manifest) if args.split_manifest else None)
