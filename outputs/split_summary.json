@@ -1,0 +1,70 @@
+{
+  "orig_root": "/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset",
+  "seed": 42,
+  "dhash_hamming_threshold": 0,
+  "total_received": 2458,
+  "total_excluded": 0,
+  "excluded_by_reason": {},
+  "total_kept": 2458,
+  "total_train": 1720,
+  "total_val": 245,
+  "total_test": 493,
+  "sha256_cross_orig_split_dup_groups": 0,
+  "sha256_label_conflict_groups": 0,
+  "dhash_total_clusters": 2428,
+  "dhash_multi_item_clusters": 23,
+  "dhash_multi_item_samples": 53,
+  "dhash_cross_class_clusters": 10,
+  "per_class": [
+    {
+      "label_id": 0,
+      "label_en": "Black Spot",
+      "label_cn": "黑斑病",
+      "received": 335,
+      "excluded": 0,
+      "train": 232,
+      "val": 34,
+      "test": 69
+    },
+    {
+      "label_id": 1,
+      "label_en": "Downy Mildew",
+      "label_cn": "霜霉病",
+      "received": 316,
+      "excluded": 0,
+      "train": 222,
+      "val": 31,
+      "test": 63
+    },
+    {
+      "label_id": 2,
+      "label_en": "Dry Leaf",
+      "label_cn": "干叶",
+      "received": 712,
+      "excluded": 0,
+      "train": 499,
+      "val": 71,
+      "test": 142
+    },
+    {
+      "label_id": 3,
+      "label_en": "Healthy Leaf",
+      "label_cn": "健康叶",
+      "received": 668,
+      "excluded": 0,
+      "train": 468,
+      "val": 66,
+      "test": 134
+    },
+    {
+      "label_id": 4,
+      "label_en": "Insect Hole",
+      "label_cn": "虫孔",
+      "received": 427,
+      "excluded": 0,
+      "train": 299,
+      "val": 43,
+      "test": 85
+    }
+  ]
+}
