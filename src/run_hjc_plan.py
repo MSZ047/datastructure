@@ -192,8 +192,9 @@ def ledger_2_1():
         rows_csv.append([i, en, zh, recv, exc, kept, tr, va, te,
                          "%d - %d = %d = %d + %d + %d" % (recv, exc, recv - exc, tr, va, te),
                          "通过" if ok else "不通过", "；".join(note)])
-        rows_md.append("| %d | %s | %s | %d | %d | %d | %d | %d | %d | %s | %s |"
-                       % (i, en, zh, recv, exc, kept, tr, va, te,
+        # Markdown 表只保留 10 列（实收、排除、训练、验证、测试已隐含 kept=recv-exc，避免多一列错位）
+        rows_md.append("| %d | %s | %s | %d | %d | %d | %d | %d | %s | %s |"
+                       % (i, en, zh, recv, exc, tr, va, te,
                           "%d − %d = %d = %d + %d + %d" % (recv, exc, recv - exc, tr, va, te),
                           "通过" if ok else "不通过"))
     tot_r = sum(r[3] for r in rows_csv)
@@ -206,8 +207,8 @@ def ledger_2_1():
     rows_csv.append(["合计", "5 类", "全部类别", tot_r, tot_e, tot_r - tot_e, tot_t, tot_v, tot_s,
                      "%d - %d = %d = %d + %d + %d" % (tot_r, tot_e, tot_r - tot_e, tot_t, tot_v, tot_s),
                      "通过" if tot_ok else "不通过", ""])
-    rows_md.append("| 合计 | 5 类 | 全部类别 | %d | %d | %d | %d | %d | %d | %s | %s |"
-                   % (tot_r, tot_e, tot_r - tot_e, tot_t, tot_v, tot_s,
+    rows_md.append("| 合计 | 全部类别 | 5 类 | %d | %d | %d | %d | %d | %s | %s |"
+                   % (tot_r, tot_e, tot_t, tot_v, tot_s,
                       "%d − %d = %d = %d + %d + %d" % (tot_r, tot_e, tot_r - tot_e, tot_t, tot_v, tot_s),
                       "通过" if tot_ok else "不通过"))
     write_csv(OUT / "ledger_2_1.csv",
