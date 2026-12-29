@@ -125,7 +125,7 @@ Augmented 合计 12991 张（Train 增强 12500 张 + Test 491 张；Train 各�
 | D2（12-29） | 用 `split_manifest.csv` 逐类核算 2.1 表，拍手算草稿照 | 程序核算完成，手写草稿照待拍 | `outputs/ledger_2_1.md`、`outputs/ledger_2_1.csv`、`outputs/split_manifest.csv`、`outputs/excluded_samples.csv`；5 类 + 合计等式全部通过 |
 | D3（12-30） | 写 `label_map.h/.c` 与 `confusion_matrix.h/.c`，逐行中文注释 | 已完成 | `src_c/` 四个文件，零 malloc/零链表/纯数组；`NUM_CLASSES`、`SAMPLE_ID_MAX` 统一取自 `common.h` |
 | D4（12-31） | 5 张假数据（对 4 错 1）手算 `cm[5][5]` 与程序比对 100% 一致 | 已完成 | `rose_engine test-ds` 自测 48/48 通过；假数据 S0005 为 0 黑斑病→2 干叶，`4/5=80.00%`，25 格逐格一致；越界 -1/5/99 全拒绝，`cm_add_sample` 失败不脏矩阵 |
-| D5（01-01） | 照 README 在 Windows 跑通 1 次单图预测并截图 | 已完成 | `python src/demo_single.py --sample S0184 --k 5` → `results/demo_S0184_deep_k5.log`（演示样本 S0184，深度 K=5 预测 0 黑斑病，与真实一致）；README 已补全 |
+| D5（01-01） | 照 README 在 Windows 跑通 1 次单图预测并截图 | 已完成 | `python src/demo_single.py --sample S0170 --k 5` → `results/demo_S0170_deep_k5.log`（演示样本 S0170，深度 K=5 预测 0 黑斑病，与真实一致；传统 K=1 正确、K=5 误判霜霉病）；README 已补全 |
 | D6（01-04） | 填 3.3 节测试表（输入/预期/实际/通过） | 可复跑，数据就绪 | `rose_engine test-ds` 48 项自测（CMake/CI 统一入口）；`results/acceptance_tests.json`（堆/哈希表验收 A–E、等距、K>n、冲突链）；3.3 表已在报告中填写 |
 | D7（01-05） | 复查 `label_map` 越界与 `Black Sport` | 已完成 | `label_en(-1/5/99)="UNKNOWN"`、`label_cn(-1/5/99)="未知"`；`label_from_en("black sport")=0`、`"BLACK SPORT"=0`；多余空格/`"Rose"`/空串/NULL 均返回 -1 |
 | D8（01-06） | 核验 `cm_test.csv`、`err_test.csv`；写 3～5 张误分原因 | 已完成 | `outputs/cm_test.csv` 与 `metrics.json` 逐格一致；行合计 67/63/143/133/85=491；对角线和 443÷491=90.22%；`outputs/err_test.csv` 48 行；`outputs/hjc_error_analysis.md` 分析 6 张代表 + 6 张拼图 `outputs/hjc_error_gallery.png` |

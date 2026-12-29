@@ -104,8 +104,8 @@ def fig_system():
          "数据校验与去重  prepare_data.py\n完整性校验（损坏 0）\nmd5 精确去重 + dHash 近重复（≤1）\n排除 0 张，标签冲突 0",
          fc=LIGHT, fs=9.6)
     rbox(ax, 70.0, 84.5, 28.5, 11.2,
-         "采用团队统一划分（YB）\n按 dHash 簇分组后分层 7:1:2（种子 42）\n训练 1,720 ｜ 验证 245 ｜ 测试 493\ndata/split.csv 映射 split_manifest.csv",
-         fc=LIGHT, fs=9.6)
+         "采用团队统一划分（YB）\n64×64 灰度 NCC≥0.96 聚类后\n分层 7:1:2（种子 42）\n训练 1,720 ｜ 验证 247 ｜ 测试 491\ndata/split.csv 映射清单",
+         fc=LIGHT, fs=8.9)
     arrow(ax, (30.0, 90.1), (35.75, 90.1))
     arrow(ax, (64.25, 90.1), (70.0, 90.1))
 
@@ -177,10 +177,10 @@ def fig_system():
     rbox(ax, 78.0, 10.0, 20.5, 29.8,
          "数据划分边界\n\n"
          "训练 1,720\n→ 估计 μ、σ；建特征库\n\n"
-         "验证 245\n→ 只在 K∈{1,3,5} 中选参\n　 取最高准确率\n　 并列时取较大 K\n\n"
-         "测试 493\n→ 最终评估一次",
+         "验证 247\n→ 只在 K∈{1,3,5} 中选参\n　 取最高准确率\n　 并列时取较大 K\n\n"
+         "测试 491\n→ 最终评估一次",
          fc=GREEN_L, ec=GREEN, fs=9.0, lw=1.6)
-    ax.text(88.25, 11.9, "最终 K=1（两种特征一致）", ha="center", fontsize=8.6, color=GREEN, fontweight="bold")
+    ax.text(88.25, 11.9, "最终 K：深度 1 / 传统 5", ha="center", fontsize=8.4, color=GREEN, fontweight="bold")
 
     # 箭头：缓存 -> 哈希表 / 分类器；哈希表 <-> 分类器；分类器 -> 数据边界
     arrow(ax, (50.0, 51.2), (50.0, 39.8), color=NAVY, lw=2.0, ms=13)
@@ -195,7 +195,7 @@ def fig_system():
          "results/metrics.json\n验证选参 · 测试指标 · 混淆矩阵 · 单图演示",
          fc=PALE, ec=STEEL, fs=8.9)
     rbox(ax, 34.5, 0.6, 41.0, 6.8,
-         "results/predictions_{traditional,deep}_test.csv（逐图预测）\n单图演示 S0184（K=1/3/5、排序与堆切换） · check_acceptance.py 验收",
+         "results/predictions_{traditional,deep}_test.csv（逐图预测）\n单图演示 S0170（K=1/3/5、排序与堆切换） · check_acceptance.py 验收",
          fc=PALE, ec=STEEL, fs=8.9)
     rbox(ax, 78.0, 0.6, 20.5, 6.8,
          "报告图表\n图 2 结构对照 · 图 3 单图解释",
@@ -412,12 +412,12 @@ def fig_algo_flow():
 
     sbox(80.0, 8.6, 8, 84, "01",
          "图像预处理 + 特征提取：ResNet18 冻结深度特征 512 维（或传统特征 58 维）\n"
-         "S0184：已离线缓存，行号 183；外部图片在此时在线提取（同样只依赖像素）", fc=LIGHT)
+         "S0170：已离线缓存，行号 169；外部图片在此时在线提取（同样只依赖像素）", fc=LIGHT)
     arrow(ax, (50, 80.0), (50, 76.6))
 
     sbox(68.0, 8.6, 8, 84, "02",
          "C11 哈希表定位特征行：rose_ht_search_ex(ht, 编号) —— 结构二\n"
-         "S0184：h(S0184) → 桶 1117 链上比较 2 次 → value = 183 → 取 x = features[183]", fc=ORANGE_L, ec=ORANGE)
+         "S0170：h(S0170) → 桶 982 链上比较 2 次 → value = 169 → 取 x = features[169]", fc=ORANGE_L, ec=ORANGE)
     arrow(ax, (50, 68.0), (50, 64.6))
 
     sbox(56.0, 8.6, 8, 84, "03",
@@ -462,17 +462,17 @@ def fig_algo_flow():
     sbox(7.2, 8.4, 2, 96, "05",
          "循环结束 → C11 堆内即 K 个最近邻，按 (距离, 编号) 升序整理 → 投票 rose_vote\n"
          "规则：票数多者胜 → 并列比类内距离和（小者胜）→ 仍并列取类别编号较小者\n"
-         "S0184（K=5）：S0043, S0482, S0514, S0208, S0190 → 票数 [3,2,0,0,0] → 预测 0 黑斑病（K=3 误判）", fc=LIGHT, fs=8.8)
+         "S0170（K=5）：S0159, S0162, S0221, S0175, S0160 → 票数 [5,0,0,0,0] → 预测 0 黑斑病（K=1/3/5 均正确）", fc=LIGHT, fs=8.8)
 
     # 底部核对条
     rbox(ax, 2, 0.2, 96, 5.4,
-         "06 输出预测编号与中文病名　｜　07 等价核对：保持向量不变切换 full_sort（归并排序）→ 邻居序列与预测应完全一致（S0184：一致）",
+         "06 输出预测编号与中文病名　｜　07 等价核对：保持向量不变切换 full_sort（归并排序）→ 邻居序列与预测应完全一致（S0170：一致）",
          fc="#E8F5E9", ec=GREEN, fs=9.0, lw=1.5)
     arrow(ax, (50, 7.2), (50, 5.6), color=GREEN)
 
     # 实测标注（放在流程图底部独立横条，避免遮挡步骤框）
-    ax.text(50.0, -5.2, "实测（真实运行结果）  S0184 / 深度 / K=5：关键字比较 1,812 次，堆顶替换 28 次，上浮/下沉移动 41 次；\n"
-                        "切换 full_sort 比较 16,210 次，邻居序列与预测一致；同一张图改用传统特征：K=1 与 K=5 均误判霜霉病",
+    ax.text(50.0, -5.2, "实测（真实运行结果）  S0170 / 深度 / K=5：关键字比较 1,806 次，堆顶替换 27 次，上浮/下沉移动 36 次；\n"
+                        "切换 full_sort 比较 16,288 次，邻居序列与预测一致；同一张图改用传统特征：K=1 正确，K=5（验证选参）误判霜霉病",
             ha="center", va="center", fontsize=8.4, color=ORANGE, linespacing=1.6,
             bbox=dict(fc="#FFFDF7", ec="#F0C48A", lw=0.9, boxstyle="round,pad=0.45"), zorder=8)
     return save(fig, "figA1_knn_flow.png")
@@ -482,7 +482,7 @@ def fig_algo_flow():
 # 图 A3 代码与运行记录
 # ----------------------------------------------------------------------------
 def fig_code_log():
-    log_path = RESULTS / "demo_S0184_deep_k5.log"
+    log_path = RESULTS / "demo_S0170_deep_k5.log"
     log_lines = log_path.read_text(encoding="utf-8").rstrip("\n").split("\n")
     code = [
         "/* native/rose_core.c · heap_push(h, &size, cap=k, item, &st)：堆已满时 */",
@@ -522,7 +522,7 @@ def fig_code_log():
     axl.set_xlim(0, 100); axl.set_ylim(0, 100); axl.axis("off")
     axl.add_patch(FancyBboxPatch((0, 0), 100, 100, boxstyle="round,pad=0,rounding_size=1.0",
                                  fc="#F8FAFC", ec="#94A3B8", lw=1.0))
-    axl.text(1.2, 95.0, "运行记录：python src/demo_single.py --sample S0184 --k 5 --feature deep（C11 核心，真实输出）",
+    axl.text(1.2, 95.0, "运行记录：python src/demo_single.py --sample S0170 --k 5 --feature deep（C11 核心，真实输出）",
              fontsize=9.6, color=NAVY, fontweight="bold", va="center")
     nlog = len(log_lines)
     top, bottom = 88.0, 3.0
@@ -580,7 +580,7 @@ def fig_structure_scaling():
 
 
 # ----------------------------------------------------------------------------
-# 图 3 单图预测与参数变更（S0036）
+# 图 3 单图预测与参数变更（S0170，演示样本由 run_pipeline 自动选取）
 # ----------------------------------------------------------------------------
 def fig_demo(metrics):
     d = metrics["demo"]
@@ -600,8 +600,8 @@ def fig_demo(metrics):
 
     # 右上：投票柱状图（深度 K=1/3/5 与传统 K=1/5）
     ax_bar = fig.add_axes([0.485, 0.55, 0.50, 0.37])
-    keys = ["deep_final", "deep_k3", "deep_k5", "traditional_final", "traditional_k5"]
-    cases = ["深度 K=1\n（最终）", "深度 K=3", "深度 K=5", "传统 K=1\n（最终）", "传统 K=5"]
+    keys = ["deep_final", "deep_k3", "deep_k5", "traditional_k1", "traditional_k5"]
+    cases = ["深度 K=1\n（最终）", "深度 K=3", "深度 K=5", "传统 K=1", "传统 K=5\n（最终）"]
     votes = np.array([d[k]["votes"] for k in keys])
     preds = []
     tcols = []
@@ -645,7 +645,7 @@ def fig_demo(metrics):
     nb3 = d["deep_k3"]["neighbors"]
     tb5 = d["traditional_k5"]["neighbors"]
     nb1 = d["deep_final"]["neighbors"][0]
-    tb1 = d["traditional_final"]["neighbors"][0]
+    tb1 = d["traditional_k1"]["neighbors"][0]
     lines = [
         "深度 K=5 近邻（距离升序）：" + _nb_line(nb5[:3]),
         "                              " + _nb_line(nb5[3:]),
@@ -655,10 +655,11 @@ def fig_demo(metrics):
         + ("（误判）" if d["deep_k3"]["pred"] != d["true_label"] else "（正确）"),
         f"深度 K=5：五近邻 {'/'.join(str(n['label']) for n in nb5)} → 票数 {d['deep_k5']['votes']} → {d['deep_k5']['pred_zh']}"
         + ("（正确）" if d["deep_k5"]["pred"] == d["true_label"] else "（误判）"),
-        f"传统 K=1（最终）：最近邻 {tb1['sample_id']}（{tb1['dist']:.2f}，{tb1['zh']}）→ "
-        + ("正确" if d["traditional_final"]["pred"] == d["true_label"] else "误判"),
-        "传统 K=5 近邻：" + _nb_line(tb5[:3]),
-        "                   " + _nb_line(tb5[3:]) + f" → 票数 {d['traditional_k5']['votes']} → {d['traditional_k5']['pred_zh']}",
+        f"传统 K=1：最近邻 {tb1['sample_id']}（{tb1['dist']:.2f}，{tb1['zh']}）→ "
+        + ("正确" if d["traditional_k1"]["pred"] == d["true_label"] else "误判"),
+        "传统 K=5（验证选参，最终）近邻：" + _nb_line(tb5[:3]),
+        "                   " + _nb_line(tb5[3:]) + f" → 票数 {d['traditional_k5']['votes']} → {d['traditional_k5']['pred_zh']}"
+        + ("（误判）" if d["traditional_k5"]["pred"] != d["true_label"] else "（正确）"),
         "堆操作（K=5）：深度比较 %d 次、替换 %d 次；传统比较 %d 次、替换 %d 次"
         % (d["deep_k5"]["heap_comparisons"], d["deep_k5"]["heap_replacements"],
            d["traditional_k5"]["heap_comparisons"], d["traditional_k5"]["heap_replacements"]),
@@ -769,9 +770,9 @@ def fig_errors(metrics):
     mis = {r["sample_id"]: r for r in metrics["test"]["deep"]["misclassified"]}
     from PIL import Image
     chosen = [
-        ("S0193", "黑斑病 → 霜霉病", "最近邻 S0514（17.29，霜霉病）：叶面深褐小斑分散，整叶仍偏绿"),
-        ("S0481", "霜霉病 → 黑斑病", "最近邻 S0163（25.02，黑斑病）：叶片黄化卷曲并伴大块破损"),
-        ("S2247", "虫孔 → 健康叶", "最近邻 S1843（19.08，健康叶）：叶偏黄绿，右下小孔透白不明显"),
+        ("S0265", "黑斑病 → 霜霉病", "最近邻 S0339（20.07，霜霉病）：叶色偏浅，右侧大片褐色枯斑"),
+        ("S0512", "霜霉病 → 黑斑病", "最近邻 S0284（19.52，黑斑病）：整叶金黄，密布褐黑小斑点"),
+        ("S2246", "虫孔 → 健康叶", "最近邻 S1484（30.58，健康叶）：紫红干枯叶，大块破洞与缺刻"),
     ]
     fig, axes = plt.subplots(1, 3, figsize=(11.6, 4.5))
     for ax, (sid, pair, note) in zip(axes, chosen):
@@ -842,13 +843,13 @@ def fig_dedup_pair():
           "问题定位：dHash 只比较 64 位相邻亮度大小关系，\n白底单叶图在缩略后布局相近，距离 2 属于偶然\n相近；真正重复应要求几乎完全相同的 64 位模式。\n\n下一步：把阈值收紧为 ≤ 1，并统计全库最近邻\ndHash 距离分布作为依据。",
           ORANGE)
     panel("figP2_revised.png", "复核：--near-dup 1（仅汉明距离 ≤ 1 判为近重复）", GREEN,
-          ["[prepare] 有效样本 2458：train=1720 val=245 test=493（YB 清单）",
+          ["[prepare] 有效样本 2458：train=1720 val=247 test=491（YB 清单）",
            "异常：损坏 0、重复 0、标签冲突 0",
            "全部 2,458 张原图保留；类别目录 10 个"],
           None,
           "修订：阈值改为 1 后 3 对全部保留；全库两两 dHash 距离最小值为 2（即这 3 对），≤1 的对数为 0",
           "#E8F5E9", GREEN,
-          "复测结论：阈值 1 下排除 0 张，md5 精确去重仍保留；\n轮廓/孔洞不同的 3 对不再被误删。\n\n影响：数据清点、YB 统一划分清单、特征缓存与第 4–6 章\n全部指标均在 2,458 张上重新生成，划分结果：\n训练 1,720 / 验证 245 / 测试 493。",
+          "复测结论：阈值 1 下排除 0 张，md5 精确去重仍保留；\n轮廓/孔洞不同的 3 对不再被误删。\n\n影响：数据清点、YB 统一划分清单、特征缓存与第 4–6 章\n全部指标均在 2,458 张上重新生成，划分结果：\n训练 1,720 / 验证 247 / 测试 491。",
           GREEN)
     return None
 

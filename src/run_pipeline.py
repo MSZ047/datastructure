@@ -212,6 +212,7 @@ def run(data_dir: Path, results_dir: Path, force_features: bool = False):
                 "deep_k3": _deep_detail(3, "heap"),
                 "deep_k5": _deep_detail(5, "heap"),
                 "traditional_final": _trad_detail(int(final_k["traditional"])),
+                "traditional_k1": _trad_detail(1, "heap"),
                 "traditional_k5": _trad_detail(5),
                 "n_candidates_deep_correct_trad_wrong": len(cand),
                 "hash_collision_pair": pair, "hash_collision_traces": collision_traces,

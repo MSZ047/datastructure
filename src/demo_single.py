@@ -2,8 +2,8 @@
 """单图预测与逐步跟踪（C11 核心 + C11 哈希表）。
 
 用法（项目根目录）：
-    python src/demo_single.py                       # 默认：测试集演示样本 S0184，深度特征，K=5
-    python src/demo_single.py --sample S0184 --k 5 --feature traditional
+    python src/demo_single.py                       # 默认：测试集演示样本 S0170，深度特征，K=5
+    python src/demo_single.py --sample S0170 --k 5 --feature traditional
     python src/demo_single.py --image data/real/.../xxx.jpg      # 任意外部图片，仅用像素特征预测
 
 预测过程中只使用“特征向量 + 训练集缓存”，样本编号仅用于在特征库中定位向量行；
@@ -127,7 +127,7 @@ class _Tee:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sample", default="S0184")
+    ap.add_argument("--sample", default="S0170")
     ap.add_argument("--feature", default="deep", choices=["deep", "traditional"])
     ap.add_argument("--k", type=int, default=5)
     ap.add_argument("--image", default=None, help="外部图片路径（提供时改为对外部图片预测）")
