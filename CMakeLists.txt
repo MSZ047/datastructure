@@ -14,6 +14,7 @@ set(ROSE_ENGINE_SOURCES
     src_c/confusion_matrix.c
     src_c/test_cm.c
     src_c/cm_from_csv.c
+    src_c/max_heap.c
 )
 
 # CHY CLI dispatch mode: link dev/test stubs until teammates add src_c/cli_bridge.c
@@ -40,4 +41,16 @@ endif()
 
 if(NOT WIN32)
     target_link_libraries(rose_engine PRIVATE m)
+endif()
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(test_max_heap_lwf tests/test_max_heap_lwf.c src_c/max_heap.c)
+    target_include_directories(test_max_heap_lwf PRIVATE src_c)
+    if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(test_max_heap_lwf PRIVATE -Wall -Wextra -Wpedantic -Wvla)
+    elseif(MSVC)
+        target_compile_options(test_max_heap_lwf PRIVATE /W4 /utf-8)
+    endif()
+    add_test(NAME max_heap_lwf COMMAND test_max_heap_lwf)
 endif()
