@@ -1,0 +1,26 @@
+sample_id,row_idx,label_id,label_en,demo_file,orig_rel_path
+R00579,579,0,Black Spot,R00579.jpg,Train/Black Spot/Black_Sport (179).jpg
+R00581,581,0,Black Spot,R00581.jpg,Train/Black Spot/Black_Sport (180).jpg
+R00583,583,0,Black Spot,R00583.jpg,Train/Black Spot/Black_Sport (182).jpg
+R00585,585,0,Black Spot,R00585.jpg,Train/Black Spot/Black_Sport (184).jpg
+R00587,587,0,Black Spot,R00587.jpg,Train/Black Spot/Black_Sport (186).jpg
+R00840,840,1,Downy Mildew,R00840.jpg,Train/Downy Mildew/Downy Mildew (172).jpg
+R00842,842,1,Downy Mildew,R00842.jpg,Train/Downy Mildew/Downy Mildew (174).jpg
+R00844,844,1,Downy Mildew,R00844.jpg,Train/Downy Mildew/Downy Mildew (176).jpg
+R00846,846,1,Downy Mildew,R00846.jpg,Train/Downy Mildew/Downy Mildew (178).jpg
+R00848,848,1,Downy Mildew,R00848.jpg,Train/Downy Mildew/Downy Mildew (18).jpg
+R01226,1226,2,Dry Leaf,R01226.jpg,Train/Dry Leaf/Dry_Leaf (293).jpg
+R01228,1228,2,Dry Leaf,R01228.jpg,Train/Dry Leaf/Dry_Leaf (295).jpg
+R01230,1230,2,Dry Leaf,R01230.jpg,Train/Dry Leaf/Dry_Leaf (297).jpg
+R01232,1232,2,Dry Leaf,R01232.jpg,Train/Dry Leaf/Dry_Leaf (299).jpg
+R01234,1234,2,Dry Leaf,R01234.jpg,Train/Dry Leaf/Dry_Leaf (30).jpg
+R01776,1776,3,Healthy Leaf,R01776.jpg,Train/Healthy Leaf/Healthy_Leaf (274).jpg
+R01778,1778,3,Healthy Leaf,R01778.jpg,Train/Healthy Leaf/Healthy_Leaf (276).jpg
+R01781,1781,3,Healthy Leaf,R01781.jpg,Train/Healthy Leaf/Healthy_Leaf (279).jpg
+R01783,1783,3,Healthy Leaf,R01783.jpg,Train/Healthy Leaf/Healthy_Leaf (280).jpg
+R01785,1785,3,Healthy Leaf,R01785.jpg,Train/Healthy Leaf/Healthy_Leaf (282).jpg
+R02244,2244,4,Insect Hole,R02244.jpg,Train/Insect Hole/Insect_Hole (214).jpg
+R02246,2246,4,Insect Hole,R02246.jpg,Train/Insect Hole/Insect_Hole (216).jpg
+R02248,2248,4,Insect Hole,R02248.jpg,Train/Insect Hole/Insect_Hole (218).jpg
+R02250,2250,4,Insect Hole,R02250.jpg,Train/Insect Hole/Insect_Hole (22).jpg
+R02252,2252,4,Insect Hole,R02252.jpg,Train/Insect Hole/Insect_Hole (221).jpg
