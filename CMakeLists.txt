@@ -41,3 +41,46 @@ endif()
 if(NOT WIN32)
     target_link_libraries(rose_engine PRIVATE m)
 endif()
+
+# XDH data foundation, hash index and benchmark module
+add_library(xdh_core STATIC
+    src_c/timer.c
+    src_c/seq_list.c
+    src_c/data_io.c
+    src_c/hash_table.c
+    src_c/benchmark.c
+)
+target_include_directories(xdh_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src_c)
+if(NOT WIN32)
+    target_link_libraries(xdh_core PUBLIC m)
+endif()
+
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(xdh_core PRIVATE -Wall -Wextra -Werror -Wpedantic -Wvla)
+    if(ENABLE_SANITIZERS)
+        target_compile_options(xdh_core PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -g)
+        target_link_options(xdh_core PUBLIC -fsanitize=address,undefined)
+    endif()
+endif()
+
+enable_testing()
+
+add_executable(test_xdh_core tests/test_xdh_core.c)
+target_link_libraries(test_xdh_core PRIVATE xdh_core)
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(test_xdh_core PRIVATE -Wall -Wextra -Werror -Wpedantic -Wvla)
+    if(ENABLE_SANITIZERS)
+        target_compile_options(test_xdh_core PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -g)
+    endif()
+endif()
+add_test(NAME xdh_core_suite COMMAND test_xdh_core)
+
+add_executable(test_benchmark tests/test_benchmark.c)
+target_link_libraries(test_benchmark PRIVATE xdh_core)
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(test_benchmark PRIVATE -Wall -Wextra -Werror -Wpedantic -Wvla)
+    if(ENABLE_SANITIZERS)
+        target_compile_options(test_benchmark PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -g)
+    endif()
+endif()
+add_test(NAME benchmark_smoke COMMAND test_benchmark ${CMAKE_CURRENT_BINARY_DIR}/bench_smoke/bench.json)
