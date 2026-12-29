@@ -1,0 +1,16 @@
+{
+  "feature_name": "resnet18_512",
+  "model": "torchvision.models.resnet18",
+  "weights": "ResNet18_Weights.IMAGENET1K_V1",
+  "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "torch_version": "2.11.0+cu128",
+  "extract_layer": "avgpool output (all children[:-1], fc removed)",
+  "mode": "eval + no_grad + frozen",
+  "dim": 512,
+  "dtype": "float32",
+  "n_samples": 2458,
+  "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+  "device_used": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "raw_sha256": "b24cb45c4143a5518acf36b5c1e8e0840e834d65e638244601f26dc78e19b262"
+}
