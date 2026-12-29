@@ -1,0 +1,404 @@
+{
+  "generated_at": "2026-12-29 14:09:18",
+  "synthetic": false,
+  "core_language": "C11（native/rose_core.c）+ Python（编排/计时）",
+  "structure_experiment": {
+    "setup": {
+      "feature": "deep",
+      "dim": 512,
+      "k": 5,
+      "n_train": 1720,
+      "n_test": 493,
+      "repeats": 3,
+      "device": "CPU",
+      "note": "测试集 493 个查询；两组均由 C11 rose_knn/predict 系列函数完成距离、近邻筛选与投票，Python 只做标准化与调用；计时为同一批任务总耗时（ms），取 3 次中位数。"
+    },
+    "index_build": {
+      "fit_ms_runs": [
+        28.851,
+        29.644,
+        29.593
+      ],
+      "fit_ms_median": 29.593,
+      "content": "训练集标准化（均值/标准差只从训练集估计，Python/NumPy）+ 训练特征矩阵整理（1720×512 double），供 C11 核心直接使用；对应报告中“建索引/训练准备”",
+      "feature_library": "C11 链地址法哈希表（样本编号 -> 特征库行号，全量 2458 条）",
+      "hash_build_ms_runs": [
+        2.163,
+        2.044,
+        2.084
+      ],
+      "hash_build_ms_median": 2.084
+    },
+    "offline_feature_extraction": {
+      "model": "ResNet18",
+      "weights": "ResNet18_Weights.IMAGENET1K_V1",
+      "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "weights_version": "IMAGENET1K_V1（torchvision 官方权重）",
+      "output_layer": "avgpool 之后、原 fc 层之前（fc 已替换为 Identity）",
+      "pooling": "global average pooling（ResNet18 内置）",
+      "dim": 512,
+      "preprocess": "PIL JPEG draft 1/8 解码（目标 320x320）-> RGB -> Resize(256, bilinear) -> CenterCrop(224) -> ToTensor -> Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))",
+      "pretrained_frozen": true,
+      "eval_mode": true,
+      "torch_version": "2.16.0+cpu",
+      "torchvision_version": "0.29.2+cpu",
+      "device": "cpu",
+      "batch_size": 32,
+      "num_images": 2458,
+      "elapsed_sec": 78.37,
+      "sec_per_image": 0.0319,
+      "extracted_at": "2026-12-28 15:35:14",
+      "offline_cache": "data/features_deep.npz",
+      "row_order": "与 data/split.csv 的数据行顺序一致"
+    },
+    "consistency": {
+      "n_queries": 493,
+      "neighbor_sequence_consistent": 493,
+      "prediction_consistent": 493,
+      "neighbor_mismatch": [],
+      "prediction_mismatch": []
+    },
+    "query_total_ms": {
+      "full_sort": {
+        "runs": [
+          943.7,
+          911.68,
+          907.1
+        ],
+        "median": 911.68,
+        "per_query_median": 1.8492
+      },
+      "heap": {
+        "runs": [
+          821.16,
+          830.26,
+          819.96
+        ],
+        "median": 821.16,
+        "per_query_median": 1.6656
+      },
+      "content": "单查询全流程：标准化（Python）+ 欧氏距离 + 近邻筛选 + 投票（C11）"
+    },
+    "selection_only_ms": {
+      "full_sort": {
+        "runs": [
+          115.25,
+          110.57,
+          104.43
+        ],
+        "median": 110.57,
+        "per_query_median": 0.2243
+      },
+      "heap": {
+        "runs": [
+          15.06,
+          11.17,
+          10.7
+        ],
+        "median": 11.17,
+        "per_query_median": 0.0226
+      },
+      "content": "仅 C11 rose_select 近邻筛选阶段（距离矩阵预计算、不计入计时；另加等量 ctypes 调用开销）"
+    },
+    "operations": {
+      "n_queries": 493,
+      "full_sort_comparisons_total": 7985908,
+      "full_sort_comparisons_per_query": 16198.6,
+      "heap_comparisons_total": 916895,
+      "heap_comparisons_per_query": 1859.8,
+      "heap_swaps_total": 28110,
+      "heap_swaps_per_query": 57.02,
+      "heap_replacements_total": 21298,
+      "heap_replacements_per_query": 43.2,
+      "comparison_ratio_sort_over_heap": 8.71,
+      "note": "关键字比较次数由 C11 内核计数器累计（关键字为 (距离, 编号)，等距时编号小者优先）；heap_swaps 为堆上浮/下沉移动次数，heap_replacements 为堆顶被替换次数。"
+    },
+    "extra_space": {
+      "sizeof_neighbor_bytes": 48,
+      "full_sort_bytes": 165120,
+      "heap_bytes": 82800,
+      "shared_dists_bytes": 13760,
+      "note": "按 rose_select 源码中的堆分配精确计算：归并排序分配 arr+tmp 共 2n 个 RoseNeighbor；堆方法分配候选数组 n 个 + 容量 K 的堆；两种方法共用 n 个 double 距离数组（13.4 KB，单列）。"
+    },
+    "hash_vs_scan": {
+      "n_records": 2458,
+      "n_lookups": 2458,
+      "consistent": true,
+      "hash_runs_ms": [
+        2.596,
+        2.37,
+        2.544
+      ],
+      "hash_median_ms": 2.544,
+      "scan_runs_ms": [
+        133.814,
+        146.498,
+        143.452
+      ],
+      "scan_median_ms": 143.452,
+      "hash_probes_total": 3270,
+      "hash_asl": 1.3303,
+      "scan_probes_total": 3022111,
+      "scan_asl": 1229.5,
+      "hash_stats": {
+        "capacity": 4919,
+        "size": 2458,
+        "collisions_on_insert": 790,
+        "nonempty_buckets": 1668,
+        "max_chain": 3,
+        "probes_total": 0,
+        "hash_calls": 2458,
+        "load_factor": 0.4997,
+        "theoretical_asl": 1.2498
+      },
+      "missing_trace": {
+        "key": "S9999",
+        "bucket": 1781,
+        "probes": 0,
+        "found": false,
+        "value": null
+      },
+      "note": "对全部 2458 个真实编号各查一次（C11 哈希表 vs Python 顺序扫描列表）；哈希表容量 4919（>=2n 的最小素数），装填因子 0.4997，链地址法头插。哈希查找含 ctypes 调用开销。"
+    }
+  },
+  "scaling_experiment": {
+    "k": 5,
+    "query_count": 60,
+    "repeats": 3,
+    "rows": [
+      {
+        "factor": 1,
+        "n_train": 1720,
+        "n_queries": 60,
+        "k": 5,
+        "sort_ms_runs": [
+          11.23,
+          11.09,
+          12.58
+        ],
+        "sort_ms_median": 11.23,
+        "heap_ms_runs": [
+          1.06,
+          1.06,
+          1.27
+        ],
+        "heap_ms_median": 1.06,
+        "sort_ms_per_query": 0.1872,
+        "heap_ms_per_query": 0.0177,
+        "heap_comparisons_per_query": 1819.3,
+        "sort_comparisons_per_query": 16184.6
+      },
+      {
+        "factor": 2,
+        "n_train": 3440,
+        "n_queries": 60,
+        "k": 5,
+        "sort_ms_runs": [
+          29.17,
+          26.47,
+          25.96
+        ],
+        "sort_ms_median": 26.47,
+        "heap_ms_runs": [
+          2.05,
+          1.88,
+          1.84
+        ],
+        "heap_ms_median": 1.88,
+        "sort_ms_per_query": 0.4412,
+        "heap_ms_per_query": 0.0314,
+        "heap_comparisons_per_query": 3548.6,
+        "sort_comparisons_per_query": 35808.3
+      },
+      {
+        "factor": 4,
+        "n_train": 6880,
+        "n_queries": 60,
+        "k": 5,
+        "sort_ms_runs": [
+          56.74,
+          52.52,
+          54.29
+        ],
+        "sort_ms_median": 54.29,
+        "heap_ms_runs": [
+          3.86,
+          3.02,
+          3.04
+        ],
+        "heap_ms_median": 3.04,
+        "sort_ms_per_query": 0.9048,
+        "heap_ms_per_query": 0.0507,
+        "heap_comparisons_per_query": 6996.7,
+        "sort_comparisons_per_query": 78494.6
+      },
+      {
+        "factor": 8,
+        "n_train": 13760,
+        "n_queries": 60,
+        "k": 5,
+        "sort_ms_runs": [
+          147.54,
+          147.69,
+          145.74
+        ],
+        "sort_ms_median": 147.54,
+        "heap_ms_runs": [
+          6.59,
+          6.0,
+          6.93
+        ],
+        "heap_ms_median": 6.59,
+        "sort_ms_per_query": 2.4589,
+        "heap_ms_per_query": 0.1098,
+        "heap_comparisons_per_query": 13878.7,
+        "sort_comparisons_per_query": 170745.2
+      },
+      {
+        "factor": 16,
+        "n_train": 27520,
+        "n_queries": 60,
+        "k": 5,
+        "sort_ms_runs": [
+          283.78,
+          293.48,
+          307.19
+        ],
+        "sort_ms_median": 293.48,
+        "heap_ms_runs": [
+          42.08,
+          42.38,
+          45.23
+        ],
+        "heap_ms_median": 42.38,
+        "sort_ms_per_query": 4.8914,
+        "heap_ms_per_query": 0.7063,
+        "heap_comparisons_per_query": 27647.8,
+        "sort_comparisons_per_query": 369010.4
+      }
+    ],
+    "note": "把 1720 条训练特征整份复制 1/2/4/8/16 份构造 n=1720…27520（编号加 #份号 保持唯一），仅用于观察规模增长趋势；距离矩阵预计算且不计入筛选计时；Q=60 个测试查询。",
+    "csv": "results/scaling_structure.csv"
+  },
+  "parameter_change": {
+    "traditional": {
+      "final_k": 1,
+      "k3": {
+        "k": 3,
+        "changed": 33,
+        "wrong_to_right": 20,
+        "right_to_wrong": 12,
+        "correct": 423,
+        "accuracy_pct": 85.8
+      },
+      "k5": {
+        "k": 5,
+        "changed": 40,
+        "wrong_to_right": 23,
+        "right_to_wrong": 12,
+        "correct": 426,
+        "accuracy_pct": 86.41
+      },
+      "k7": {
+        "k": 7,
+        "changed": 49,
+        "wrong_to_right": 25,
+        "right_to_wrong": 20,
+        "correct": 420,
+        "accuracy_pct": 85.19
+      },
+      "full_sort_vs_heap": {
+        "k": 1,
+        "changed_pred": 0,
+        "same_neighbors": 493,
+        "n_test": 493
+      }
+    },
+    "deep": {
+      "final_k": 1,
+      "k3": {
+        "k": 3,
+        "changed": 27,
+        "wrong_to_right": 13,
+        "right_to_wrong": 14,
+        "correct": 452,
+        "accuracy_pct": 91.68
+      },
+      "k5": {
+        "k": 5,
+        "changed": 40,
+        "wrong_to_right": 18,
+        "right_to_wrong": 22,
+        "correct": 449,
+        "accuracy_pct": 91.08
+      },
+      "k7": {
+        "k": 7,
+        "changed": 41,
+        "wrong_to_right": 19,
+        "right_to_wrong": 22,
+        "correct": 450,
+        "accuracy_pct": 91.28
+      },
+      "full_sort_vs_heap": {
+        "k": 1,
+        "changed_pred": 0,
+        "same_neighbors": 493,
+        "n_test": 493
+      }
+    },
+    "demo_sample": {
+      "sample_id": "S0184",
+      "true_zh": "黑斑病",
+      "deep_final": {
+        "k": 1,
+        "pred_zh": "黑斑病"
+      },
+      "deep_k3": {
+        "k": 3,
+        "pred_zh": "霜霉病"
+      },
+      "deep_k5": {
+        "k": 5,
+        "pred_zh": "黑斑病"
+      },
+      "traditional_final": {
+        "k": 1,
+        "pred_zh": "霜霉病"
+      },
+      "traditional_k5": {
+        "k": 5,
+        "pred_zh": "霜霉病"
+      },
+      "note": "演示测试图 S0184（真实 0 黑斑病）：深度特征 K=1 预测 黑斑病，K=3 预测 霜霉病，K=5 预测 黑斑病；传统特征 K=1 预测 霜霉病，K=5 预测 霜霉病。"
+    }
+  },
+  "misclassified_summary": {
+    "deep": {
+      "total": 40,
+      "by_pair": {
+        "0->1": 5,
+        "0->3": 1,
+        "1->0": 11,
+        "3->4": 2,
+        "4->3": 17,
+        "4->0": 4
+      }
+    },
+    "traditional": {
+      "total": 78,
+      "by_pair": {
+        "0->1": 8,
+        "0->3": 3,
+        "1->0": 3,
+        "1->2": 3,
+        "1->3": 1,
+        "2->3": 1,
+        "3->0": 6,
+        "3->4": 19,
+        "4->3": 32,
+        "4->2": 2
+      }
+    }
+  }
+}

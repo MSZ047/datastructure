@@ -1,0 +1,22 @@
+{
+  "model": "ResNet18",
+  "weights": "ResNet18_Weights.IMAGENET1K_V1",
+  "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "weights_version": "IMAGENET1K_V1（torchvision 官方权重）",
+  "output_layer": "avgpool 之后、原 fc 层之前（fc 已替换为 Identity）",
+  "pooling": "global average pooling（ResNet18 内置）",
+  "dim": 512,
+  "preprocess": "PIL JPEG draft 1/8 解码（目标 320x320）-> RGB -> Resize(256, bilinear) -> CenterCrop(224) -> ToTensor -> Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))",
+  "pretrained_frozen": true,
+  "eval_mode": true,
+  "torch_version": "2.16.0+cpu",
+  "torchvision_version": "0.29.2+cpu",
+  "device": "cpu",
+  "batch_size": 32,
+  "num_images": 2458,
+  "elapsed_sec": 78.37,
+  "sec_per_image": 0.0319,
+  "extracted_at": "2026-12-28 15:35:14",
+  "offline_cache": "data/features_deep.npz",
+  "row_order": "与 data/split.csv 的数据行顺序一致"
+}

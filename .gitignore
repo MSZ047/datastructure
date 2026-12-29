@@ -39,6 +39,11 @@ Thumbs.db
 *.swo
 .vscode/
 .idea/
+# --- RoseLeafCourseDesign（选题3 玫瑰花叶病虫害检测）---
+# 原始数据集约 3.4 GB / 2,458 张原图，从 Original zip 解压到 data/real/，不入库
+data/real/
+*.pdb
+~$*.docx
 
 # Temporary CHY plot template previews & scratch clones
 tests/_preview_plots/

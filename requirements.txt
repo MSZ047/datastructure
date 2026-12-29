@@ -1,0 +1,11 @@
+# 本组方案三（C11 核心 + Python 编排）的完整依赖
+# PyTorch 如需 CPU 版可先执行：
+#   pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
+numpy>=2.0
+Pillow>=10
+matplotlib>=3.8
+torch>=2.4
+torchvision>=0.19
+python-docx>=1.1
+# Windows 无 gcc/clang 时，native/build.py 自动回退到 python -m ziglang cc
+ziglang>=0.13

@@ -1,16 +1,22 @@
 {
   "seed": 42,
   "split_ratio": [0.7, 0.1, 0.2],
-  "k_candidates": [1, 3, 5, 7, 9],
+  "split_manifest": "artifacts/split_manifest.csv",
+  "split_manifest_dhash_threshold": 0,
+  "near_dup_hamming_threshold": 1,
+  "k_candidates": [1, 3, 5],
+  "selection_rule": "max_val_accuracy_then_larger_k",
+  "classifier_method": "heap",
   "dist_eps": 1e-12,
+  "hash_bucket_count": 4919,
+  "hash_base": 131,
   "dhash_hamming_threshold": 0,
-  "hash_bucket_count": 4999,
   "feature_protocol": {
     "magic": "RFEAT001",
     "version": 1,
     "dtype": "float32",
     "deep_dim": 512,
-    "trad_dim": 18
+    "trad_dim": 58
   },
   "classes": {
     "0": { "en": "Black Spot",   "cn": "黑斑病", "aliases": ["black spot", "black sport"] },
