@@ -1,0 +1,41 @@
+# Raw dataset & archives (NEVER commit 13GB dataset)
+raw/
+选题3-数据集/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Model weights
+*.pth
+*.pt
+*.onnx
+
+# Python environments & cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# C build artifacts
+build/
+build-*/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+*.out
+rose_engine
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
