@@ -1,3 +1,4 @@
+{"subcommand":"test-ds","stub_mode":true,"verbose":false,"s1_log_out":null,"s2_log_out":null,"note":"DEV/TEST STUB: production DS self-tests are owned by XDH (hash_table.c) and LWF (max_heap.c, test_suite.c)."}
 ==== 一、label_map：编号 <-> 名称 ====
 [PASS] label_en(0) == "Black Spot"
 [PASS] label_en(4) == "Insect Hole"

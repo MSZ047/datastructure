@@ -16,6 +16,14 @@ set(ROSE_ENGINE_SOURCES
     src_c/cm_from_csv.c
 )
 
+# CHY CLI dispatch mode: link dev/test stubs until teammates add src_c/cli_bridge.c
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src_c/cli_bridge.c")
+    list(APPEND ROSE_ENGINE_SOURCES src_c/cli_bridge.c)
+else()
+    message(STATUS "rose_engine: linking CHY dev/test stubs (tests/stub_handlers.c) until src_c/cli_bridge.c lands")
+    list(APPEND ROSE_ENGINE_SOURCES tests/stub_handlers.c)
+endif()
+
 add_executable(rose_engine ${ROSE_ENGINE_SOURCES})
 target_include_directories(rose_engine PRIVATE src_c)
 
