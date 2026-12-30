@@ -79,6 +79,14 @@ rose_engine select-k --feat artifacts/features_trad_18.bin  --meta artifacts/sam
 4. **完整集成测试**：需要安装 `matplotlib` 等 Python 依赖后运行 `tests/test_integration.py`；本次仅做 `py_compile` 与等价手工 CLI 测试。
 5. **main PR**：由 LWF 手动发起；不得直接推 main。
 
+## 3.1 第二次测试报告 P2 修复补记（2026-12-30 晚）
+
+- 第二轮独立测试发现：Windows 下 `select-k --out` 包含中文路径时，stdout JSON 中 `out_csv` 字段是 CP936/GBK 字节，严格 UTF-8 解析失败；CSV 本身能写出。
+- 修复：在 `src_c/test_suite.c` 增加 `ts_json_opt_path()`，仅在 JSON 展示时用 Windows API 将 ANSI 代码页的 argv 路径转为 UTF-8；实际写文件仍使用原始路径。`main.c` 未改。
+- 回归：`tests/test_integration.py` 新增 `test_select_k_non_ascii_out_path_keeps_utf8_json`（中文 `--out` 文件名、严格 UTF-8 decode、字段断言）；手工用 `subprocess` 捕获字节验证 `rc=0`、JSON 可解析、CSV 存在。
+- 构建/CTest：CTest 2/2 通过；`py_compile` 通过；完整 23 项集成测试需装 `matplotlib` 后复跑。
+- 提交：见 `git log` 中 `fix(cli): keep select-k JSON UTF-8 for non-ASCII --out paths`。
+
 ## 4. 复现命令（核心）
 
 ```powershell

@@ -345,6 +345,33 @@ class TestRoseEngineCLI(unittest.TestCase):
         self.assertTrue(parsed.get("equivalent"), "verify-equiv must report heap==sort equivalence")
         self.assertGreater(parsed.get("queries_checked", 0), 0)
 
+    def test_select_k_non_ascii_out_path_keeps_utf8_json(self) -> None:
+        """Chinese --out path: CSV must be written and stdout JSON must stay valid UTF-8."""
+        out_path = self.tmp / "选择结果_中文.csv"
+        proc = subprocess.run(
+            [
+                str(self.engine),
+                "select-k",
+                "--feat",
+                str(self.fx["feat_bin"]),
+                "--meta",
+                str(self.fx["meta_csv"]),
+                "--ks",
+                "1,3,5",
+                "--out",
+                str(out_path),
+            ],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            check=False,
+            timeout=120.0,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr.decode("utf-8", errors="replace"))
+        payload = json.loads(proc.stdout.decode("utf-8"))
+        self.assertFalse(payload.get("stub_mode", True))
+        self.assertTrue(out_path.is_file(), "non-ASCII --out path must still write the CSV")
+        self.assertEqual(payload.get("out_csv"), str(out_path))
+
     def test_remaining_subcommands_select_k_predict_batch_bench_dump_vec_graph_analyze(self) -> None:
         # select-k
         p_sk = run_cmd(

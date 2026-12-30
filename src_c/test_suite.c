@@ -15,6 +15,13 @@
 #include "knn.h"
 #include "test_suite.h"
 
+#ifdef _WIN32
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#endif
+
 #define TS_LINE_MAX 4096
 #define TS_MAX_FIELDS 8
 
@@ -43,9 +50,40 @@ static void ts_json_string(FILE *out, const char *s) {
     fputc('"', out);
 }
 
-static void ts_json_opt_string(FILE *out, const char *s) {
-    if (s == NULL) fputs("null", out);
-    else ts_json_string(out, s);
+/*
+ * 输出可选路径字段。Windows 的 main(argc, argv) 中 argv 是 ANSI 代码页字节，
+ * 直接写进 JSON 会破坏 UTF-8；这里只在 JSON 展示时转成 UTF-8，
+ * 实际打开文件仍使用原始 opts->out_csv，保证中文路径也能正常写出。
+ */
+static void ts_json_opt_path(FILE *out, const char *s) {
+    if (s == NULL) { fputs("null", out); return; }
+#ifdef _WIN32
+    {
+        int wlen = MultiByteToWideChar(CP_ACP, 0, s, -1, NULL, 0);
+        if (wlen > 0) {
+            wchar_t *w = (wchar_t *)malloc((size_t)wlen * sizeof(wchar_t));
+            if (w != NULL) {
+                if (MultiByteToWideChar(CP_ACP, 0, s, -1, w, wlen) > 0) {
+                    int ulen = WideCharToMultiByte(CP_UTF8, 0, w, -1, NULL, 0, NULL, NULL);
+                    if (ulen > 0) {
+                        char *u = (char *)malloc((size_t)ulen);
+                        if (u != NULL) {
+                            if (WideCharToMultiByte(CP_UTF8, 0, w, -1, u, ulen, NULL, NULL) > 0) {
+                                ts_json_string(out, u);
+                                free(u);
+                                free(w);
+                                return;
+                            }
+                            free(u);
+                        }
+                    }
+                }
+                free(w);
+            }
+        }
+    }
+#endif
+    ts_json_string(out, s);
 }
 
 /* 输出一段近邻数组（JSON）。 */
@@ -493,7 +531,7 @@ int test_suite_run_select_k(const CliSelectKOpts *opts) {
                scores[i].total, scores[i].accuracy);
     }
     printf("],\"best_k\":%zu,\"out_csv\":", best);
-    ts_json_opt_string(stdout, opts->out_csv);
+    ts_json_opt_path(stdout, opts->out_csv);
     printf("}\n");
     if (opts->out_csv != NULL && opts->out_csv[0] != 0) {
         FILE *csv = fopen(opts->out_csv, "w");
