@@ -18,16 +18,24 @@ set(ROSE_ENGINE_SOURCES
     src_c/knn.c
 )
 
-# CHY CLI dispatch mode: link dev/test stubs until teammates add src_c/cli_bridge.c
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src_c/cli_bridge.c")
-    list(APPEND ROSE_ENGINE_SOURCES src_c/cli_bridge.c)
-else()
-    message(STATUS "rose_engine: linking CHY dev/test stubs (tests/stub_handlers.c) until src_c/cli_bridge.c lands")
-    list(APPEND ROSE_ENGINE_SOURCES tests/stub_handlers.c)
+# CLI dispatch: LWF's three real handlers (via cli_bridge.c + test_suite.c) are
+# bound now; handlers still owned by XDH/HJC remain on CHY's dev/test stubs.
+set(ROSE_LWF_REAL_CLI OFF)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src_c/cli_bridge.c"
+   AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src_c/test_suite.c")
+    list(APPEND ROSE_ENGINE_SOURCES src_c/cli_bridge.c src_c/test_suite.c)
+    set(ROSE_LWF_REAL_CLI ON)
 endif()
+list(APPEND ROSE_ENGINE_SOURCES tests/stub_handlers.c)
 
 add_executable(rose_engine ${ROSE_ENGINE_SOURCES})
 target_include_directories(rose_engine PRIVATE src_c)
+if(ROSE_LWF_REAL_CLI)
+    target_compile_definitions(rose_engine PRIVATE ROSE_LWF_REAL_CLI)
+    message(STATUS "rose_engine: LWF handlers are real (cli_bridge.c + test_suite.c); other handlers still use dev/test stubs")
+else()
+    message(STATUS "rose_engine: linking CHY dev/test stubs (tests/stub_handlers.c) until LWF cli_bridge/test_suite land")
+endif()
 
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(rose_engine PRIVATE -Wall -Wextra -Wpedantic -Wvla)

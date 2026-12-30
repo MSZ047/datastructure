@@ -264,6 +264,7 @@ int cli_handle_test_ds(const CliTestDsOpts *opts) {
     return 0;
 }
 
+#ifndef ROSE_LWF_REAL_CLI
 int cli_handle_test_ae(const CliTestAeOpts *opts) {
     if (opts == NULL) {
         return 1;
@@ -322,6 +323,7 @@ int cli_handle_select_k(const CliSelectKOpts *opts) {
            "LWF (knn.c) and HJC (confusion_matrix.c).\"}\n");
     return 0;
 }
+#endif /* !ROSE_LWF_REAL_CLI */
 
 int cli_handle_predict_one(const CliPredictOneOpts *opts) {
     RfeatHeader feat_hdr;
