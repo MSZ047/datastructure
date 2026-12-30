@@ -298,6 +298,12 @@ class TestRoseEngineCLI(unittest.TestCase):
         p_def = run_cmd([self.engine, "test-ae"])
         self.assertEqual(p_def.returncode, 0, f"test-ae failed: {p_def.stderr}")
         self.assertTrue(p_def.stdout.strip(), "test-ae produced empty stdout")
+        parsed_def = json.loads(p_def.stdout)
+        self.assertFalse(parsed_def.get("stub_mode", True), "test-ae must not be served by CHY dev/test stubs")
+        self.assertEqual(parsed_def["k3"]["predicted_label"], 1,
+                         "A-E K=3 must predict Downy Mildew (class 1)")
+        self.assertEqual(parsed_def["k1"]["predicted_label"], 3,
+                         "A-E K=1 must predict Healthy Leaf (class 3)")
 
         # Defense live-check: --e-dist 1.5 --trace
         p_live = run_cmd([self.engine, "test-ae", "--e-dist", "1.5", "--trace"])
@@ -307,6 +313,10 @@ class TestRoseEngineCLI(unittest.TestCase):
             parsed = json.loads(p_live.stdout)
             self.assertAlmostEqual(float(parsed["e_dist"]), 1.5, places=5)
             self.assertTrue(parsed["trace"])
+            self.assertFalse(parsed.get("stub_mode", True), "test-ae --trace must use the real heap/KNN path")
+            self.assertEqual(parsed["k3"]["predicted_label"], 1,
+                             "A-E E=1.5 K=3 must still predict Downy Mildew (class 1)")
+            self.assertTrue(parsed.get("trace_steps"), "test-ae --trace must contain real trace steps")
 
     def test_test_ds_subcommand(self) -> None:
         s1_out = self.tmp / "s1_trace.json"
@@ -330,6 +340,10 @@ class TestRoseEngineCLI(unittest.TestCase):
         )
         self.assertEqual(p.returncode, 0, f"verify-equiv failed: {p.stderr}")
         self.assertTrue(p.stdout.strip())
+        parsed = json.loads(p.stdout)
+        self.assertFalse(parsed.get("stub_mode", True), "verify-equiv must not be served by CHY dev/test stubs")
+        self.assertTrue(parsed.get("equivalent"), "verify-equiv must report heap==sort equivalence")
+        self.assertGreater(parsed.get("queries_checked", 0), 0)
 
     def test_remaining_subcommands_select_k_predict_batch_bench_dump_vec_graph_analyze(self) -> None:
         # select-k
@@ -348,6 +362,10 @@ class TestRoseEngineCLI(unittest.TestCase):
             ]
         )
         self.assertEqual(p_sk.returncode, 0, f"select-k failed: {p_sk.stderr}")
+        parsed_sk = json.loads(p_sk.stdout)
+        self.assertFalse(parsed_sk.get("stub_mode", True), "select-k must not be served by CHY dev/test stubs")
+        self.assertIn("scores", parsed_sk)
+        self.assertTrue((self.tmp / "select_k.csv").is_file(), "select-k --out must write the CSV file")
 
         # predict-batch
         p_pb = run_cmd(
