@@ -391,14 +391,10 @@ static int run_test_ds(int argc, char **argv) {
         return ROSE_EXIT_USAGE;
     }
 
-    /* HJC 基础模块自测与 CHY 路由共用统一入口 test-ds：
-     * 先保留 cli_handle_test_ds（当前由 stub/cli_bridge 提供），再运行 HJC 的
-     * label_map + confusion_matrix 自测，任一失败都返回非 0。 */
-    {
-        int handler_rc = cli_handle_test_ds(&opts);
-        int hjc_rc = rose_selftest_run();
-        return (handler_rc != 0) ? handler_rc : hjc_rc;
-    }
+    /* 统一入口 test-ds：LWF/XDH/HJC 及 ★ConfusionGraph 自测都由
+     * cli_handle_test_ds（ds_selftest.c）内部跑一遍并汇总（HJC 的
+     * rose_selftest_run 也由它调用，只调用一次）。 */
+    return cli_handle_test_ds(&opts);
 }
 
 static int run_test_ae(int argc, char **argv) {
