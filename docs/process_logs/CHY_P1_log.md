@@ -29,27 +29,31 @@
 
 ---
 
-## 阶段二：D3–D4 真实数据集 18 维特征批量提取与单图一致性验证 `[待执行]`
+## 阶段二：D3–D4 真实数据集 18 维特征批量提取与单图一致性验证 `[已完成]`
 
-- **前置依赖**：等待 YB 交付真实数据集分层划分文件 `samples_meta.csv` 及仅训练集拟合的 `norm_stats.json`。
-- **计划执行与验收项**：
-  1. 运行 `extract_trad.py` 批量生成真实数据集 `feat_trad_raw.bin` 与 `feat_trad_norm.bin`，校验 `RFEAT001` 文件头与总字节数 `24 + n_samples * 18 * 4` 精确匹配。
-  2. 抽样验证批量提取向量与单图接口提取向量的最大绝对误差 `< 1e-6`，并检查全矩阵零 `NaN`/`Inf`。
-  3. 记录真实运行命令、耗时与校验结果（待实测后回填）。
-
----
-
-## 阶段三：D5–D6 C11 引擎跨成员联调（切换真实后端）`[待执行]`
-
-- **前置依赖**：等待 XDH（`data_io.c`、`hash_table.c`、`benchmark.c`、`confusion_graph.c`）、LWF（`max_heap.c`、`knn.c`）、HJC（`label_map.c`、`confusion_matrix.c`）交付各自 C11 源码并通过单元测试。
-- **计划执行与验收项**：
-  1. 将构建目标从 `tests/stub_handlers.c` 切换至团队联调桥接层，在 `-std=c11 -Wall -Wextra -Wpedantic` 与 ASan/UBSan 下零警告零内存错误编译通过。
-  2. 依次运行 `rose_engine test-ds`、`test-ae --e-dist 1.5 --trace`、`verify-equiv`、`select-k`，确认 `stub_mode: false` 且全排序与定容最大堆 100% 等价。
-  3. 对真实黑斑病测试图运行 `demo_cli.py --anti-leak-test`，留存 `0_fake_HealthyLeaf.jpg` 改名零偏差日志。
+- **协同落地**：
+  1. PR #4（合并提交 `234156e`）合入 `src_c/main.c`、`src_c/cli_handlers.h`、`src_py/extract_trad.py`、`src_py/demo_cli.py`、`src_py/plots.py`、`src_py/assemble_report.py`、`tests/test_integration.py` 及 CHY 专属文档，Ubuntu + Windows 双平台 CI 全绿。
+  2. YB 于 PR #6（`a0bf9d2`）调用 CHY 的 `src_py/extract_trad.py` 对全量 2,458 张原图完成批量提取与仅训练集拟合标准化，正式导出 `artifacts/features_trad_18.bin`（精确 `177,000 B = 24 + 2458 × 18 × 4`）与 `artifacts/norm_stats_trad_18.json`。
+- **真实验证结果**：
+  - 对 `artifacts/demo_samples/` 下全部 25 张真实演示图执行 `python3 -m src_py.extract_trad --manifest artifacts/demo_samples_index.csv --dataset-root artifacts/demo_samples --path-col demo_file --out-npy /tmp/demo_trad_25.npy --verify-consistency 25`：单图与批量最大绝对误差 `max|diff| = 0.00000000e+00 (< 1e-5)`，零 `NaN`/`Inf`。
 
 ---
 
-## 阶段四：D7–D8 真实实验全量出图与数据对账 `[待执行]`
+## 阶段三：D4–D5 C11 真引擎跨成员联调与中期单图演示留档（P1-D5）`[已完成]`
+
+- **联调现状**（同步至 `origin/main` `a18cf34`，含 PR #7–#12）：
+  - XDH（`seq_list`/`hash_table`/`data_io`/`timer`/`benchmark`）、LWF（`max_heap`/`knn`/`test_suite`/`cli_bridge`）、HJC（`label_map`/`confusion_matrix`/`cm_from_csv`）及 YB（`engine_bridge`/`ds_selftest`/`confusion_graph`）已全部合入主线，`rose_engine` 正式切换为全真实 C11 引擎（`stub_mode: false`、`mock_knn: false`）。
+- **本阶段真实验证记录**：
+  1. 双模式编译与 CTest：`./build.sh`（Release）与 `./build.sh --debug`（ASan + UBSan）零警告构建通过；`ctest --test-dir build-debug --output-on-failure` 全部 5 组 C11 单测（`max_heap_lwf`、`knn_lwf`、`xdh_core_suite`、`benchmark_smoke`、`confusion_graph_suite`）100% 通过。
+  2. 真实黑斑病样本单图预测与防泄露改名自测（命令：`python3 -m src_py.demo_cli --image artifacts/demo_samples/R00589.jpg --feat artifacts/features_trad_18.bin --meta artifacts/samples_meta.csv --norm-stats artifacts/norm_stats_trad_18.json --k 3 --backend heap --lookup hash --anti-leak-test`）：
+     - 预测结果：`黑斑病 (Black Spot, label_id=0)`，Top-3 近邻 `R00640 (1.127440)`、`R00590 (1.207350)`、`R00992 (1.575427)`，投票 `[2, 1, 0, 0, 0]`，`OpsCounter`: `dist_calcs=1720, comparisons=1756, swaps_or_moves=38, extra_bytes=120 B`，`stub_mode: false`。
+     - 恶意改名 `<tmp>/Healthy Leaf/0_fake_HealthyLeaf.jpg` 对照验证：`L2_diff = 0.0`，全字段 JSON 100% 字节级一致。
+  3. 端到端出图与数据对账联调预演（仅输出至 `/tmp`，不污染正式 `outputs/`）：使用真引擎 `test-ds`（S1/S2 trace）、`predict-batch`、`bench`、`predict-one` 全量驱动 `plots.py --all-from-outputs` 与 `assemble_report.py --audit-data`，全部 7 张 300 DPI 中文图一次出图无错、数据对账通过。
+  4. 修复 `tests/test_integration.py` 中 `test_real_artifacts_demo_samples_when_available` 指向真实 `artifacts/features_trad_18.bin` 与 `artifacts/norm_stats_trad_18.json`，并补充真引擎防泄露与真实 S1/S2 trace 出图自动化测试。
+
+---
+
+## 阶段四：D7–D8 真实实验全量冻结出图与数据对账 `[待执行]`
 
 - **前置依赖**：全队在真实测试集产出 `outputs/cm_trad.csv`、`outputs/cm_deep.csv`、`outputs/bench.json`、`outputs/select_k.csv`、`outputs/pred_trad.csv`、`outputs/pred_deep.csv` 及结构追踪 JSON。
 - **计划执行与验收项**：

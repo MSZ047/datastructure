@@ -84,8 +84,7 @@ python tests\test_integration.py -v
 
 ---
 
-## 三、队友 C 模块无缝接入说明（零改动 `src_c/main.c`）
+## 三、真引擎集成现状（对齐 `docs/MAINLINE.md`）
 
-`CMakeLists.txt` 已内置自动模式切换：
-1. 当前无 `src_c/cli_bridge.c` 时，自动编译 `src_c/main.c + tests/stub_handlers.c`（开发/联调桩模式）。
-2. 当 XDH（`data_io.c`、`hash_table.c`、`seq_list.c`、`benchmark.c`、`confusion_graph.c`）、LWF（`max_heap.c`、`knn.c`、`test_suite.c`）、HJC（`label_map.c`、`confusion_matrix.c`）合入各自模块并添加薄桥接 `src_c/cli_bridge.c` 实现 `src_c/cli_handlers.h` 的 9 个入口后，重新运行 `./build.sh` 或 `build.bat` 即可自动切换为正式生产引擎，无需修改 `src_c/main.c`。
+1. 当前 `main` 已完成全队 C11 模块合入（XDH `data_io`/`hash_table`/`seq_list`/`benchmark`、LWF `max_heap`/`knn`/`test_suite`/`cli_bridge`、HJC `label_map`/`confusion_matrix`/`cm_from_csv`、YB `engine_bridge`/`ds_selftest`/`confusion_graph`），`./build.sh` 与 `build.bat` 默认编译正式生产引擎（`stub_mode: false`）。
+2. `tests/stub_handlers.c` 仅作为早期联调历史参考保留在仓库中，正式构建不再链接该桩文件。
