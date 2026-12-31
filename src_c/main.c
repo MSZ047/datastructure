@@ -72,7 +72,7 @@ static void print_help_verify_equiv(FILE *out) {
             "Options:\n"
             "  --feat <path>  Path to RFEAT001 feature binary (required)\n"
             "  --meta <path>  Path to samples_meta.csv (required)\n"
-            "  --k <int>      Number of neighbors K (default: 3, > 0)\n"
+            "  --k <int>      Number of neighbors K (default: 7, > 0)\n"
             "  -h, --help     Show this help message\n");
 }
 
@@ -83,7 +83,7 @@ static void print_help_select_k(FILE *out) {
             "Options:\n"
             "  --feat <path>      Path to RFEAT001 feature binary (required)\n"
             "  --meta <path>      Path to samples_meta.csv (required)\n"
-            "  --ks <csv_ints>    Comma-separated positive K list (default: 1,3,5)\n"
+            "  --ks <csv_ints>    Comma-separated positive K list (default: 1,3,5,7,9)\n"
             "  --out <path>       Optional CSV path for K selection results\n"
             "  -h, --help         Show this help message\n");
 }
@@ -96,7 +96,7 @@ static void print_help_predict_one(FILE *out) {
             "  --feat <path>         Path to reference RFEAT001 feature binary (required)\n"
             "  --meta <path>         Path to reference samples_meta.csv (required)\n"
             "  --query <path>        Path to single-vector RFEAT001 query binary (required)\n"
-            "  --k <int>             Number of neighbors K (default: 3, > 0)\n"
+            "  --k <int>             Number of neighbors K (default: 7, > 0)\n"
             "  --backend heap|sort   KNN backend (default: heap)\n"
             "  --lookup hash|scan    Sample lookup strategy (default: hash)\n"
             "  --pretty              Pretty-print JSON output\n"
@@ -111,7 +111,7 @@ static void print_help_predict_batch(FILE *out) {
             "  --feat <path>         Path to RFEAT001 feature binary (required)\n"
             "  --meta <path>         Path to samples_meta.csv (required)\n"
             "  --split val|test      Target split to evaluate (default: test)\n"
-            "  --k <int>             Number of neighbors K (default: 3, > 0)\n"
+            "  --k <int>             Number of neighbors K (default: 7, > 0)\n"
             "  --backend heap|sort   KNN backend (default: heap)\n"
             "  --lookup hash|scan    Sample lookup strategy (default: hash)\n"
             "  --out-pred <path>     Optional output path for pred_*.csv\n"
@@ -127,7 +127,7 @@ static void print_help_bench(FILE *out) {
             "Options:\n"
             "  --feat <path>    Path to RFEAT001 feature binary (required)\n"
             "  --meta <path>    Path to samples_meta.csv (required)\n"
-            "  --k <int>        Number of neighbors K (default: 3, > 0)\n"
+            "  --k <int>        Number of neighbors K (default: 7, > 0)\n"
             "  --trials <int>   Number of benchmark trials (default: 3, > 0)\n"
             "  --out <path>     Output benchmark JSON path (default: outputs/bench.json)\n"
             "  -h, --help       Show this help message\n");
@@ -442,7 +442,7 @@ static int run_verify_equiv(int argc, char **argv) {
 
     opts.feat_path = NULL;
     opts.meta_path = NULL;
-    opts.k = 3;
+    opts.k = 7;
 
     for (i = 2; i < argc; ++i) {
         const char *val = NULL;
@@ -500,7 +500,9 @@ static int run_select_k(int argc, char **argv) {
     opts.ks[0] = 1;
     opts.ks[1] = 3;
     opts.ks[2] = 5;
-    opts.n_ks = 3;
+    opts.ks[3] = 7;
+    opts.ks[4] = 9;
+    opts.n_ks = 5;
 
     for (i = 2; i < argc; ++i) {
         const char *val = NULL;
@@ -565,7 +567,7 @@ static int run_predict_one(int argc, char **argv) {
     opts.feat_path = NULL;
     opts.meta_path = NULL;
     opts.query_path = NULL;
-    opts.k = 3;
+    opts.k = 7;
     opts.backend = ROSE_BACKEND_HEAP;
     opts.lookup = ROSE_LOOKUP_HASH;
     opts.pretty_json = 0;
@@ -657,7 +659,7 @@ static int run_predict_batch(int argc, char **argv) {
     opts.feat_path = NULL;
     opts.meta_path = NULL;
     opts.split = "test";
-    opts.k = 3;
+    opts.k = 7;
     opts.backend = ROSE_BACKEND_HEAP;
     opts.lookup = ROSE_LOOKUP_HASH;
     opts.out_pred = NULL;
@@ -772,7 +774,7 @@ static int run_bench(int argc, char **argv) {
 
     opts.feat_path = NULL;
     opts.meta_path = NULL;
-    opts.k = 3;
+    opts.k = 7;
     opts.trials = 3;
     opts.out_json = "outputs/bench.json";
 

@@ -182,16 +182,17 @@ def step_select_k(runner: Runner, engine: str, k_override: Optional[int]) -> int
 
     cfg_path = ROOT / "configs" / "default.json"
     cfg = read_json(cfg_path)
-    cfg["k_candidates"] = K_CANDIDATES
+    cfg["k_candidates"] = [1, 3, 5, 7, 9]
     cfg["k_reference_only"] = [1]
+    cfg["selection_rule"] = "max_val_accuracy_then_larger_k"
     cfg["frozen_k"] = k
     cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     write_json(ROOT / "outputs" / "frozen_params.json", {
         "frozen_k": k,
-        "k_candidates": K_CANDIDATES,
+        "k_candidates": [1, 3, 5, 7, 9],
         "k_reference_only": [1],
-        "selection_rule": cfg.get("selection_rule", "max_val_accuracy_then_larger_k"),
+        "selection_rule": "max_val_accuracy_then_larger_k",
         "rule_used": rule_used,
         "best_k_deep_candidates": best_deep,
         "best_k_trad_candidates": best_trad,
