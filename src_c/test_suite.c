@@ -1,9 +1,10 @@
 /*
  * test_suite.c —— LWF 的 CLI 验收逻辑（test-ae / verify-equiv / select-k）
  *
- * 说明：当前为了不等 XDH 的 data_io 分支，先在这里提供一个最小、自包含的
- * RFEAT001 特征读取和 samples_meta.csv 读取；它只读特征/元数据，不读原图、
- * 不使用文件名或路径做标签预测。XDH 的 data_io 合并后可以替换这层加载。
+ * 说明：本文件保留一个轻量、自包含的 RFEAT001 特征读取和 samples_meta.csv
+ * 读取，兼容最小合成夹具（可无 row_idx、列序不同）；它只读特征/元数据，
+ * 不读原图、不使用文件名或路径做标签预测。XDH 的 data_io 已合入，后续如需
+ * 统一加载语义，可在不破坏这些夹具的前提下收敛到 data_io。
  */
 #include <math.h>
 #include <stdint.h>
@@ -497,7 +498,8 @@ int test_suite_run_select_k(const CliSelectKOpts *opts) {
     KnnTrainSet tr;
     KnnKScore *scores = NULL;
     size_t *ks = NULL;
-    size_t i, best = 0;
+    size_t i, best = 0, selected_i = SIZE_MAX;
+    FILE *csv = NULL;
     int rc = 1, sret;
 
     if (opts == NULL || opts->feat_path == NULL || opts->meta_path == NULL ||
@@ -522,6 +524,21 @@ int test_suite_run_select_k(const CliSelectKOpts *opts) {
         fprintf(stderr, "test_suite: select-k failed (rc=%d)\n", sret);
         free(ks); free(scores); ts_free_view(&train); ts_free_view(&val); ts_free_dataset(&d); return 1;
     }
+    /*
+     * --ks 允许重复值；knn_select_k 在正确数和有效 K 都相同时保留先出现的候选，
+     * 所以 CSV 的 selected 只标记第一个等于 best 的候选行。
+     */
+    for (i = 0; i < opts->n_ks; ++i) {
+        if (ks[i] == best) { selected_i = i; break; }
+    }
+    /* 先打开输出文件再打印成功 JSON：路径不可写时不应留下“成功形状”的 stdout。 */
+    if (opts->out_csv != NULL && opts->out_csv[0] != 0) {
+        csv = fopen(opts->out_csv, "w");
+        if (csv == NULL) {
+            fprintf(stderr, "test_suite: cannot write %s\n", opts->out_csv);
+            free(ks); free(scores); ts_free_view(&train); ts_free_view(&val); ts_free_dataset(&d); return 1;
+        }
+    }
     printf("{\"subcommand\":\"select-k\",\"stub_mode\":false,\"backend\":\"heap\",");
     printf("\"n_train\":%zu,\"n_val\":%zu,\"dim\":%u,\"scores\":[",
            train.n, val.n, (unsigned)d.feat.dim);
@@ -533,17 +550,12 @@ int test_suite_run_select_k(const CliSelectKOpts *opts) {
     printf("],\"best_k\":%zu,\"out_csv\":", best);
     ts_json_opt_path(stdout, opts->out_csv);
     printf("}\n");
-    if (opts->out_csv != NULL && opts->out_csv[0] != 0) {
-        FILE *csv = fopen(opts->out_csv, "w");
-        if (csv == NULL) {
-            fprintf(stderr, "test_suite: cannot write %s\n", opts->out_csv);
-            free(ks); free(scores); ts_free_view(&train); ts_free_view(&val); ts_free_dataset(&d); return 1;
-        }
+    if (csv != NULL) {
         fputs("k_requested,k_used,correct,total,accuracy,selected\n", csv);
         for (i = 0; i < opts->n_ks; ++i) {
             fprintf(csv, "%d,%zu,%zu,%zu,%.17g,%d\n", opts->ks[i], scores[i].k_used,
                     scores[i].correct, scores[i].total, scores[i].accuracy,
-                    (ks[i] == best) ? 1 : 0);
+                    (i == selected_i) ? 1 : 0);
         }
         fclose(csv);
     }

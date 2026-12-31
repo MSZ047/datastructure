@@ -388,6 +388,53 @@ class TestRoseEngineCLI(unittest.TestCase):
         parsed = json.loads(p.stdout)
         self.assertEqual([s["k_requested"] for s in parsed["scores"]], [3, 5, 7, 9])
 
+    def test_select_k_duplicate_candidates_marks_single_selected_row(self) -> None:
+        """Repeated --ks values must not mark multiple CSV rows as selected."""
+        out_path = self.tmp / "select_k_duplicate.csv"
+        p = run_cmd(
+            [
+                self.engine,
+                "select-k",
+                "--feat",
+                self.fx["feat_bin"],
+                "--meta",
+                self.fx["meta_csv"],
+                "--ks",
+                "3,3",
+                "--out",
+                out_path,
+            ]
+        )
+        self.assertEqual(p.returncode, 0, f"select-k duplicate --ks failed: {p.stderr}")
+        payload = json.loads(p.stdout)
+        self.assertEqual(payload["best_k"], 3)
+        self.assertEqual([s["k_requested"] for s in payload["scores"]], [3, 3])
+        with out_path.open("r", encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        self.assertEqual([row["selected"] for row in rows], ["1", "0"],
+                         "only the first tied candidate may be marked selected")
+
+    def test_select_k_unwritable_out_path_has_no_success_json(self) -> None:
+        """If --out cannot be opened, fail before printing a success-shaped JSON."""
+        out_path = self.tmp / "missing_dir" / "select_k.csv"
+        p = run_cmd(
+            [
+                self.engine,
+                "select-k",
+                "--feat",
+                self.fx["feat_bin"],
+                "--meta",
+                self.fx["meta_csv"],
+                "--ks",
+                "1,3,5",
+                "--out",
+                out_path,
+            ]
+        )
+        self.assertNotEqual(p.returncode, 0, "unwritable --out must fail")
+        self.assertEqual(p.stdout.strip(), "", "no success JSON may be emitted before fopen")
+        self.assertIn("cannot write", p.stderr)
+
     def test_remaining_subcommands_select_k_predict_batch_bench_dump_vec_graph_analyze(self) -> None:
         # select-k
         p_sk = run_cmd(
