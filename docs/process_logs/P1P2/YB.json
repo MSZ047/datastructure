@@ -1,0 +1,24 @@
+{
+  "member": "YB",
+  "confirmed": true,
+  "p1_rows": [
+    ["12-28", "D1 环境实测与仓库脚手架：Arch Linux + GCC 16.2.1 + CMake 4.5.2 + Python 3.14.10，建 .venv 装 torch 2.11.0+cu128；落地 .gitignore/.gitattributes/CMakeLists.txt/build.sh/build.bat/CI/requirements 与 src_c/common.h", "PR #1（fbe1b3d → a066d95）；.github/workflows/ci.yml、build.sh、CMakeLists.txt", "脚手架只做 --version 冒烟，等各成员模块合入"],
+    ["12-29", "数据审计与 7:1:2 分层划分：scan Original/Precessed/Augmented 三版本；prepare_split.py 只读 Original 原图 2,458 张，Black Sport 归一化到 0，SHA256 精确去重", "PR #2（ff03541 → 1031f35）；outputs/dataset_audit.json、outputs/split_summary.json", "dHash 阈值划分被组员指出隐患，转入 P2 整改（NCC 聚类）"],
+    ["12-29", "ResNet18 冻结 512 维特征与 train-only 标准化：extract_deep.py（去 fc、eval、no_grad）、normalize.py；导出 RFEAT001 .bin（5,034,008 B）与 25 张 demo_samples", "PR #3（6021f51 → 2d2c6ea）；artifacts/features_deep_512.bin、artifacts/feature_meta.json", "RTX 5060 默认 TF32 使在线/离线差 9.292e-3；改 GPU batch=1 后 max|diff|=0"],
+    ["12-29", "NCC≥0.96 同源聚类重划分与 18 维传统特征冻结：64×64 灰度 NCC 并查集；17 个多图簇、跨集泄漏 0 对，train 1720 / val 247 / test 491；发布 v0.1-data", "PR #5（74ba638 → ef19ec1）、PR #6（a0bf9d2 → 97e3e59）；artifacts/split_manifest.csv、artifacts/features_trad_18.bin", "下游按新清单重算（测试集 493→491）"],
+    ["12-31", "引擎集成与正式实验：merge XDH 分支并实现 engine_bridge.c / ds_selftest.c / confusion_graph.c，9 个子命令全部真实实现；发布 v0.2-data；跑通 Stage 3 全部实验、7 图与对账", "feat/yb-engine-integration（a7927f1）、feat/yb-formal-deliverables；outputs/bench.json、outputs/formal_manifest.json", "待 PR-1/PR-2 网页合并与队友 7.5 确认"]
+  ],
+  "p2_title": "近重复划分从 dHash 阈值改为 64×64 灰度 NCC≥0.96 并查集聚类",
+  "p2_initial_text": "初版 prepare_split.py 用 64 位 dHash 汉明距离阈值（dhash-thresh=0）做并查集聚类。实测 dHash==0 的 43 对图，64×64 灰度缩略图平均绝对差 MAE 中位数 16.68（最小 4.87、最大 34.48），并不是同一张图；旧清单里跨 train/val/test 的 dHash≤2 对有 208 对；把阈值调到 2 会把最多 141 张链成一簇（霜霉病被拉歪到 195/40/81），阈值 4 时最大簇 609 张。完全链接聚类也因相似关系不传递而残留 170~338 对跨集近似对。详见 docs/process_logs/YB_P2_reflection.md。",
+  "p2_revised_text": "改用 64×64 灰度缩略图去均值、L2 归一化后的归一化互相关 NCC 作相似度，阈值 0.96（全库最高 NCC 仅 0.97752，≥0.96 共 30 对，阈值处有清晰断层），并查集绑簇且跨类也绑。把 NCC 前 20 对原图拼图人工复核（docs/process_logs/assets/yb_near_dup_top20.jpg），确认多对为同一片叶子旋转重拍。改后：多图簇 17 个（覆盖 45 张）、最大簇 8 张、跨类簇 1、跨集 NCC≥0.96 泄漏 0 对；train 1720 / val 247 / test 491，五类训/验/测 234/34/67、221/32/63、498/71/143、468/67/133、299/43/85。代码改在 src_py/prepare_split.py（compute_thumb64 / cluster_by_ncc，跨集断言 RuntimeError）。",
+  "p2_image": "docs/process_logs/assets/yb_near_dup_top20.jpg",
+  "p2_image_caption": "NCC 最高的 20 对原图拼图复核（真实原图拼图，docs/process_logs/assets/yb_near_dup_top20.jpg）",
+  "p2_verify": {
+    "复现条件": "Original 2,458 张原图；prepare_split.py --ncc-thresh 0.96 64×64 灰度缩略图；种子 42；输出 artifacts/split_manifest.csv 与 outputs/split_summary.json",
+    "判断依据": "旧清单跨集 dHash≤2 有 208 对（dHash 只看粗轮廓，旋转重拍距离 9~12 位抓不到）；NCC 全库 3,019,653 对分布中 0.96 处断层明显（≥0.97 仅 2 对，≥0.95 有 93 对）",
+    "修改或验证": "prepare_split.py 新增 compute_thumb64 / cluster_by_ncc，--ncc-thresh 默认 0.96；跨类高相似对也绑同簇并写入 split_summary.json 审计字段；硬断言任何 NCC≥阈值对跨 split 即 RuntimeError。本人负责数据治理、聚类整改与下游重跑",
+    "复测结论": "多图簇 17、最大 8、跨类簇 1、跨集泄漏 0；划分 1720/247/491 与总 Plan 参考表一致；2,458 行 sample_id/rel_path/sha256 不变、仅 split 变 771 行；excluded_samples.csv 仍 0 行"
+  },
+  "qa_prep": "问题1：为什么不用 Augmented 的 12,991 张？ → 增强文件名无法追溯同源原图，增强图与其原图分处 train/test 会造成同源泄漏；任务书规定增强总量不与原图相加。\n问题2：Test/Black Sport 为什么也能映射成功？ → label_map（Python 与 C 的 label_from_en）都先转小写并兼容 \"black sport\" → 0，未知名/空串返回 -1，不按目录遍历顺序编号。\n问题3：怎样证明在线单图与离线缓存一致？ → 离线也用 GPU batch=1 与在线 extract_one 同 shape 同 cuDNN 内核；verify_online_offline.py 25 张抽测 max|diff|=0 < 1e-5。",
+  "summary": "我在本组负责数据治理与划分、ResNet18 深度特征一致性、构建/CI 以及最后的引擎集成与正式实验。最费心的是近重复聚类从 dHash 改为 NCC≥0.96：先用实测数据证明旧阈值会漏掉旋转重拍的同源对，再用并查集与人工复核图确认新阈值，最后让划分与参考表逐类闭合；后来又把 GPU batch=1 的一致性做到 max|diff|=0。"
+}

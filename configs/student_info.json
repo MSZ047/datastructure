@@ -1,0 +1,15 @@
+{
+  "major": "计算机科学与技术",
+  "class_name": "【小马填班级全称】",
+  "group_no": "【小马填小组编号】",
+  "teacher": "【小马填指导教师姓名】",
+  "start_end_date": "2026年12月28日 至 2027年1月8日",
+  "submit_date": "2027年1月8日",
+  "members": {
+    "YB": { "name": "【小马姓名】", "student_id": "【小马学号】" },
+    "XDH": { "name": "【XDH姓名】", "student_id": "【XDH学号】" },
+    "LWF": { "name": "【LWF姓名】", "student_id": "【LWF学号】" },
+    "CHY": { "name": "【CHY姓名】", "student_id": "【CHY学号】" },
+    "HJC": { "name": "【HJC姓名】", "student_id": "【HJC学号】" }
+  }
+}

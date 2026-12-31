@@ -1,0 +1,24 @@
+{
+  "member": "CHY",
+  "confirmed": false,
+  "p1_rows": [
+    ["12-28", "跨模块契约冻结：docs/CONTRACTS_CHY.md 定下 RFEAT001 24 字节头、18 维传统特征顺序、predict-one JSON、bench.json、cm/pred CSV 与 s1/s2 trace 格式；configs/default.json、src_c/cli_handlers.h、requirements-core.txt", "PR #4（234156e）；docs/CONTRACTS_CHY.md、src_c/common.h、src_c/cli_handlers.h", "先用带 stub_mode 的开发桩保证 CLI 路由与协议可测，等人齐再换真实现"],
+    ["12-28", "src_c/main.c 九个核心子命令加 cm-from-csv 的路由与参数校验（用法错误返回 2），UTF-8 输出；tests/stub_handlers.c 仅作联调桩", "src_c/main.c、tests/stub_handlers.c", "正式构建不链接 stub，全部由真实 handler 提供"],
+    ["12-29", "传统 18 维视觉特征工程（纯 NumPy/Pillow，无 OpenCV）：RGB/HSV 统计、Sobel、Laplacian、边缘密度、暗像素占比、超绿指数 ExG；train-only 标准化导出 RFEAT001", "src_py/extract_trad.py、src_py/normalize.py；artifacts/features_trad_18.bin（177,000 B）", "单图与批量调用同一函数，实测 max|diff|=0.0"],
+    ["12-29", "演示与出图与合稿工具链：demo_cli.py 单图桥接 + --anti-leak-test 黑盒改名验证；plots.py 7 张 300 DPI 图；assemble_report.py 数学对账 --audit-data；tests/test_integration.py 22 项", "src_py/demo_cli.py、src_py/plots.py、src_py/assemble_report.py、tests/test_integration.py", "当时缺 matplotlib/python-docx，校内部署后补跑"],
+    ["12-31", "真实引擎全链接通后的整体验收：tests/test_integration.py 22 项全过；test-ae、verify-equiv、select-k、predict-batch、bench、dump-vec、graph-analyze 全部真实输出；assemble_report --audit-data PASS", "outputs/formal_logs/assemble_audit_data.log、outputs/formal_logs/plots_all.log；tests/test_integration.py", "本文待人本人确认后再改为 confirmed:true"]
+  ],
+  "p2_title": "传统特征从 58 维原型收敛到 18 维纯 NumPy/Pillow 实现，并验证单图与批量逐位一致",
+  "p2_initial_text": "早期原型用 58 维传统特征（含 GLCM 与区域占比，依赖 OpenCV 风格算子），既与环境里的 cv2 通道/版本坑纠缠，也和团队冻结的 CONTRACTS_CHY.md 18 维接口对不上：同一张图在批量（extract_trad_batch）与单图（extract_trad_single，供 demo_cli.py --image 调用）两条路径下极易出现浮点/通道差异，且 58 维与深度特征实验口径也不一致。",
+  "p2_revised_text": "按 CONTRACTS_CHY.md 重写为 18 维纯 NumPy/Pillow 固定顺序：RGB 均值/标准差 6 + HSV 均值/标准差 6 + Sobel 幅值均值/std 2 + Laplacian 方差 1 + 边缘密度（阈值 0.15）1 + 暗像素比例（亮度<0.20）1 + 超绿指数 2G-R-B 均值 1；统一 256×256 RGB 提取、float64 累加后导出 float32；单图入口 extract_trad_single 把图像转成 RGB ndarray 后直接调与批量相同的 extract_trad_from_rgb_array。tests/test_integration.py 的 TestExtractTradFeatures 断言单图与批量 max_diff == 0.0，并验证 exG、暗像素、Sobel/Laplacian 的语义方向。",
+  "p2_image": null,
+  "p2_image_caption": "",
+  "p2_verify": {
+    "复现条件": "python tests/test_integration.py -v 的 TestExtractTradFeatures（合成 5 类不同尺寸 PNG/JPEG/RGBA 图，单图 vs 批量）；python src_py/verify_online_offline.py（深度在线 vs 离线）",
+    "判断依据": "若单图与批量解码/统计路径不一致，单图与批量向量会出现非零差值；若暗像素、ExG、梯度语义反了，语义方向断言会失败",
+    "修改或验证": "extract_trad.py 统一为同一纯函数 extract_trad_from_rgb_array；18 维顺序写入 CONTRACTS_CHY.md 与 configs/default.json 的 feature_protocol.trad_dim=18；normalize.py 仅用 train 的 1,720 条拟合 mean/std；本文件待人本人确认后再改为 confirmed:true",
+    "复测结论": "tests/test_integration.py 22 项全过（单图 vs 批量 max_diff = 0.0）；传统在线 demo_cli.py --image 必带 --norm-stats 与批量 pred_trad.csv 预测一致；深度在线 query_deep.py --verify-row-idx 实测 max|abs diff| = 0.000e+00"
+  },
+  "qa_prep": "问题1：传统特征为什么挑这 18 维？ → RGB/HSV 的均值与标准差抓整体明暗与偏色（干叶黄褐、健康叶鲜绿、霜霉灰白）；Sobel 均值/std、Laplacian 方差、边缘密度抓虫孔边缘与叶脉纹理突变；暗像素比例抓黑斑暗斑；超绿指数 2G-R-B 抓失绿与病斑。全部在 256×256 RGB 上纯 NumPy/Pillow 计算。\n问题2：怎么证明没有偷看文件名/路径/标签？ → 双重保险：knn_predict_one 的接口只收 KnnTrainSet 与查询特征向量，无路径与标签参数；黑盒改名把图复制为 <tmp>/Healthy Leaf/0_fake_HealthyLeaf.jpg 后预测 JSON 全字段一致（demo_cli --anti-leak-test、query_deep --anti-leak 均 passed=true）。\n问题3：现场切 K / 切 sort-heap / 切 scan-hash 预期什么变化？ → 固定 K 和查询向量时切 backend 或 lookup：预测、近邻、票数与距离和 100% 不变，变化的只有 ops.comparisons / swaps_or_moves / extra_bytes；只有改 K 才改变候选集合，边界样本票数可能翻转。",
+  "summary": "我负责跨模块接口契约、纯 C11 CLI 路由、传统 18 维特征、演示/出图/对账工具链与集成测试。体会最深的是接口先冻结、并行才不会互相踩踏：先把 RFEAT001 与 JSON 契约定死，各成员的模块才能独立实现再无缝接入；传统特征从 58 维收敛到 18 维并验证单图批量逐位一致，也让我更重视同一实现在两条调用路径上的一致性。"
+}

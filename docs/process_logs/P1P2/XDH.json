@@ -1,0 +1,24 @@
+{
+  "member": "XDH",
+  "confirmed": false,
+  "p1_rows": [
+    ["12-29", "哈希索引与数据基础模块选型：确定链地址法 HashTable（FNV-1a 64 位、素数桶 4999、头插、重复键只更新 row_idx）、SeqList 顺序表与 RFEAT001 读取层接口", "分支 feat/xdh-hash-bench 的 src_c/hash_table.h、seq_list.h、data_io.h", "需要统一套可复现的冲突注入与计时框架"],
+    ["12-30", "实现 timer.c / seq_list.c / hash_table.c / data_io.c 与单元测试 tests/test_xdh_core.c", "commit e3b3233；tests/test_xdh_core.c（11 组测试，含常值哈希注入桶 3 另 7 桶、删除与不存在键）", "data_io 合入前 LWF 的 test_suite 自带最小 RFEAT001 读取，后续桥接层统一改用 load_features_bin"],
+    ["12-30", "实现 benchmark.c 通用适配层：KnnMethodAdapter 回调、先等价核验再 3 轮计时取中位数、索引 Scan vs Hash 辅实验、原子写 bench.json；tests/test_benchmark.c 用本地桩冒烟", "src_c/benchmark.c、src_c/benchmark.h、tests/test_benchmark.c；commit e3b3233", "mock_knn 仅用于 LWF knn 接口就绪前的闭环，正式 bench 必须换成真实 KNN"],
+    ["12-30", "自测与构建校验：tests/test_xdh_core.c 11 组测试全 PASS、tests/test_benchmark.c 冒烟生成 bench JSON；GCC 16.2.1 下 -Wall -Wextra -Werror -Wpedantic -Wvla 零警告，推送远端分支 feat/xdh-hash-bench", "远端分支 feat/xdh-hash-bench，HEAD e3b3233（未提 PR）", "等 main 的 CLI 桥接稳定后由 YB 统一 merge 提 PR"],
+    ["12-31", "XDH 分支以 merge 方式合入 feat/yb-engine-integration（保留作者 e3b3233）；与 LWF 真实 KNN 适配器对接后跑出 bench.json（mock_knn=false, n_test=491, n_train=1720）与 test-ds 中的全库哈希统计", "我们分支代码位于 main 历史 a7927f1；outputs/bench.json、outputs/formal_logs/test_ds.log（HT-STATS 行）", "全套数据已回填 YB 的正式实验；XDH 本人需校对本文与 bench 数据"]
+  ],
+  "p2_title": "bench 从本地桩 KNN（mock_knn=true）切换到 LWF 真实 knn_predict_one 适配器（mock_knn=false）",
+  "p2_initial_text": "初版 benchmark.c 自带 bench_run_local_mock：内置 mock_euclidean / mock_neighbor_is_better / 归并排序与容量 K 堆的本地桩实现，只用于 knn.h 就绪前验证 bench 流程与 JSON 写出；当时运行输出的 meta.mock_knn 为 true，knn_backend 字段为 local_mock_pending_lwf_knn_h，不能当作正式实验数据（tests/test_benchmark.c 的 smoke 用例即覆盖该路径）。",
+  "p2_revised_text": "benchmark.c 本身保留了通用入口 bench_run(input, sort_adapter, heap_adapter, used_mock_knn, samples, bucket_count, json_path, report)：调用方必须传入两个 KnnMethodAdapter 回调。联调时由 YB 在 src_c/engine_bridge.c 里写出 lwf_batch_query 适配器（逐查询调用 LWF 的 knn_predict_one，累加 KnnResult.ops 的 dist_calcs / comparisons / swaps_or_moves 并用 ops_counter_reset 清零），在 bench_run(..., used_mock_knn=0, ...) 下接入真实 KNN；实测 outputs/bench.json 中 meta.mock_knn=false、meta.knn_backend=custom_adapter，sort vs heap 等价性预核验 491/491 通过，索引 2,458 个键等价预核验通过。",
+  "p2_image": null,
+  "p2_image_caption": "",
+  "p2_verify": {
+    "复现条件": "./build/rose_engine bench --feat artifacts/features_deep_512.bin --meta artifacts/samples_meta.csv --k 7 --trials 3 --out outputs/bench.json（Release 构建）",
+    "判断依据": "bench.json 的 meta.mock_knn 原为 true（本地桩）；若未换真实适配器，n_test 会是桩参数且无 491 查询对应的 LWF OpsCounter 计数",
+    "修改或验证": "benchmark.c 的 bench_run 通用适配层与 3 轮计时/中位数/等价预核验逻辑由 XDH 实现；engine_bridge.c 中的 LWF KNN 适配器与 bench hander 由 YB 在集成分支对接；本文件待人本人确认后再改为 confirmed:true",
+    "复测结论": "bench.json：mock_knn=false、k=7、n_train=1720、n_test=491、trials=3，sort/heap 等价预核验 491/491 通过、索引等价预核验 2458/2458 通过；bench_trad.json 同样为 mock_knn=false"
+  },
+  "qa_prep": "问题1：为什么桶数取素数 4999 与 FNV-1a？ → 素数桶 + 取模可减弱规律聚集；2458 键对 4999 桶负载因子约 0.4917，低于 0.75；FNV-1a 64 位 offset basis 14695981039346656037、prime 1099511628211，确定性好且无需外部库。\n问题2：负载因子过高会怎样，额外空间怎么算？ → α=n/m 越大链越长，平均查找趋向 O(1+α)、最坏 O(n)；额外空间 = bucket_count*sizeof(HashNode*) + size*sizeof(HashNode)，实测 138,312 字节（2,458 键）。\n问题3：为什么计时取 3 次中位数？ → 最小值偏乐观、均值易被极端慢值拉高，中位数更抗偶发抖动；先验证各轮预测一致与 OpsCounter 一致再计时。\n问题4：sample_id 本来就连续，为什么还用哈希表？ → 接口按字符串键定位，支持任意编号与动态增删；并如实对比顺序扫描与哈希的实测差异（比较次数 3,022,111 → 4,055，中位耗时 8.716 ms → 0.079 ms，但哈希需建表 0.114 ms 与额外内存）。",
+  "summary": "我负责哈希索引、顺序表、数据读取与基准测试模块：链地址法 HashTable 支持冲突注入、重复键更新与头插链，SeqList 作为线性扫描对照，benchmark.c 提供通用适配层与 3 轮中位数计时。与我同事的联调让我明白正式数据必须使用真实 KNN 适配器（mock_knn=false），也让我更重视接口契约（桶数、负载因子、OpsCounter 口径）的一致性。"
+}

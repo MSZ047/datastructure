@@ -1,0 +1,20 @@
+{
+  "errors": [],
+  "info": {
+    "embedded_images": 11,
+    "cm_tables": 3
+  },
+  "generated_at": "2026-12-31T10:49:02",
+  "output": "outputs/report_draft_preview.docx",
+  "preview_mode": true,
+  "student_info_complete": false,
+  "unconfirmed_7_5": [
+    "XDH",
+    "LWF",
+    "CHY",
+    "HJC"
+  ],
+  "confirmed_7_5": [
+    "YB"
+  ]
+}
