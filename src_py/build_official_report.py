@@ -1363,14 +1363,16 @@ def build(args: argparse.Namespace) -> int:
          "ctest max_heap_lwf / knn_lwf 通过；test-ae K=3→1、K=1→3；verify-equiv 491/491；PR #7/#8"),
         ("CHY", "跨模块契约、CLI 路由、18 维传统特征、demo_cli 防泄漏、plots 300 DPI 出图、assemble_report --audit-data、集成测试",
          "src_c/main.c、src_py/extract_trad.py、src_py/demo_cli.py、src_py/plots.py、src_py/assemble_report.py、tests/test_integration.py",
-         "tests/test_integration.py 22 项 OK；demo_cli --anti-leak-test passed=true；assemble_report --audit-data [AUDIT PASS]；PR #4"),
+         "tests/test_integration.py 全量测试 OK（含生产引擎真实资产验收）；demo_cli --anti-leak-test passed=true；assemble_report --audit-data [AUDIT PASS]；PR #4"),
         ("HJC", "label_map / confusion_matrix / cm-from-csv、样本台账核对、误分清单与筛选演示模块",
          "src_c/label_map.c、src_c/confusion_matrix.c、src_c/test_cm.c、src_c/cm_from_csv.c",
          "test-ds 的 HJC 48/48；cm-from-csv 筛选 0→2 与 4→3 实际输出；outputs/err_deep.csv 与图 6-2"),
     ]
     H.ensure_rows(t46, 5)
     for i, (m, work, files, ev) in enumerate(team_rows, start=1):
-        H.fill_data_row(t46, i, [f"{names[m]}（{sids[m]}）", work, files, ev], size=8.0)
+        mcls = str(info.get("members", {}).get(m, {}).get("class_name", "")).strip()
+        label = f"{names[m]}（{sids[m]}，{mcls}）" if mcls else f"{names[m]}（{sids[m]}）"
+        H.fill_data_row(t46, i, [label, work, files, ev], size=8.0)
     H.no_split_rows(t46, start_row=1)
 
     # T47 个人总结

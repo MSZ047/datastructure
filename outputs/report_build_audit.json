@@ -4,10 +4,10 @@
     "embedded_images": 11,
     "cm_tables": 3
   },
-  "generated_at": "2026-12-31T14:06:55",
-  "output": "outputs/report_draft_preview.docx",
-  "preview_mode": true,
-  "student_info_complete": false,
+  "generated_at": "2026-12-31T14:33:59",
+  "output": "report/玫瑰花叶病虫害检测系统_课程设计报告.docx",
+  "preview_mode": false,
+  "student_info_complete": true,
   "unconfirmed_7_5": [
     "XDH",
     "LWF",
