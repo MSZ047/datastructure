@@ -1,0 +1,23 @@
+{
+  "frozen_k": 7,
+  "k_candidates": [
+    3,
+    5,
+    7,
+    9
+  ],
+  "k_reference_only": [
+    1
+  ],
+  "selection_rule": "max_val_accuracy_then_larger_k (adopted jointly on val only; K=1 reported as degenerate baseline reference only)",
+  "rule_used": "both_best_k_equal",
+  "best_k_deep_candidates": 7,
+  "best_k_trad_candidates": 7,
+  "n_train": 1720,
+  "n_val": 247,
+  "n_test": 491,
+  "backend": "heap",
+  "lookup": "hash",
+  "generated_at": "2026-12-31T10:03:34+08:00",
+  "git_commit": "a7927f150d483cb466b5601cc8ae6b55612c7166"
+}

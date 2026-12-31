@@ -1,0 +1,560 @@
+==================================================================
+  玫瑰花叶病虫害检测系统 · 现场演示（四幕）
+  ENGINE=./build/rose_engine  K=7  PY=/home/mparker/Documents/PracticeWeek/.venv/bin/python
+  IMG=/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (188).jpg  DEEP_OK=1
+==================================================================
+
+================ 第 1 幕：单图在线预测与后端/查找切换 ================
+[1-1] 传统 18 维在线预测（heap + hash）
+==========================================================================
+  玫瑰叶病害单图预测报告 (Rose Leaf Disease Single-Image Prediction)
+==========================================================================
+输入来源 (仅展示): /home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (188).jpg
+预测类别        : 黑斑病 (Black Spot, label_id=0)
+推理参数        : K=7 | KNN后端=heap | 索引方式=hash
+--------------------------------------------------------------------------
+Top-K 最近邻详情:
+Rank | Sample ID  |   Row | 类别 (中/英)                 |         欧氏距离
+--------------------------------------------------------------------------
+   1 | R00590     |   590 | 黑斑病 (Black Spot)       |     1.050834
+   2 | R00640     |   640 | 黑斑病 (Black Spot)       |     1.122346
+   3 | R00880     |   880 | 霜霉病 (Downy Mildew)     |     1.560616
+   4 | R00592     |   592 | 黑斑病 (Black Spot)       |     1.564558
+   5 | R00574     |   574 | 黑斑病 (Black Spot)       |     1.658454
+   6 | R00992     |   992 | 霜霉病 (Downy Mildew)     |     1.676206
+   7 | R00808     |   808 | 霜霉病 (Downy Mildew)     |     1.689680
+--------------------------------------------------------------------------
+各类别投票与距离和 (Tie-Break: 票数多优先 -> 距离和最小 -> label_id 最小):
+ID | 类别 (中/英)                 |     票数 |            距离和
+--------------------------------------------------------------------------
+ 0 | 黑斑病 (Black Spot)       |      4 |       5.396192
+ 1 | 霜霉病 (Downy Mildew)     |      3 |       4.926502
+ 2 | 干叶 (Dry Leaf)          |      0 |       0.000000
+ 3 | 健康叶 (Healthy Leaf)     |      0 |       0.000000
+ 4 | 虫孔 (Insect Hole)       |      0 |       0.000000
+--------------------------------------------------------------------------
+C11 算法操作计数 (OpsCounter):
+  dist_calcs=1720 | comparisons=1878 | swaps_or_moves=121 | extra_bytes=280 B
+==========================================================================
+
+[1-2] 同一张图切 --backend sort：近邻与预测应完全相同，只有比较次数 ops.comparisons 变大
+==========================================================================
+  玫瑰叶病害单图预测报告 (Rose Leaf Disease Single-Image Prediction)
+==========================================================================
+输入来源 (仅展示): /home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (188).jpg
+预测类别        : 黑斑病 (Black Spot, label_id=0)
+推理参数        : K=7 | KNN后端=sort | 索引方式=hash
+--------------------------------------------------------------------------
+Top-K 最近邻详情:
+Rank | Sample ID  |   Row | 类别 (中/英)                 |         欧氏距离
+--------------------------------------------------------------------------
+   1 | R00590     |   590 | 黑斑病 (Black Spot)       |     1.050834
+   2 | R00640     |   640 | 黑斑病 (Black Spot)       |     1.122346
+   3 | R00880     |   880 | 霜霉病 (Downy Mildew)     |     1.560616
+   4 | R00592     |   592 | 黑斑病 (Black Spot)       |     1.564558
+   5 | R00574     |   574 | 黑斑病 (Black Spot)       |     1.658454
+   6 | R00992     |   992 | 霜霉病 (Downy Mildew)     |     1.676206
+   7 | R00808     |   808 | 霜霉病 (Downy Mildew)     |     1.689680
+--------------------------------------------------------------------------
+各类别投票与距离和 (Tie-Break: 票数多优先 -> 距离和最小 -> label_id 最小):
+ID | 类别 (中/英)                 |     票数 |            距离和
+--------------------------------------------------------------------------
+ 0 | 黑斑病 (Black Spot)       |      4 |       5.396192
+ 1 | 霜霉病 (Downy Mildew)     |      3 |       4.926502
+ 2 | 干叶 (Dry Leaf)          |      0 |       0.000000
+ 3 | 健康叶 (Healthy Leaf)     |      0 |       0.000000
+ 4 | 虫孔 (Insect Hole)       |      0 |       0.000000
+--------------------------------------------------------------------------
+C11 算法操作计数 (OpsCounter):
+  dist_calcs=1720 | comparisons=16011 | swaps_or_moves=38911 | extra_bytes=137600 B
+==========================================================================
+
+[1-3] 同一张图切 --lookup scan：预测仍不变，lookup 方式改为顺序扫描
+==========================================================================
+  玫瑰叶病害单图预测报告 (Rose Leaf Disease Single-Image Prediction)
+==========================================================================
+输入来源 (仅展示): /home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (188).jpg
+预测类别        : 黑斑病 (Black Spot, label_id=0)
+推理参数        : K=7 | KNN后端=heap | 索引方式=scan
+--------------------------------------------------------------------------
+Top-K 最近邻详情:
+Rank | Sample ID  |   Row | 类别 (中/英)                 |         欧氏距离
+--------------------------------------------------------------------------
+   1 | R00590     |   590 | 黑斑病 (Black Spot)       |     1.050834
+   2 | R00640     |   640 | 黑斑病 (Black Spot)       |     1.122346
+   3 | R00880     |   880 | 霜霉病 (Downy Mildew)     |     1.560616
+   4 | R00592     |   592 | 黑斑病 (Black Spot)       |     1.564558
+   5 | R00574     |   574 | 黑斑病 (Black Spot)       |     1.658454
+   6 | R00992     |   992 | 霜霉病 (Downy Mildew)     |     1.676206
+   7 | R00808     |   808 | 霜霉病 (Downy Mildew)     |     1.689680
+--------------------------------------------------------------------------
+各类别投票与距离和 (Tie-Break: 票数多优先 -> 距离和最小 -> label_id 最小):
+ID | 类别 (中/英)                 |     票数 |            距离和
+--------------------------------------------------------------------------
+ 0 | 黑斑病 (Black Spot)       |      4 |       5.396192
+ 1 | 霜霉病 (Downy Mildew)     |      3 |       4.926502
+ 2 | 干叶 (Dry Leaf)          |      0 |       0.000000
+ 3 | 健康叶 (Healthy Leaf)     |      0 |       0.000000
+ 4 | 虫孔 (Insect Hole)       |      0 |       0.000000
+--------------------------------------------------------------------------
+C11 算法操作计数 (OpsCounter):
+  dist_calcs=1720 | comparisons=1878 | swaps_or_moves=121 | extra_bytes=280 B
+==========================================================================
+
+[1-4] 深度 512 维在线预测（query_deep.py --print-report，heap + hash）
+==========================================================================
+  玫瑰叶病害单图预测报告 (Rose Leaf Disease Single-Image Prediction)
+==========================================================================
+输入来源 (仅展示): /home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (188).jpg
+预测类别        : 黑斑病 (Black Spot, label_id=0)
+推理参数        : K=7 | KNN后端=heap | 索引方式=hash
+--------------------------------------------------------------------------
+Top-K 最近邻详情:
+Rank | Sample ID  |   Row | 类别 (中/英)                 |         欧氏距离
+--------------------------------------------------------------------------
+   1 | R00624     |   624 | 黑斑病 (Black Spot)       |    18.929865
+   2 | R00618     |   618 | 黑斑病 (Black Spot)       |    19.603458
+   3 | R00059     |    59 | 黑斑病 (Black Spot)       |    19.822509
+   4 | R00616     |   616 | 黑斑病 (Black Spot)       |    19.941781
+   5 | R00596     |   596 | 黑斑病 (Black Spot)       |    20.381927
+   6 | R00571     |   571 | 黑斑病 (Black Spot)       |    20.439727
+   7 | R00670     |   670 | 黑斑病 (Black Spot)       |    20.517075
+--------------------------------------------------------------------------
+各类别投票与距离和 (Tie-Break: 票数多优先 -> 距离和最小 -> label_id 最小):
+ID | 类别 (中/英)                 |     票数 |            距离和
+--------------------------------------------------------------------------
+ 0 | 黑斑病 (Black Spot)       |      7 |     139.636342
+ 1 | 霜霉病 (Downy Mildew)     |      0 |       0.000000
+ 2 | 干叶 (Dry Leaf)          |      0 |       0.000000
+ 3 | 健康叶 (Healthy Leaf)     |      0 |       0.000000
+ 4 | 虫孔 (Insect Hole)       |      0 |       0.000000
+--------------------------------------------------------------------------
+C11 算法操作计数 (OpsCounter):
+  dist_calcs=1720 | comparisons=1868 | swaps_or_moves=120 | extra_bytes=280 B
+==========================================================================
+
+[1-5] 深度 512 维切 --backend sort：结果应完全一致
+==========================================================================
+  玫瑰叶病害单图预测报告 (Rose Leaf Disease Single-Image Prediction)
+==========================================================================
+输入来源 (仅展示): /home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (188).jpg
+预测类别        : 黑斑病 (Black Spot, label_id=0)
+推理参数        : K=7 | KNN后端=sort | 索引方式=hash
+--------------------------------------------------------------------------
+Top-K 最近邻详情:
+Rank | Sample ID  |   Row | 类别 (中/英)                 |         欧氏距离
+--------------------------------------------------------------------------
+   1 | R00624     |   624 | 黑斑病 (Black Spot)       |    18.929865
+   2 | R00618     |   618 | 黑斑病 (Black Spot)       |    19.603458
+   3 | R00059     |    59 | 黑斑病 (Black Spot)       |    19.822509
+   4 | R00616     |   616 | 黑斑病 (Black Spot)       |    19.941781
+   5 | R00596     |   596 | 黑斑病 (Black Spot)       |    20.381927
+   6 | R00571     |   571 | 黑斑病 (Black Spot)       |    20.439727
+   7 | R00670     |   670 | 黑斑病 (Black Spot)       |    20.517075
+--------------------------------------------------------------------------
+各类别投票与距离和 (Tie-Break: 票数多优先 -> 距离和最小 -> label_id 最小):
+ID | 类别 (中/英)                 |     票数 |            距离和
+--------------------------------------------------------------------------
+ 0 | 黑斑病 (Black Spot)       |      7 |     139.636342
+ 1 | 霜霉病 (Downy Mildew)     |      0 |       0.000000
+ 2 | 干叶 (Dry Leaf)          |      0 |       0.000000
+ 3 | 健康叶 (Healthy Leaf)     |      0 |       0.000000
+ 4 | 虫孔 (Insect Hole)       |      0 |       0.000000
+--------------------------------------------------------------------------
+C11 算法操作计数 (OpsCounter):
+  dist_calcs=1720 | comparisons=16158 | swaps_or_moves=38911 | extra_bytes=137600 B
+==========================================================================
+
+================ 第 2 幕：现场改参数/边界与数据结构自测 ================
+[2-1] test-ae 默认 E=2.0（K=3 → 霜霉病 1；K=1 → 健康叶 3）
+{"subcommand":"test-ae","stub_mode":false,"e_dist":2.000000,"trace":false,"k3":{"predicted_label":1,"predicted_name":"Downy Mildew","k_used":3,"neighbors":[{"sample_id":"C","label_id":3,"dist":1},{"sample_id":"D","label_id":1,"dist":1},{"sample_id":"B","label_id":1,"dist":2}],"votes":[0,2,0,1,0],"dist_sums":[0,3,0,1,0],"ops":{"dist_calcs":5,"comparisons":7,"swaps_or_moves":11,"extra_bytes":120}},"k1":{"predicted_label":3,"predicted_name":"Healthy Leaf","k_used":1,"neighbors":[{"sample_id":"C","label_id":3,"dist":1}],"votes":[0,0,0,1,0],"dist_sums":[0,0,0,1,0],"ops":{"dist_calcs":5,"comparisons":4,"swaps_or_moves":4,"extra_bytes":40}}}
+
+[2-2] test-ae --e-dist 1.5 --trace（现场把 E 距离从 2.0 改为 1.5 并展开堆 trace）
+[KNN] start backend=heap n_train=5 dim=2 k_requested=3 k_used=3
+[KNN][heap] step=1 sample_id=A dist=4 label=0 action=insert heap=[A:4]
+[KNN][heap] step=2 sample_id=B dist=2 label=1 action=insert heap=[A:4,B:2]
+[KNN][heap] step=3 sample_id=C dist=1 label=3 action=insert heap=[A:4,B:2,C:1]
+[HEAP] event=replace_root sample_id=D dist=1 label=1 heap=[D:1,B:2,C:1]
+[HEAP] event=choose_worst_child idx=0 left=1(B:2) right=2(C:1) worst=1(B:2)
+[HEAP] event=swap idx=0 with=1 sample_id=D dist=1 heap=[B:2,D:1,C:1]
+[HEAP] event=stop idx=1 reason=no_children heap=[B:2,D:1,C:1]
+[KNN][heap] step=4 sample_id=D dist=1 label=1 action=replace heap=[B:2,D:1,C:1]
+[HEAP] event=replace_root sample_id=E dist=1.5 label=0 heap=[E:1.5,D:1,C:1]
+[HEAP] event=choose_worst_child idx=0 left=1(D:1) right=2(C:1) worst=1(D:1)
+[HEAP] event=stop idx=0 reason=not_better_than_worst heap=[E:1.5,D:1,C:1]
+[KNN][heap] step=5 sample_id=E dist=1.5 label=0 action=replace heap=[E:1.5,D:1,C:1]
+[KNN] summary backend=heap k_requested=3 k_used=3 nearest=[C:1,D:1,E:1.5] votes=[0:1,1:1,2:0,3:1,4:0] dist_sums=[0:1.5,1:1,2:0,3:1,4:0] predicted=1
+{"subcommand":"test-ae","stub_mode":false,"e_dist":1.500000,"trace":true,"k3":{"predicted_label":1,"predicted_name":"Downy Mildew","k_used":3,"neighbors":[{"sample_id":"C","label_id":3,"dist":1},{"sample_id":"D","label_id":1,"dist":1},{"sample_id":"E","label_id":0,"dist":1.5}],"votes":[1,1,0,1,0],"dist_sums":[1.5,1,0,1,0],"ops":{"dist_calcs":5,"comparisons":9,"swaps_or_moves":12,"extra_bytes":120}},"k1":{"predicted_label":3,"predicted_name":"Healthy Leaf","k_used":1,"neighbors":[{"sample_id":"C","label_id":3,"dist":1}],"votes":[0,0,0,1,0],"dist_sums":[0,0,0,1,0],"ops":{"dist_calcs":5,"comparisons":4,"swaps_or_moves":4,"extra_bytes":40}},"trace_steps":["[KNN] start backend=heap n_train=5 dim=2 k_requested=3 k_used=3","[KNN][heap] step=1 sample_id=A dist=4 label=0 action=insert heap=[A:4]","[KNN][heap] step=2 sample_id=B dist=2 label=1 action=insert heap=[A:4,B:2]","[KNN][heap] step=3 sample_id=C dist=1 label=3 action=insert heap=[A:4,B:2,C:1]","[HEAP] event=replace_root sample_id=D dist=1 label=1 heap=[D:1,B:2,C:1]","[HEAP] event=choose_worst_child idx=0 left=1(B:2) right=2(C:1) worst=1(B:2)","[HEAP] event=swap idx=0 with=1 sample_id=D dist=1 heap=[B:2,D:1,C:1]","[HEAP] event=stop idx=1 reason=no_children heap=[B:2,D:1,C:1]","[KNN][heap] step=4 sample_id=D dist=1 label=1 action=replace heap=[B:2,D:1,C:1]","[HEAP] event=replace_root sample_id=E dist=1.5 label=0 heap=[E:1.5,D:1,C:1]","[HEAP] event=choose_worst_child idx=0 left=1(D:1) right=2(C:1) worst=1(D:1)","[HEAP] event=stop idx=0 reason=not_better_than_worst heap=[E:1.5,D:1,C:1]","[KNN][heap] step=5 sample_id=E dist=1.5 label=0 action=replace heap=[E:1.5,D:1,C:1]","[KNN] summary backend=heap k_requested=3 k_used=3 nearest=[C:1,D:1,E:1.5] votes=[0:1,1:1,2:0,3:1,4:0] dist_sums=[0:1.5,1:1,2:0,3:1,4:0] predicted=1"]}
+
+[2-3] dump-vec 按编号查离线特征向量：R00042（hash）
+{"subcommand":"dump-vec","stub_mode":false,"found":true,"sample_id":"R00042","row_idx":42,"label_id":0,"label_en":"Black Spot","split":"train","lookup":"hash","head":8,"dim":512,"comparisons":1,"values":[-0.0851333216, 0.0494761467, 0.696954608, -0.670166433, 0.0234914143, 0.610675871, 1.07609689, 0.978122115],"ops":{"comparisons":1}}
+
+[2-3b] dump-vec 查不存在的编号 R99999（应 found=false 并给出中文提示，退出码 0）
+dump-vec: sample_id 'R99999' 在哈希索引中不存在（查找比较 1 次）
+{"subcommand":"dump-vec","stub_mode":false,"found":false,"sample_id":"R99999","lookup":"hash","comparisons":1,"ops":{"comparisons":1}}
+
+[2-4] test-ds 数据结构全量自测（哈希冲突链 / 堆边界 / K>n / HJC 48 项 / 混淆图）
+==== DS selftest：HJC label_map + confusion_matrix（48 项） ====
+==== 一、label_map：编号 <-> 名称 ====
+[PASS] label_en(0) == "Black Spot"
+[PASS] label_en(4) == "Insect Hole"
+[PASS] label_cn(1) == "霜霉病"
+[PASS] label_cn(4) == "虫孔"
+[PASS] label_en(-1) == "UNKNOWN"（越界保护）
+[PASS] label_en(5) == "UNKNOWN"（越界保护）
+[PASS] label_en(99) == "UNKNOWN"（越界保护）
+[PASS] label_cn(-1) == "未知"（越界保护）
+[PASS] label_cn(5) == "未知"（越界保护）
+[PASS] label_cn(99) == "未知"（越界保护）
+---- label_from_en：大小写与拼写兼容 ----
+[PASS] label_from_en("Black Spot") == 0
+[PASS] label_from_en("black sport") == 0（兼容错拼）
+[PASS] label_from_en("BLACK SPORT") == 0（大小写+错拼）
+[PASS] label_from_en("Downy Mildew") == 1
+[PASS] label_from_en("dry leaf") == 2
+[PASS] label_from_en("Healthy Leaf") == 3
+[PASS] label_from_en("INSECT HOLE") == 4
+[PASS] label_from_en("Black Sport ") == -1（多余空格不匹配）
+[PASS] label_from_en("Rose") == -1（未识别不猜类别）
+[PASS] label_from_en("") == -1
+[PASS] label_from_en(NULL) == -1
+
+==== 二、confusion_matrix：5 张假样本手算比对 ====
+[PASS] cm_init 后全为 0
+[PASS] 5 张假样本逐张 cm_add_sample 成功
+---- 人工手算的期望矩阵 ----
+行0 黑斑病: 1 0 1 0 0 | 行1 霜霉病: 0 1 0 0 0 | 行2 干叶: 0 0 1 0 0 | 行3 健康叶: 0 0 0 1 0 | 行4 虫孔: 0 0 0 0 0
+---- 程序实际矩阵 ----
+真实\预测 | 0 Black Spot  | 1 Downy Mildew | 2 Dry Leaf    | 3 Healthy Leaf | 4 Insect Hole | 行合计
+0 黑斑病 |           1 |           0 |           1 |           0 |           0 |      2
+1 霜霉病 |           0 |           1 |           0 |           0 |           0 |      1
+2 干叶    |           0 |           0 |           1 |           0 |           0 |      1
+3 健康叶 |           0 |           0 |           0 |           1 |           0 |      1
+4 虫孔    |           0 |           0 |           0 |           0 |           0 |      0
+
+正确数（对角线之和）= 4，总张数 = 5，准确率 = 80.00%（误分 1 张）
+[PASS] 实际 5×5 矩阵与手算期望矩阵逐格一致（25/25）
+[PASS] 对角线之和 == 4
+[PASS] 总张数 == 5（= 25 格之和）
+[PASS] 总张数 == 正确 4 + 误分 1
+[PASS] 准确率 == 80.00%（4/5）
+[PASS] 误分样本数 == 1
+---- 越界累加必须被拒绝，且不改变任何计数 ----
+[PASS] cm_add(-1, 0) 返回 -1
+[PASS] cm_add(5, 0) 返回 -1
+[PASS] cm_add(0, 99) 返回 -1
+[PASS] cm_add(-1, -1) 返回 -1
+[PASS] 非法累加后 total 仍为 5，矩阵未变
+---- cm_add_sample 失败必须原子：矩阵、total、sample_count 均不变 ----
+[PASS] cm_add_sample(NULL 编号) 返回 -1
+[PASS] 编号为 NULL 后 total=5、sample_count=5、矩阵未变
+[PASS] cm_add_sample(true=-1) 返回 -1
+[PASS] cm_add_sample(pred=5) 返回 -1
+[PASS] 非法类别登记失败后 total=5、sample_count=5、矩阵未变
+---- 明细表满 MAX_SAMPLES 后第 MAX_SAMPLES+1 张被拒绝且不脏矩阵 ----
+[PASS] 填满 MAX_SAMPLES 条明细成功
+[PASS] 第 MAX_SAMPLES+1 条 cm_add_sample 返回 -1
+[PASS] 超容量失败后 total/sample_count/矩阵均未被污染
+---- 空矩阵边界 ----
+[PASS] 空矩阵准确率为 0.0（不发生除零）
+---- 易混类筛选打印（现场改参数演示：true=0, pred=2）----
+[筛选] true=0(黑斑病) -> pred=2(干叶)：
+    S0005
+[筛选] 共 1 张（2 格计数=1）
+[PASS] cm_filter_print(0, 2) 命中 1 张（S0005）
+[筛选] true=3(健康叶) -> pred=0(黑斑病)：
+[筛选] 共 0 张（15 格计数=0）
+[PASS] cm_filter_print(3, 0) 命中 0 张
+[筛选] 参数越界：true_id=-1 pred_id=0（应为 0..4）
+[PASS] cm_filter_print(-1, 0) 参数越界返回 -1
+---- 导出 CSV（outputs/ 目录需已存在）----
+[PASS] cm_save_csv -> outputs/cm_selftest_fake.csv
+[PASS] cm_save_misclassified_csv 写出 1 行（S0005）
+
+==== 自测汇总：48 / 48 通过 ====
+ALL TESTS PASSED
+[PASS] HJC rose_selftest_run 全部通过
+
+==== DS selftest：链地址法 HashTable ====
+[PASS] 全库 2,458 个键插入 4999 桶哈希表全部成功
+[PASS] 全库插入后 ht.size == 2458
+[PASS] 2,458 个键逐一查回，row_idx 100% 匹配
+[PASS] ht_load_factor() == size / bucket_count (4999 桶)
+[HT-STATS] n=2458 bucket_count=4999 load_factor=0.491698 collision_inserts=1123 max_chain_len=7 size=2458
+[PASS] 普通表查询不存在的键 R99999 返回 -1
+[PASS] 普通表查询空串键返回 -1（不崩溃）
+[PASS] 重复插入同一键只更新 row_idx（10 -> 99），size 不增加
+[PASS] 注入常值哈希：3 个不同键挂同一桶 3（max_chain_len==3, collision_inserts>=2）
+[PASS] 头插链顺序：bucket[3] 链为 R10003 -> R10002 -> R10001
+[PASS] 冲突链上 3 个键分别查回各自 row_idx
+[PASS] 冲突表查询不存在的键返回 -1
+[PASS] 冲突表查询空串键返回 -1
+[PASS] 删除链头 R10003：返回 0、查不到、size==2
+[PASS] 删除链头后其余两键仍可查回
+[PASS] 重新插入 R10003 恢复 3 键冲突链
+[PASS] 删除链中 R10002：返回 0、查不到、size==2
+[PASS] 删除链中后首尾两键仍可查回
+[PASS] 删除链尾 R10001：返回 0、查不到、size==1
+[PASS] 删除链尾后仅剩 R10003 可查回
+[PASS] 删除不存在的键返回非 0 且 size 不变
+[PASS] 空表查找返回 -1 不崩溃
+[PASS] 空表删除返回非 0 且 size 保持 0
+
+==== DS selftest：SeqList 顺序表 ====
+[PASS] 顺序表插入 5 条样本记录后 size == 5
+[PASS] class_counts[0..4] 各为 1
+[PASS] 查存在的 S00003：返回 row_idx=3，比较 4 次
+[PASS] 查不存在的 S99999：返回 -1，比较 5 次
+
+==== DS selftest：MaxHeap / KNN 边界 ====
+[PASS] 容量 K=1 大根堆：只保留最优候选 B，较差的 C 被丢弃
+[PASS] K=1 KNN：最近邻 C(1.0)，预测健康叶(3)，距离计算 5 次
+[PASS] K=10 > n_train=5：截断为 k_used==5 不越界，预测霜霉病(1)
+[PASS] 等距时 sample_id 小者优（B 优于 E），每次调用 comparisons+1
+[PASS] heap_push_or_replace_traced：D(1.0) 替换 A(4.0) 下沉，输出 [HEAP] trace
+
+==== DS selftest：★ConfusionGraph ====
+[PASS] ConfusionGraph 边权守恒：正常通过、篡改 total 被检出、恢复后通过
+[PASS] ConfusionGraph BFS：直接 hop=1、间接 hop=2、不可达 hop=-1
+[PASS] ConfusionGraph BFS：parent 链 4 <- 2 <- 0 可回溯
+[PASS] ConfusionGraph 有环：BFS 不死循环、识别互混对 0<->2、DFS 枚举简单路径
+[PASS] ConfusionGraph 全对角空图：无边、总误分 0、守恒通过、遍历安全
+
+=== DS selftest summary: 37 passed, 0 failed (stub_mode=false) ===
+ALL DS SELFTESTS PASSED
+
+================ 第 3 幕：黑盒恶意改名防泄漏自证 ================
+[3-1] 传统 18 维防泄漏（复制为 Healthy Leaf/0_fake_HealthyLeaf.jpg 后再预测，JSON 应完全一致 passed=true）
+{
+  "passed": true,
+  "original_path": "/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (188).jpg",
+  "adversarial_fake_path": "Healthy Leaf/0_fake_HealthyLeaf.jpg",
+  "feature_l2_diff": 0.0,
+  "prediction": {
+    "pred_label_id": 0,
+    "pred_label_en": "Black Spot",
+    "pred_label_zh": "黑斑病",
+    "k": 7,
+    "k_used": 7,
+    "backend": "heap",
+    "lookup": "hash",
+    "votes": [
+      4,
+      3,
+      0,
+      0,
+      0
+    ],
+    "dist_sums": [
+      5.39619164766519,
+      4.926502385294683,
+      0,
+      0,
+      0
+    ],
+    "neighbors": [
+      {
+        "rank": 1,
+        "row_idx": 590,
+        "sample_id": "R00590",
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 1.0508338784324986
+      },
+      {
+        "rank": 2,
+        "row_idx": 640,
+        "sample_id": "R00640",
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 1.1223455557197777
+      },
+      {
+        "rank": 3,
+        "row_idx": 880,
+        "sample_id": "R00880",
+        "label_id": 1,
+        "label_en": "Downy Mildew",
+        "label_zh": "霜霉病",
+        "dist": 1.5606160510918337
+      },
+      {
+        "rank": 4,
+        "row_idx": 592,
+        "sample_id": "R00592",
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 1.5645578892611227
+      },
+      {
+        "rank": 5,
+        "row_idx": 574,
+        "sample_id": "R00574",
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 1.6584543242517913
+      },
+      {
+        "rank": 6,
+        "row_idx": 992,
+        "sample_id": "R00992",
+        "label_id": 1,
+        "label_en": "Downy Mildew",
+        "label_zh": "霜霉病",
+        "dist": 1.6762063104707463
+      },
+      {
+        "rank": 7,
+        "row_idx": 808,
+        "sample_id": "R00808",
+        "label_id": 1,
+        "label_en": "Downy Mildew",
+        "label_zh": "霜霉病",
+        "dist": 1.6896800237321035
+      }
+    ],
+    "ops": {
+      "dist_calcs": 1720,
+      "comparisons": 1878,
+      "swaps_or_moves": 121,
+      "extra_bytes": 280
+    },
+    "stub_mode": false
+  }
+}
+
+[3-2] 深度 512 维防泄漏（query_deep.py --anti-leak）
+{
+  "passed": true,
+  "feature": "deep_512",
+  "orig_image": "/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (188).jpg",
+  "adversarial_fake_path": "Healthy Leaf/0_fake_HealthyLeaf.jpg",
+  "prediction": {
+    "pred_label_id": 0,
+    "pred_label_en": "Black Spot",
+    "pred_label_zh": "黑斑病",
+    "k": 7,
+    "k_used": 7,
+    "backend": "heap",
+    "lookup": "hash",
+    "votes": [
+      7,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dist_sums": [
+      139.6363416595261,
+      0,
+      0,
+      0,
+      0
+    ],
+    "neighbors": [
+      {
+        "rank": 1,
+        "row_idx": 624,
+        "sample_id": "R00624",
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 18.929864669007273
+      },
+      {
+        "rank": 2,
+        "row_idx": 618,
+        "sample_id": "R00618",
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 19.603457578264095
+      },
+      {
+        "rank": 3,
+        "row_idx": 59,
+        "sample_id": "R00059",
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 19.822508964399116
+      },
+      {
+        "rank": 4,
+        "row_idx": 616,
+        "sample_id": "R00616",
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 19.941781392980484
+      },
+      {
+        "rank": 5,
+        "row_idx": 596,
+        "sample_id": "R00596",
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 20.381927285781618
+      },
+      {
+        "rank": 6,
+        "row_idx": 571,
+        "sample_id": "R00571",
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 20.43972701557511
+      },
+      {
+        "rank": 7,
+        "row_idx": 670,
+        "sample_id": "R00670",
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "label_zh": "黑斑病",
+        "dist": 20.517074753518386
+      }
+    ],
+    "ops": {
+      "dist_calcs": 1720,
+      "comparisons": 1868,
+      "swaps_or_moves": 120,
+      "extra_bytes": 280
+    },
+    "stub_mode": false
+  },
+  "k": 7,
+  "backend": "heap",
+  "lookup": "hash"
+}
+
+[3-3] 机制：不仅黑盒改名输出一致，C 代码 knn_predict_one 的签名本身就没有文件路径和查询标签入参（物理隔离）
+
+================ 第 4 幕：全测试集等价核验与混淆矩阵现场筛选 ================
+[4-1] verify-equiv 深度 512 维全测试集（应 equivalent=true, queries_checked=491）
+{"subcommand":"verify-equiv","stub_mode":false,"k":7,"k_used":7,"n_train":1720,"n_test":491,"dim":512,"queries_checked":491,"errors":0,"k_used_mismatch":0,"prediction_mismatch":0,"neighbor_mismatch":0,"votes_mismatch":0,"dist_sums_mismatch":0,"equivalent":true}
+
+[4-2] cm-from-csv 现场筛选误分对 true=0 -> pred=2（输出到 build/ 下临时文件，不覆盖 outputs/cm_deep.csv）
+[cm_from_csv] 输入 outputs/pred_deep.csv：合法 491 行，非法/越界 0 行
+
+真实\预测 | 0 Black Spot  | 1 Downy Mildew | 2 Dry Leaf    | 3 Healthy Leaf | 4 Insect Hole | 行合计
+0 黑斑病 |          67 |           0 |           0 |           0 |           0 |     67
+1 霜霉病 |           8 |          54 |           0 |           0 |           1 |     63
+2 干叶    |           0 |           0 |         143 |           0 |           0 |    143
+3 健康叶 |           0 |           0 |           2 |         131 |           0 |    133
+4 虫孔    |           1 |           0 |           0 |          30 |          54 |     85
+
+正确数（对角线之和）= 449，总张数 = 491，准确率 = 91.45%（误分 42 张）
+[导出] 混淆矩阵 -> build/live_demo_cm.csv
+[导出] 误分清单 -> build/live_demo_mis.csv（42 行）
+[筛选] true=0(黑斑病) -> pred=2(干叶)：
+[筛选] 共 0 张（2 格计数=0）
+[cm_from_csv] 完成：正确 449 / 总数 491 = 91.45%
+
+ALL DEMO SECTIONS COMPLETED SUCCESSFULLY
+elapsed=11.682 s

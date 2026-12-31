@@ -1,0 +1,80 @@
+{
+  "subcommand": "test-ae",
+  "stub_mode": false,
+  "e_dist": 2.0,
+  "trace": false,
+  "k3": {
+    "predicted_label": 1,
+    "predicted_name": "Downy Mildew",
+    "k_used": 3,
+    "neighbors": [
+      {
+        "sample_id": "C",
+        "label_id": 3,
+        "dist": 1
+      },
+      {
+        "sample_id": "D",
+        "label_id": 1,
+        "dist": 1
+      },
+      {
+        "sample_id": "B",
+        "label_id": 1,
+        "dist": 2
+      }
+    ],
+    "votes": [
+      0,
+      2,
+      0,
+      1,
+      0
+    ],
+    "dist_sums": [
+      0,
+      3,
+      0,
+      1,
+      0
+    ],
+    "ops": {
+      "dist_calcs": 5,
+      "comparisons": 7,
+      "swaps_or_moves": 11,
+      "extra_bytes": 120
+    }
+  },
+  "k1": {
+    "predicted_label": 3,
+    "predicted_name": "Healthy Leaf",
+    "k_used": 1,
+    "neighbors": [
+      {
+        "sample_id": "C",
+        "label_id": 3,
+        "dist": 1
+      }
+    ],
+    "votes": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "dist_sums": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "ops": {
+      "dist_calcs": 5,
+      "comparisons": 4,
+      "swaps_or_moves": 4,
+      "extra_bytes": 40
+    }
+  }
+}

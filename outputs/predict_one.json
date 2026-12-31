@@ -1,0 +1,95 @@
+{
+  "pred_label_id": 0,
+  "pred_label_en": "Black Spot",
+  "pred_label_zh": "黑斑病",
+  "k": 7,
+  "k_used": 7,
+  "backend": "heap",
+  "lookup": "hash",
+  "votes": [
+    5,
+    2,
+    0,
+    0,
+    0
+  ],
+  "dist_sums": [
+    91.21858269812145,
+    37.432268852764196,
+    0,
+    0,
+    0
+  ],
+  "neighbors": [
+    {
+      "rank": 1,
+      "row_idx": 616,
+      "sample_id": "R00616",
+      "label_id": 0,
+      "label_en": "Black Spot",
+      "label_zh": "黑斑病",
+      "dist": 16.023758063585802
+    },
+    {
+      "rank": 2,
+      "row_idx": 42,
+      "sample_id": "R00042",
+      "label_id": 0,
+      "label_en": "Black Spot",
+      "label_zh": "黑斑病",
+      "dist": 16.98310206671671
+    },
+    {
+      "rank": 3,
+      "row_idx": 841,
+      "sample_id": "R00841",
+      "label_id": 1,
+      "label_en": "Downy Mildew",
+      "label_zh": "霜霉病",
+      "dist": 17.999166915391978
+    },
+    {
+      "rank": 4,
+      "row_idx": 51,
+      "sample_id": "R00051",
+      "label_id": 0,
+      "label_en": "Black Spot",
+      "label_zh": "黑斑病",
+      "dist": 19.05567852629262
+    },
+    {
+      "rank": 5,
+      "row_idx": 667,
+      "sample_id": "R00667",
+      "label_id": 0,
+      "label_en": "Black Spot",
+      "label_zh": "黑斑病",
+      "dist": 19.260676106403782
+    },
+    {
+      "rank": 6,
+      "row_idx": 890,
+      "sample_id": "R00890",
+      "label_id": 1,
+      "label_en": "Downy Mildew",
+      "label_zh": "霜霉病",
+      "dist": 19.433101937372214
+    },
+    {
+      "rank": 7,
+      "row_idx": 576,
+      "sample_id": "R00576",
+      "label_id": 0,
+      "label_en": "Black Spot",
+      "label_zh": "黑斑病",
+      "dist": 19.895367935122533
+    }
+  ],
+  "ops": {
+    "dist_calcs": 1720,
+    "comparisons": 1875,
+    "swaps_or_moves": 121,
+    "extra_bytes": 280
+  },
+  "stub_mode": false
+}

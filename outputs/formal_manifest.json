@@ -1,0 +1,897 @@
+{
+  "generated_at": "2026-12-31T10:04:02+08:00",
+  "git_commit": "a7927f150d483cb466b5601cc8ae6b55612c7166",
+  "engine": {
+    "path": "build/rose_engine",
+    "version": "rose_engine 2.0.0"
+  },
+  "frozen_k": 7,
+  "test_accuracy": {
+    "trad": {
+      "correct": 424,
+      "total": 491,
+      "accuracy": 0.8635437881873728
+    },
+    "deep": {
+      "correct": 449,
+      "total": 491,
+      "accuracy": 0.9144602851323829
+    }
+  },
+  "flip_summary": {
+    "total": 491,
+    "trad_wrong_deep_right": 46,
+    "trad_right_deep_wrong": 21,
+    "both_right": 403,
+    "both_wrong": 21,
+    "trad_accuracy": 0.8635437881873728,
+    "deep_accuracy": 0.9144602851323829,
+    "net_flip_gain": 25,
+    "out_csv": "/home/mparker/Documents/PracticeWeek/datastructure/outputs/flip_cases.csv"
+  },
+  "all_steps": [
+    {
+      "name": "select_k_deep",
+      "cmd": [
+        "build/rose_engine",
+        "select-k",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--ks",
+        "3,5,7,9",
+        "--out",
+        "outputs/select_k_deep.csv"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/select_k_deep.log"
+    },
+    {
+      "name": "select_k_trad",
+      "cmd": [
+        "build/rose_engine",
+        "select-k",
+        "--feat",
+        "artifacts/features_trad_18.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--ks",
+        "3,5,7,9",
+        "--out",
+        "outputs/select_k_trad.csv"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/select_k_trad.log"
+    },
+    {
+      "name": "select_k_all_deep",
+      "cmd": [
+        "build/rose_engine",
+        "select-k",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--ks",
+        "1,3,5,7,9",
+        "--out",
+        "outputs/select_k_all_deep.csv"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/select_k_all_deep.log"
+    },
+    {
+      "name": "select_k_all_trad",
+      "cmd": [
+        "build/rose_engine",
+        "select-k",
+        "--feat",
+        "artifacts/features_trad_18.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--ks",
+        "1,3,5,7,9",
+        "--out",
+        "outputs/select_k_all_trad.csv"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/select_k_all_trad.log"
+    },
+    {
+      "name": "verify_equiv_deep",
+      "cmd": [
+        "build/rose_engine",
+        "verify-equiv",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--k",
+        "7"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/verify_equiv_deep.log"
+    },
+    {
+      "name": "verify_equiv_trad",
+      "cmd": [
+        "build/rose_engine",
+        "verify-equiv",
+        "--feat",
+        "artifacts/features_trad_18.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--k",
+        "7"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/verify_equiv_trad.log"
+    },
+    {
+      "name": "predict_batch_trad",
+      "cmd": [
+        "build/rose_engine",
+        "predict-batch",
+        "--feat",
+        "artifacts/features_trad_18.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--split",
+        "test",
+        "--k",
+        "7",
+        "--backend",
+        "heap",
+        "--lookup",
+        "hash",
+        "--out-pred",
+        "outputs/pred_trad.csv",
+        "--out-cm",
+        "outputs/cm_trad.csv",
+        "--out-err",
+        "outputs/err_trad.csv"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/predict_batch_trad.log"
+    },
+    {
+      "name": "predict_batch_deep",
+      "cmd": [
+        "build/rose_engine",
+        "predict-batch",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--split",
+        "test",
+        "--k",
+        "7",
+        "--backend",
+        "heap",
+        "--lookup",
+        "hash",
+        "--out-pred",
+        "outputs/pred_deep.csv",
+        "--out-cm",
+        "outputs/cm_deep.csv",
+        "--out-err",
+        "outputs/err_deep.csv"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/predict_batch_deep.log"
+    },
+    {
+      "name": "predict_batch_trad_sort",
+      "cmd": [
+        "build/rose_engine",
+        "predict-batch",
+        "--feat",
+        "artifacts/features_trad_18.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--split",
+        "test",
+        "--k",
+        "7",
+        "--backend",
+        "sort",
+        "--lookup",
+        "hash",
+        "--out-pred",
+        "outputs/pred_trad_sort.csv",
+        "--out-cm",
+        "outputs/cm_trad_sort.csv",
+        "--out-err",
+        "outputs/err_trad_sort.csv"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/predict_batch_trad_sort.log"
+    },
+    {
+      "name": "predict_batch_deep_sort",
+      "cmd": [
+        "build/rose_engine",
+        "predict-batch",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--split",
+        "test",
+        "--k",
+        "7",
+        "--backend",
+        "sort",
+        "--lookup",
+        "hash",
+        "--out-pred",
+        "outputs/pred_deep_sort.csv",
+        "--out-cm",
+        "outputs/cm_deep_sort.csv",
+        "--out-err",
+        "outputs/err_deep_sort.csv"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/predict_batch_deep_sort.log"
+    },
+    {
+      "name": "predict_batch_deep_scan",
+      "cmd": [
+        "build/rose_engine",
+        "predict-batch",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--split",
+        "test",
+        "--k",
+        "7",
+        "--backend",
+        "heap",
+        "--lookup",
+        "scan",
+        "--out-pred",
+        "outputs/pred_deep_scan.csv",
+        "--out-cm",
+        "outputs/cm_deep_scan.csv",
+        "--out-err",
+        "outputs/err_deep_scan.csv"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/predict_batch_deep_scan.log"
+    },
+    {
+      "name": "predict_batch_trad_scan",
+      "cmd": [
+        "build/rose_engine",
+        "predict-batch",
+        "--feat",
+        "artifacts/features_trad_18.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--split",
+        "test",
+        "--k",
+        "7",
+        "--backend",
+        "heap",
+        "--lookup",
+        "scan",
+        "--out-pred",
+        "outputs/pred_trad_scan.csv",
+        "--out-cm",
+        "outputs/cm_trad_scan.csv",
+        "--out-err",
+        "outputs/err_trad_scan.csv"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/predict_batch_trad_scan.log"
+    },
+    {
+      "name": "bench_deep",
+      "cmd": [
+        "build/rose_engine",
+        "bench",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--k",
+        "7",
+        "--trials",
+        "3",
+        "--out",
+        "outputs/bench.json"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/bench_deep.log"
+    },
+    {
+      "name": "bench_trad",
+      "cmd": [
+        "build/rose_engine",
+        "bench",
+        "--feat",
+        "artifacts/features_trad_18.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--k",
+        "7",
+        "--trials",
+        "3",
+        "--out",
+        "outputs/bench_trad.json"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/bench_trad.log"
+    },
+    {
+      "name": "dump_vec_R00042_hash",
+      "cmd": [
+        "build/rose_engine",
+        "dump-vec",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--sample-id",
+        "R00042",
+        "--lookup",
+        "hash",
+        "--head",
+        "8"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/dump_vec_R00042_hash.log"
+    },
+    {
+      "name": "dump_vec_R00042_scan",
+      "cmd": [
+        "build/rose_engine",
+        "dump-vec",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--sample-id",
+        "R00042",
+        "--lookup",
+        "scan",
+        "--head",
+        "8"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/dump_vec_R00042_scan.log"
+    },
+    {
+      "name": "dump_vec_R00607_hash",
+      "cmd": [
+        "build/rose_engine",
+        "dump-vec",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--sample-id",
+        "R00607",
+        "--lookup",
+        "hash",
+        "--head",
+        "8"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/dump_vec_R00607_hash.log"
+    },
+    {
+      "name": "dump_vec_R00607_scan",
+      "cmd": [
+        "build/rose_engine",
+        "dump-vec",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--sample-id",
+        "R00607",
+        "--lookup",
+        "scan",
+        "--head",
+        "8"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/dump_vec_R00607_scan.log"
+    },
+    {
+      "name": "dump_vec_R99999",
+      "cmd": [
+        "build/rose_engine",
+        "dump-vec",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--sample-id",
+        "R99999",
+        "--lookup",
+        "hash"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/dump_vec_R99999.log"
+    },
+    {
+      "name": "online_trad_json",
+      "cmd": [
+        "/home/mparker/Documents/PracticeWeek/.venv/bin/python",
+        "src_py/demo_cli.py",
+        "--engine",
+        "build/rose_engine",
+        "--image",
+        "/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (203).jpg",
+        "--norm-stats",
+        "artifacts/norm_stats_trad_18.json",
+        "--feat",
+        "artifacts/features_trad_18.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--k",
+        "7",
+        "--backend",
+        "heap",
+        "--lookup",
+        "hash",
+        "--save-json",
+        "outputs/predict_one_trad.json",
+        "--json"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/online_trad_json.log"
+    },
+    {
+      "name": "online_trad_readable",
+      "cmd": [
+        "/home/mparker/Documents/PracticeWeek/.venv/bin/python",
+        "src_py/demo_cli.py",
+        "--engine",
+        "build/rose_engine",
+        "--image",
+        "/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (203).jpg",
+        "--norm-stats",
+        "artifacts/norm_stats_trad_18.json",
+        "--feat",
+        "artifacts/features_trad_18.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--k",
+        "7",
+        "--backend",
+        "heap",
+        "--lookup",
+        "hash"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/online_trad_readable.log"
+    },
+    {
+      "name": "anti_leak_trad",
+      "cmd": [
+        "/home/mparker/Documents/PracticeWeek/.venv/bin/python",
+        "src_py/demo_cli.py",
+        "--engine",
+        "build/rose_engine",
+        "--image",
+        "/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (203).jpg",
+        "--norm-stats",
+        "artifacts/norm_stats_trad_18.json",
+        "--feat",
+        "artifacts/features_trad_18.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--k",
+        "7",
+        "--anti-leak-test",
+        "--json"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/anti_leak_trad.log"
+    },
+    {
+      "name": "online_deep_json",
+      "cmd": [
+        "/home/mparker/Documents/PracticeWeek/.venv/bin/python",
+        "src_py/query_deep.py",
+        "--image",
+        "/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (203).jpg",
+        "--norm",
+        "artifacts/deep_512_norm.json",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--engine",
+        "build/rose_engine",
+        "--k",
+        "7",
+        "--backend",
+        "heap",
+        "--lookup",
+        "hash",
+        "--sample-id",
+        "R00607",
+        "--verify-row-idx",
+        "607",
+        "--save-json",
+        "outputs/predict_one.json"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/online_deep_json.log"
+    },
+    {
+      "name": "online_deep_readable",
+      "cmd": [
+        "/home/mparker/Documents/PracticeWeek/.venv/bin/python",
+        "src_py/query_deep.py",
+        "--image",
+        "/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (203).jpg",
+        "--norm",
+        "artifacts/deep_512_norm.json",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--engine",
+        "build/rose_engine",
+        "--k",
+        "7",
+        "--backend",
+        "heap",
+        "--lookup",
+        "hash",
+        "--sample-id",
+        "R00607",
+        "--print-report"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/online_deep_readable.log"
+    },
+    {
+      "name": "anti_leak_deep",
+      "cmd": [
+        "/home/mparker/Documents/PracticeWeek/.venv/bin/python",
+        "src_py/query_deep.py",
+        "--image",
+        "/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (203).jpg",
+        "--norm",
+        "artifacts/deep_512_norm.json",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--engine",
+        "build/rose_engine",
+        "--k",
+        "7",
+        "--anti-leak",
+        "--save-json",
+        "outputs/anti_leak_deep.json"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/anti_leak_deep.log"
+    },
+    {
+      "name": "predict_batch_deep_k1",
+      "cmd": [
+        "build/rose_engine",
+        "predict-batch",
+        "--feat",
+        "artifacts/features_deep_512.bin",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--split",
+        "test",
+        "--k",
+        "1",
+        "--backend",
+        "heap",
+        "--lookup",
+        "hash",
+        "--out-pred",
+        "/tmp/rose_kflip_djpub7mh/pred.csv",
+        "--out-cm",
+        "/tmp/rose_kflip_djpub7mh/cm.csv",
+        "--out-err",
+        "/tmp/rose_kflip_djpub7mh/err.csv"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/predict_batch_deep_k1.log"
+    },
+    {
+      "name": "test_ds",
+      "cmd": [
+        "build/rose_engine",
+        "test-ds",
+        "--verbose",
+        "--s1-log-out",
+        "outputs/s1_trace.json",
+        "--s2-log-out",
+        "outputs/s2_trace.json"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/test_ds.log"
+    },
+    {
+      "name": "test_ae_default",
+      "cmd": [
+        "build/rose_engine",
+        "test-ae"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/test_ae_default.log"
+    },
+    {
+      "name": "test_ae_e1_5",
+      "cmd": [
+        "build/rose_engine",
+        "test-ae",
+        "--e-dist",
+        "1.5",
+        "--trace"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/test_ae_e1_5.log"
+    },
+    {
+      "name": "make_aux_figures",
+      "cmd": [
+        "/home/mparker/Documents/PracticeWeek/.venv/bin/python",
+        "src_py/make_aux_figures.py",
+        "--outputs-dir",
+        "outputs",
+        "--dataset-root",
+        "/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/make_aux_figures.log"
+    },
+    {
+      "name": "plots_all",
+      "cmd": [
+        "/home/mparker/Documents/PracticeWeek/.venv/bin/python",
+        "src_py/plots.py",
+        "--all-from-outputs",
+        "--outputs-dir",
+        "outputs",
+        "--image",
+        "/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (203).jpg"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/plots_all.log"
+    },
+    {
+      "name": "assemble_audit_data",
+      "cmd": [
+        "/home/mparker/Documents/PracticeWeek/.venv/bin/python",
+        "src_py/assemble_report.py",
+        "--audit-data",
+        "--meta",
+        "artifacts/samples_meta.csv",
+        "--outputs-dir",
+        "outputs"
+      ],
+      "returncode": 0,
+      "log": "outputs/formal_logs/assemble_audit_data.log"
+    }
+  ],
+  "artifacts_sha256": {
+    "outputs/cm_trad.csv": {
+      "size_bytes": 185,
+      "sha256": "d53f5a447fc11b6948cdbd32b0cbcc45b309c81f25fd0a67148e2b8e9af1410d"
+    },
+    "outputs/cm_deep.csv": {
+      "size_bytes": 185,
+      "sha256": "726dc869c366d412b120af17437bb823b67350e1425a7b25a82b50971679d0a4"
+    },
+    "outputs/cm_trad_sort.csv": {
+      "size_bytes": 185,
+      "sha256": "d53f5a447fc11b6948cdbd32b0cbcc45b309c81f25fd0a67148e2b8e9af1410d"
+    },
+    "outputs/cm_deep_sort.csv": {
+      "size_bytes": 185,
+      "sha256": "726dc869c366d412b120af17437bb823b67350e1425a7b25a82b50971679d0a4"
+    },
+    "outputs/cm_deep_scan.csv": {
+      "size_bytes": 185,
+      "sha256": "726dc869c366d412b120af17437bb823b67350e1425a7b25a82b50971679d0a4"
+    },
+    "outputs/cm_trad_scan.csv": {
+      "size_bytes": 185,
+      "sha256": "d53f5a447fc11b6948cdbd32b0cbcc45b309c81f25fd0a67148e2b8e9af1410d"
+    },
+    "outputs/pred_trad.csv": {
+      "size_bytes": 37408,
+      "sha256": "6b4703c6b2fe6d7178bef49dff5ddec902bf4774f50207a3316d95b62d4e7657"
+    },
+    "outputs/pred_deep.csv": {
+      "size_bytes": 37142,
+      "sha256": "aecbd6670c3f0182633a7efad17957386e18fdd83ddcb7a4812ba6fb8d23be6d"
+    },
+    "outputs/pred_trad_sort.csv": {
+      "size_bytes": 37408,
+      "sha256": "6b4703c6b2fe6d7178bef49dff5ddec902bf4774f50207a3316d95b62d4e7657"
+    },
+    "outputs/pred_deep_sort.csv": {
+      "size_bytes": 37142,
+      "sha256": "aecbd6670c3f0182633a7efad17957386e18fdd83ddcb7a4812ba6fb8d23be6d"
+    },
+    "outputs/pred_deep_scan.csv": {
+      "size_bytes": 37142,
+      "sha256": "aecbd6670c3f0182633a7efad17957386e18fdd83ddcb7a4812ba6fb8d23be6d"
+    },
+    "outputs/pred_trad_scan.csv": {
+      "size_bytes": 37408,
+      "sha256": "6b4703c6b2fe6d7178bef49dff5ddec902bf4774f50207a3316d95b62d4e7657"
+    },
+    "outputs/err_trad.csv": {
+      "size_bytes": 3451,
+      "sha256": "4b13084506425a031d76710f648f2a6519fab4c65d4d71284f1ad53fe2389dba"
+    },
+    "outputs/err_deep.csv": {
+      "size_bytes": 2198,
+      "sha256": "a4bfad2599c41c5f9e07e7ce2ff3c8241cfe46c9cedf8e219f66d9767edacf81"
+    },
+    "outputs/err_trad_sort.csv": {
+      "size_bytes": 3451,
+      "sha256": "4b13084506425a031d76710f648f2a6519fab4c65d4d71284f1ad53fe2389dba"
+    },
+    "outputs/err_deep_sort.csv": {
+      "size_bytes": 2198,
+      "sha256": "a4bfad2599c41c5f9e07e7ce2ff3c8241cfe46c9cedf8e219f66d9767edacf81"
+    },
+    "outputs/err_deep_scan.csv": {
+      "size_bytes": 2198,
+      "sha256": "a4bfad2599c41c5f9e07e7ce2ff3c8241cfe46c9cedf8e219f66d9767edacf81"
+    },
+    "outputs/err_trad_scan.csv": {
+      "size_bytes": 3451,
+      "sha256": "4b13084506425a031d76710f648f2a6519fab4c65d4d71284f1ad53fe2389dba"
+    },
+    "outputs/select_k.csv": {
+      "size_bytes": 187,
+      "sha256": "90e6e8768b3e0d6b34f324b732b855f59a2f9dbb011b93afeccd59b4bb4d0cb8"
+    },
+    "outputs/select_k_deep.csv": {
+      "size_bytes": 187,
+      "sha256": "90e6e8768b3e0d6b34f324b732b855f59a2f9dbb011b93afeccd59b4bb4d0cb8"
+    },
+    "outputs/select_k_trad.csv": {
+      "size_bytes": 186,
+      "sha256": "6ef890338fd773acbef2f9724a15ebad9379cebe7c2115b23421625f2e00b85a"
+    },
+    "outputs/select_k_all_deep.csv": {
+      "size_bytes": 221,
+      "sha256": "8a82650030bd0b7b8b6941d7d69a31ab2ae4f018305c3933859466c6162bba4f"
+    },
+    "outputs/select_k_all_trad.csv": {
+      "size_bytes": 220,
+      "sha256": "9651bb414fe9acbac50ded0b66827fbea23c02e652e13a2beae15adbbe07a2aa"
+    },
+    "outputs/frozen_params.json": {
+      "size_bytes": 541,
+      "sha256": "eb764f1f5ebb9a3a6b9f8cdd0f8e03c6db4504e9ce3ec2eadb232d608d39f215"
+    },
+    "outputs/verify_equiv_deep.json": {
+      "size_bytes": 323,
+      "sha256": "6c551bf25ed4874967d9c9eb3f2cb7870b8136a74deeeabc47fe96d8264af297"
+    },
+    "outputs/verify_equiv_trad.json": {
+      "size_bytes": 322,
+      "sha256": "a1e0095deb2c85b6e152eed420fefd6f493cb05ef1d579aeadc4caa7da623b23"
+    },
+    "outputs/equivalence_summary.json": {
+      "size_bytes": 1128,
+      "sha256": "e14870f554b1ccb56bed43b2780d4e73a084301601e801e1d7b731320852190c"
+    },
+    "outputs/dump_vec_audit.json": {
+      "size_bytes": 2850,
+      "sha256": "9abc3f98f3e23899d49495d417376200162cfe388dadd780d87dbaf1b174bcd1"
+    },
+    "outputs/bench.json": {
+      "size_bytes": 3481,
+      "sha256": "c29994099882a32c9439dcdcb068e41e859c0d03ef4696f94deab2f5e6f20a2c"
+    },
+    "outputs/bench_trad.json": {
+      "size_bytes": 3471,
+      "sha256": "1bc8bc968670f488a068cb3e9dd44d898952275cdd570285324d5a8f75b6886e"
+    },
+    "outputs/predict_one.json": {
+      "size_bytes": 1841,
+      "sha256": "fe41ff3cc4fe85d896b5e141cadd96aaa63035eeff8a6d613d4fd962b32233fd"
+    },
+    "outputs/predict_one_trad.json": {
+      "size_bytes": 1848,
+      "sha256": "4856f6739ecf699807120044a856261b2d8ca11441e4ce6d546d409160b0b4b9"
+    },
+    "outputs/anti_leak_trad.json": {
+      "size_bytes": 2321,
+      "sha256": "fbebfe689d91dfa062751c40ee9f3ffe69250fe96827aef6e6a2ee80b3837be1"
+    },
+    "outputs/anti_leak_deep.json": {
+      "size_bytes": 2361,
+      "sha256": "e039c2b38d4660e2416a7e5d29260826708cc41dfde2a59e13ed9f63296c21cc"
+    },
+    "outputs/anti_leak_report.json": {
+      "size_bytes": 5158,
+      "sha256": "e9ac870ad6569e7e4e3d4d9bb35f4e5291f538e5a95cedc74fbd18bae485f3e0"
+    },
+    "outputs/param_change_demo.json": {
+      "size_bytes": 11500,
+      "sha256": "3fb459caacfb2ad0343b7b1f0e4364053e919ba46f83a0510729524fde20d6eb"
+    },
+    "outputs/s1_trace.json": {
+      "size_bytes": 453,
+      "sha256": "48d051d43284963166eadbb10d6eaa79cc0993eff7e8a9bbcf2d9342443851cb"
+    },
+    "outputs/s2_trace.json": {
+      "size_bytes": 557,
+      "sha256": "3a199df2754898f9e4ab7cbdb04199d841210a7aa45d42a40ef2213a1ac94c45"
+    },
+    "outputs/test_ae_default.json": {
+      "size_bytes": 1173,
+      "sha256": "67659d89202168466c678e62bf5dd0532770d5c3452a2a0734476d75c88e4ac1"
+    },
+    "outputs/test_ae_e1_5.json": {
+      "size_bytes": 2403,
+      "sha256": "731a99fb00cbfcebf5fc9f6df7079472d91209d06481a2b4514e748c01e27d9b"
+    },
+    "outputs/flip_cases.csv": {
+      "size_bytes": 75791,
+      "sha256": "5d832b9ed93522f1368f4969452e5c427a0bdbe657a6ca9c59fb5cb12cf85722"
+    },
+    "outputs/dataset_audit.json": {
+      "size_bytes": 124934,
+      "sha256": "8b2b7e7e150886200a85226785c31f5bd597c5e137383af2ee3a19fb45dab5bd"
+    },
+    "outputs/split_summary.json": {
+      "size_bytes": 2133,
+      "sha256": "75ae1179fd96820dd406c60d7a73b2af53ea3dc0c93fe9e696302234387625e9"
+    },
+    "outputs/figures/fig1_system_architecture.png": {
+      "size_bytes": 925361,
+      "sha256": "ed26dabef67a71cb14f08e3768ef96b6c5f5e11d6dc63cacf0da01f1e5524a04"
+    },
+    "outputs/figures/figS1_hash_collision.png": {
+      "size_bytes": 410727,
+      "sha256": "2857d3152b2ff847ee9f8001badfd87d476dcc8d97688bbeb96f8e7391319e04"
+    },
+    "outputs/figures/figS2_maxheap_siftdown.png": {
+      "size_bytes": 490498,
+      "sha256": "dc7da63ae35d8e3743b38788ab1fd3f0dbf4de470deba6ec673a93118c355706"
+    },
+    "outputs/figures/figA1_knn_heap_flowchart.png": {
+      "size_bytes": 701874,
+      "sha256": "c146490ade53eb2e1b0587ea905a9019ea656d67c829ac15f272c723b23473e3"
+    },
+    "outputs/figures/fig2_bench_comparison.png": {
+      "size_bytes": 566572,
+      "sha256": "472744cf176e9754e1ae8cda95ef8ac0d69c11f72a1b172bd5462a8fd09fdd60"
+    },
+    "outputs/figures/fig3_single_predict_demo.png": {
+      "size_bytes": 3115162,
+      "sha256": "ab76335e8c28f5f599c40bf9874d62fb21232bc39f5452e38d210f4e4932879b"
+    },
+    "outputs/figures/cm_dual_comparison.png": {
+      "size_bytes": 631905,
+      "sha256": "1b979c02500eaa80e7ce91a7663c06c26a48831a20a3cd159250661a4b955f1d"
+    },
+    "outputs/figures/err_gallery.png": {
+      "size_bytes": 5090821,
+      "sha256": "c71f64fda62c7f1badb9535b58f6e276cb42cafb1a16d4ad4471e00091ec627f"
+    },
+    "outputs/figures/figA3_code_log.png": {
+      "size_bytes": 671687,
+      "sha256": "33f32de75da94274c6350852c9b8ef0866323dd103285e9e07737220c73fe8a2"
+    }
+  }
+}

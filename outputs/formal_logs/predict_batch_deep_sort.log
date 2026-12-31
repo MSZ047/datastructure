@@ -1,0 +1,5 @@
+$ build/rose_engine predict-batch --feat artifacts/features_deep_512.bin --meta artifacts/samples_meta.csv --split test --k 7 --backend sort --lookup hash --out-pred outputs/pred_deep_sort.csv --out-cm outputs/cm_deep_sort.csv --out-err outputs/err_deep_sort.csv
+exit_code: 0
+--- stdout ---
+{"subcommand":"predict-batch","stub_mode":false,"split":"test","k":7,"backend":"sort","lookup":"hash","n_samples":491,"dim":512,"correct":449,"accuracy":0.9144602851,"out_pred":"outputs/pred_deep_sort.csv","out_cm":"outputs/cm_deep_sort.csv","out_err":"outputs/err_deep_sort.csv","ops":{"dist_calcs":844520,"comparisons":7932412,"swaps_or_moves":19105301}}
+--- stderr ---

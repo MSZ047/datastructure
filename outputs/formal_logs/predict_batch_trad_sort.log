@@ -1,0 +1,5 @@
+$ build/rose_engine predict-batch --feat artifacts/features_trad_18.bin --meta artifacts/samples_meta.csv --split test --k 7 --backend sort --lookup hash --out-pred outputs/pred_trad_sort.csv --out-cm outputs/cm_trad_sort.csv --out-err outputs/err_trad_sort.csv
+exit_code: 0
+--- stdout ---
+{"subcommand":"predict-batch","stub_mode":false,"split":"test","k":7,"backend":"sort","lookup":"hash","n_samples":491,"dim":18,"correct":424,"accuracy":0.8635437882,"out_pred":"outputs/pred_trad_sort.csv","out_cm":"outputs/cm_trad_sort.csv","out_err":"outputs/err_trad_sort.csv","ops":{"dist_calcs":844520,"comparisons":7919028,"swaps_or_moves":19105301}}
+--- stderr ---

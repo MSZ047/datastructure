@@ -1,0 +1,6 @@
+true_label,Black Spot,Downy Mildew,Dry Leaf,Healthy Leaf,Insect Hole
+Black Spot,67,0,0,0,0
+Downy Mildew,8,54,0,0,1
+Dry Leaf,0,0,143,0,0
+Healthy Leaf,0,0,2,131,0
+Insect Hole,1,0,0,30,54

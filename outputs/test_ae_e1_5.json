@@ -1,0 +1,96 @@
+{
+  "subcommand": "test-ae",
+  "stub_mode": false,
+  "e_dist": 1.5,
+  "trace": true,
+  "k3": {
+    "predicted_label": 1,
+    "predicted_name": "Downy Mildew",
+    "k_used": 3,
+    "neighbors": [
+      {
+        "sample_id": "C",
+        "label_id": 3,
+        "dist": 1
+      },
+      {
+        "sample_id": "D",
+        "label_id": 1,
+        "dist": 1
+      },
+      {
+        "sample_id": "E",
+        "label_id": 0,
+        "dist": 1.5
+      }
+    ],
+    "votes": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "dist_sums": [
+      1.5,
+      1,
+      0,
+      1,
+      0
+    ],
+    "ops": {
+      "dist_calcs": 5,
+      "comparisons": 9,
+      "swaps_or_moves": 12,
+      "extra_bytes": 120
+    }
+  },
+  "k1": {
+    "predicted_label": 3,
+    "predicted_name": "Healthy Leaf",
+    "k_used": 1,
+    "neighbors": [
+      {
+        "sample_id": "C",
+        "label_id": 3,
+        "dist": 1
+      }
+    ],
+    "votes": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "dist_sums": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "ops": {
+      "dist_calcs": 5,
+      "comparisons": 4,
+      "swaps_or_moves": 4,
+      "extra_bytes": 40
+    }
+  },
+  "trace_steps": [
+    "[KNN] start backend=heap n_train=5 dim=2 k_requested=3 k_used=3",
+    "[KNN][heap] step=1 sample_id=A dist=4 label=0 action=insert heap=[A:4]",
+    "[KNN][heap] step=2 sample_id=B dist=2 label=1 action=insert heap=[A:4,B:2]",
+    "[KNN][heap] step=3 sample_id=C dist=1 label=3 action=insert heap=[A:4,B:2,C:1]",
+    "[HEAP] event=replace_root sample_id=D dist=1 label=1 heap=[D:1,B:2,C:1]",
+    "[HEAP] event=choose_worst_child idx=0 left=1(B:2) right=2(C:1) worst=1(B:2)",
+    "[HEAP] event=swap idx=0 with=1 sample_id=D dist=1 heap=[B:2,D:1,C:1]",
+    "[HEAP] event=stop idx=1 reason=no_children heap=[B:2,D:1,C:1]",
+    "[KNN][heap] step=4 sample_id=D dist=1 label=1 action=replace heap=[B:2,D:1,C:1]",
+    "[HEAP] event=replace_root sample_id=E dist=1.5 label=0 heap=[E:1.5,D:1,C:1]",
+    "[HEAP] event=choose_worst_child idx=0 left=1(D:1) right=2(C:1) worst=1(D:1)",
+    "[HEAP] event=stop idx=0 reason=not_better_than_worst heap=[E:1.5,D:1,C:1]",
+    "[KNN][heap] step=5 sample_id=E dist=1.5 label=0 action=replace heap=[E:1.5,D:1,C:1]",
+    "[KNN] summary backend=heap k_requested=3 k_used=3 nearest=[C:1,D:1,E:1.5] votes=[0:1,1:1,2:0,3:1,4:0] dist_sums=[0:1.5,1:1,2:0,3:1,4:0] predicted=1"
+  ]
+}

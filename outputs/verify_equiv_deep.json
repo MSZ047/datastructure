@@ -1,0 +1,17 @@
+{
+  "subcommand": "verify-equiv",
+  "stub_mode": false,
+  "k": 7,
+  "k_used": 7,
+  "n_train": 1720,
+  "n_test": 491,
+  "dim": 512,
+  "queries_checked": 491,
+  "errors": 0,
+  "k_used_mismatch": 0,
+  "prediction_mismatch": 0,
+  "neighbor_mismatch": 0,
+  "votes_mismatch": 0,
+  "dist_sums_mismatch": 0,
+  "equivalent": true
+}

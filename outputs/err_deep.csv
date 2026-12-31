@@ -1,0 +1,43 @@
+sample_id,true_label_id,pred_label_id,rel_path
+R00905,1,0,Train/Downy Mildew/Downy Mildew (230).jpg
+R00922,1,0,Train/Downy Mildew/Downy Mildew (246).jpg
+R00943,1,0,Train/Downy Mildew/Downy Mildew (38).jpg
+R00949,1,0,Train/Downy Mildew/Downy Mildew (43).jpg
+R00952,1,0,Train/Downy Mildew/Downy Mildew (46).jpg
+R00964,1,0,Train/Downy Mildew/Downy Mildew (57).jpg
+R00982,1,0,Train/Downy Mildew/Downy Mildew (73).jpg
+R00991,1,0,Train/Downy Mildew/Downy Mildew (81).jpg
+R00997,1,4,Train/Downy Mildew/Downy Mildew (87).jpg
+R01951,3,2,Train/Healthy Leaf/Healthy_Leaf (431).jpg
+R01990,3,2,Train/Healthy Leaf/Healthy_Leaf (467).jpg
+R02247,4,3,Train/Insect Hole/Insect_Hole (217).jpg
+R02251,4,3,Train/Insect Hole/Insect_Hole (220).jpg
+R02253,4,0,Train/Insect Hole/Insect_Hole (222).jpg
+R02255,4,3,Train/Insect Hole/Insect_Hole (224).jpg
+R02259,4,3,Train/Insect Hole/Insect_Hole (228).jpg
+R02265,4,3,Train/Insect Hole/Insect_Hole (233).jpg
+R02267,4,3,Train/Insect Hole/Insect_Hole (235).jpg
+R02275,4,3,Train/Insect Hole/Insect_Hole (242).jpg
+R02277,4,3,Train/Insect Hole/Insect_Hole (244).jpg
+R02279,4,3,Train/Insect Hole/Insect_Hole (246).jpg
+R02281,4,3,Train/Insect Hole/Insect_Hole (248).jpg
+R02291,4,3,Train/Insect Hole/Insect_Hole (257).jpg
+R02295,4,3,Train/Insect Hole/Insect_Hole (260).jpg
+R02297,4,3,Train/Insect Hole/Insect_Hole (262).jpg
+R02301,4,3,Train/Insect Hole/Insect_Hole (266).jpg
+R02313,4,3,Train/Insect Hole/Insect_Hole (277).jpg
+R02317,4,3,Train/Insect Hole/Insect_Hole (280).jpg
+R02319,4,3,Train/Insect Hole/Insect_Hole (282).jpg
+R02323,4,3,Train/Insect Hole/Insect_Hole (286).jpg
+R02327,4,3,Train/Insect Hole/Insect_Hole (29).jpg
+R02333,4,3,Train/Insect Hole/Insect_Hole (295).jpg
+R02336,4,3,Train/Insect Hole/Insect_Hole (298).jpg
+R02342,4,3,Train/Insect Hole/Insect_Hole (302).jpg
+R02348,4,3,Train/Insect Hole/Insect_Hole (308).jpg
+R02369,4,3,Train/Insect Hole/Insect_Hole (327).jpg
+R02375,4,3,Train/Insect Hole/Insect_Hole (332).jpg
+R02390,4,3,Train/Insect Hole/Insect_Hole (38).jpg
+R02393,4,3,Train/Insect Hole/Insect_Hole (40).jpg
+R02411,4,3,Train/Insect Hole/Insect_Hole (57).jpg
+R02426,4,3,Train/Insect Hole/Insect_Hole (70).jpg
+R02453,4,3,Train/Insect Hole/Insect_Hole (95).jpg

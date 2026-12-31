@@ -3,3 +3,4 @@ pillow
 matplotlib
 pytest
 python-docx
+python-pptx

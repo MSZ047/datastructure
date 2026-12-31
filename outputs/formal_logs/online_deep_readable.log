@@ -1,0 +1,34 @@
+$ /home/mparker/Documents/PracticeWeek/.venv/bin/python src_py/query_deep.py --image '/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (203).jpg' --norm artifacts/deep_512_norm.json --feat artifacts/features_deep_512.bin --meta artifacts/samples_meta.csv --engine build/rose_engine --k 7 --backend heap --lookup hash --sample-id R00607 --print-report
+exit_code: 0
+--- stdout ---
+==========================================================================
+  玫瑰叶病害单图预测报告 (Rose Leaf Disease Single-Image Prediction)
+==========================================================================
+输入来源 (仅展示): R00607 | /home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (203).jpg
+预测类别        : 黑斑病 (Black Spot, label_id=0)
+推理参数        : K=7 | KNN后端=heap | 索引方式=hash
+--------------------------------------------------------------------------
+Top-K 最近邻详情:
+Rank | Sample ID  |   Row | 类别 (中/英)                 |         欧氏距离
+--------------------------------------------------------------------------
+   1 | R00616     |   616 | 黑斑病 (Black Spot)       |    16.023758
+   2 | R00042     |    42 | 黑斑病 (Black Spot)       |    16.983102
+   3 | R00841     |   841 | 霜霉病 (Downy Mildew)     |    17.999167
+   4 | R00051     |    51 | 黑斑病 (Black Spot)       |    19.055679
+   5 | R00667     |   667 | 黑斑病 (Black Spot)       |    19.260676
+   6 | R00890     |   890 | 霜霉病 (Downy Mildew)     |    19.433102
+   7 | R00576     |   576 | 黑斑病 (Black Spot)       |    19.895368
+--------------------------------------------------------------------------
+各类别投票与距离和 (Tie-Break: 票数多优先 -> 距离和最小 -> label_id 最小):
+ID | 类别 (中/英)                 |     票数 |            距离和
+--------------------------------------------------------------------------
+ 0 | 黑斑病 (Black Spot)       |      5 |      91.218583
+ 1 | 霜霉病 (Downy Mildew)     |      2 |      37.432269
+ 2 | 干叶 (Dry Leaf)          |      0 |       0.000000
+ 3 | 健康叶 (Healthy Leaf)     |      0 |       0.000000
+ 4 | 虫孔 (Insect Hole)       |      0 |       0.000000
+--------------------------------------------------------------------------
+C11 算法操作计数 (OpsCounter):
+  dist_calcs=1720 | comparisons=1875 | swaps_or_moves=121 | extra_bytes=280 B
+==========================================================================
+--- stderr ---

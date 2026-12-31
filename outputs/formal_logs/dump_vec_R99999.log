@@ -1,0 +1,6 @@
+$ build/rose_engine dump-vec --feat artifacts/features_deep_512.bin --meta artifacts/samples_meta.csv --sample-id R99999 --lookup hash
+exit_code: 0
+--- stdout ---
+{"subcommand":"dump-vec","stub_mode":false,"found":false,"sample_id":"R99999","lookup":"hash","comparisons":1,"ops":{"comparisons":1}}
+--- stderr ---
+dump-vec: sample_id 'R99999' 在哈希索引中不存在（查找比较 1 次）

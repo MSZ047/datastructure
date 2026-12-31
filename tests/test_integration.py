@@ -372,6 +372,22 @@ class TestRoseEngineCLI(unittest.TestCase):
         self.assertTrue(out_path.is_file(), "non-ASCII --out path must still write the CSV")
         self.assertEqual(payload.get("out_csv"), str(out_path))
 
+    def test_select_k_default_candidates_match_formal_adoption_set(self) -> None:
+        """Default --ks must be the formal adoption candidates 3,5,7,9 (K=1 reference only)."""
+        p = run_cmd(
+            [
+                self.engine,
+                "select-k",
+                "--feat",
+                self.fx["feat_bin"],
+                "--meta",
+                self.fx["meta_csv"],
+            ]
+        )
+        self.assertEqual(p.returncode, 0, f"select-k default candidates failed: {p.stderr}")
+        parsed = json.loads(p.stdout)
+        self.assertEqual([s["k_requested"] for s in parsed["scores"]], [3, 5, 7, 9])
+
     def test_remaining_subcommands_select_k_predict_batch_bench_dump_vec_graph_analyze(self) -> None:
         # select-k
         p_sk = run_cmd(

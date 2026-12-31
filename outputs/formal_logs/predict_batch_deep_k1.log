@@ -1,0 +1,5 @@
+$ build/rose_engine predict-batch --feat artifacts/features_deep_512.bin --meta artifacts/samples_meta.csv --split test --k 1 --backend heap --lookup hash --out-pred /tmp/rose_kflip_djpub7mh/pred.csv --out-cm /tmp/rose_kflip_djpub7mh/cm.csv --out-err /tmp/rose_kflip_djpub7mh/err.csv
+exit_code: 0
+--- stdout ---
+{"subcommand":"predict-batch","stub_mode":false,"split":"test","k":1,"backend":"heap","lookup":"hash","n_samples":491,"dim":512,"correct":448,"accuracy":0.9124236253,"out_pred":"/tmp/rose_kflip_djpub7mh/pred.csv","out_cm":"/tmp/rose_kflip_djpub7mh/cm.csv","out_err":"/tmp/rose_kflip_djpub7mh/err.csv","ops":{"dist_calcs":844520,"comparisons":844029,"swaps_or_moves":5354}}
+--- stderr ---

@@ -1,0 +1,24 @@
+{
+  "member": "HJC",
+  "confirmed": false,
+  "p1_rows": [
+    ["12-28", "三版本数据清点与排雷：Original 2,458（335/316/712/668/427）；Precessed 2,445 少 13 张；Augmented 12,991 明确排除；发现 Test 目录黑斑病拼写为 Black Sport（67 张）必须按英文名映射兼容；复核 dHash 阈值 2→1 不误删", "data/inventory.json（Line A）、results/dhash_pairs.txt；outputs/dataset_audit.json", "dHash 口径后来由 YB 的 NCC≥0.96 聚类统一取代"],
+    ["12-29", "迁入团队仓库并对齐统一划分：个人分支 feat/hjc-base-qa（1caf78e）→ 合入团队主线（caf570b）；合 PR #2 后重生成台账（当时 1720/245/493）", "outputs/ledger_2_1.md、outputs/ledger_2_1.csv；commit 1caf78e、caf570b", "该清单在 PR #5 更新为 NCC 口径 1720/247/491，已按新清单重算"],
+    ["12-29", "C11 基础模块整改并接入统一引擎：label_map 复用 common.h 的 NUM_CLASSES；confusion_matrix 明细上限 1024；修复 cm_add_sample 原子失败，自测项 40→48；main.c 增加 test-ds 与 cm-from-csv", "src_c/label_map.c、src_c/confusion_matrix.c、src_c/test_cm.c、src_c/cm_from_csv.c；commit 1298869", "问题与修复详见 P2"],
+    ["12-29", "跟进最新 main 清单（PR #5 NCC 划分 + PR #6 18 维传统特征）：核对 2,458 行、1,720/247/491、测试逐类 67/63/143/133/85 闭合；重跑个人管线并写 HJC_P2_reflection.md", "outputs/ledger_2_1.md、docs/process_logs/HJC_P1_log.md、HJC_P2_reflection.md", "个人 58 维预研口径与团队统一口径分开，不作为最终数字"],
+    ["12-31", "团队正式 output 后的复核：统一引擎 test-ds（48 项）与 cm-from-csv 在现场的筛选 0→2 输出；报告 6.3 误分原因文字需本人看图确认", "outputs/cm_deep.csv、outputs/err_deep.csv、outputs/figures/err_gallery.png；本文待人本人确认后再改为 confirmed:true", "本文件待人本人看图复审后再改为 confirmed:true"]
+  ],
+  "p2_title": "cm_add_sample 先累加后校验导致失败时矩阵被“加脏”——改为先校验、后提交的原子失败",
+  "p2_initial_text": "早期 cm_add_sample 先调用 cm_add 把 cm[true][pred] 与 total 加 1，再检查 sample_id 是否为 NULL、明细表是否已满 MAX_SAMPLES。正常输入下 5 张假样本对拍与越界类别检查都能通过；但两条失败路径（sample_id == NULL；已登记 1024 条后登记第 1025 条）返回 -1 时，矩阵和 total 已经被多记了一张，total 与 sample_count 不再一致，准确率会静默被污染。",
+  "p2_revised_text": "把全部前置检查移到任何写操作之前：m/sample_id/sample_count 上限/类别范围全部通过后才调用 cm_add 并登记明细，否则直接返回 -1 且状态不变。同时修正 cm_save_misclassified_csv 的注释与实现一致（返回写出的误分张数，打开失败 -1），label_map.h 改为包含 common.h 复用 NUM_CLASSES。test_cm.c 增加空编号、越界类别、明细表刚好填满/再登记第 1025 条等失败路径的“状态不变”断言，自测项 40 → 48。",
+  "p2_image": null,
+  "p2_image_caption": "",
+  "p2_verify": {
+    "复现条件": "./build/rose_engine test-ds（test_cm.c 48 项）；cm_add_sample(&m, NULL, 0, 2) 与 (..., 0, 5) 返回 -1；连续登记 1024 条后第 1025 条返回 -1",
+    "判断依据": "旧实现失败返回 -1 但 total 与 cm 矩阵已改变（先 cm_add 后检查）；改为先检查后调用 cm_add 后，失败调用前后 total、sample_count 与 5×5 矩阵逐格相等",
+    "修改或验证": "修改 src_c/confusion_matrix.c 的 cm_add_sample 顺序；补 test_cm.c 断言；同步修正 confusion_matrix.h/cm_save_misclassified_csv 注释；接入 CMake 的 rose_engine 目标与 CI 的 test-ds 步骤；本文件待人本人确认后再改为 confirmed:true",
+    "复测结论": "rose_engine test-ds 48/48 通过（Release 与 ASan+UBSan）；cm_from_csv 现场筛选 0→2 返回 0；正式 cm_deep.csv 行和 67/63/143/133/85 与 samples_meta.csv 测试集逐类一致"
+  },
+  "qa_prep": "问题1：混淆矩阵行和列是什么？准确率怎么算？ → 行=真实类别，列=预测类别，cm[r][c] 是真实 r 被判成 c 的张数；准确率 = 对角线 5 个数之和 ÷ 全部 25 格之和（491）×100%。\n问题2：为什么不能按文件夹遍历顺序给类别编号？ → 不同 OS 遍历顺序不保证一致，且 Test 目录黑斑病误拼 Black Sport；必须按英文类名映射 label_from_en，兼容 black sport，未识别返回 -1，绝不猜默认类别。\n问题3：现场只打印黑斑病被误判成干叶（true=0, pred=2）的样本？ → 直接跑 ./build/rose_engine cm-from-csv outputs/pred_deep.csv build/hjc_filter_cm.csv build/hjc_filter_mis.csv 0 2；若老师要求改代码，改 src_c/cm_from_csv.c 里默认 filter_t=0, filter_p=2 后 cmake --build build -j 再跑不带最后两参的命令（不要动 test_cm.c 里带 check 断言的那行）。\n问题4：哈希表里两个不同键算到同一个桶怎么办？ → 链地址法：同一桶下标后挂单链，冲突的新节点头插到链首；查找先算桶再沿链 strcmp，找不到走到 NULL 返回 -1，不会覆盖旧节点丢数据；重复插入同 key 只更新 row_idx。",
+  "summary": "我负责基础 C 模块（label_map、confusion_matrix、cm_from_csv）、样本台账与误分看图分析。最难忘的是 cm_add_sample 的原子失败修复：返回 -1 却已把矩阵加脏，这类缺陷正常对拍很难暴露，必须为失败路径专门写“状态不变”断言；此后我在测试里坚持每个边界都同时断言返回值与副作用。"
+}

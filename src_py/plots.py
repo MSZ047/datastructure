@@ -1693,7 +1693,7 @@ def plot_figA1_knn_heap_flowchart(out_path: str | Path) -> Path:
         19.6,
         11.6,
         "确定性比较规则",
-        "1) 若 |d1 - d2| > 1e-12：\n   d1 < d2 更优\n2) 若等距 (<= 1e-12)：\n   sample_id 字典序更小更优",
+        "1) 比距离 dist：小者更优\n   （精确 double 比较）\n2) dist 相等时：\n   sample_id 字典序小者更优",
         facecolor=PALETTE["white"],
         edgecolor=PALETTE["subtle"],
         title_color=PALETTE["navy"],
