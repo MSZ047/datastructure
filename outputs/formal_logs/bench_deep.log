@@ -1,0 +1,16 @@
+$ build/rose_engine bench --feat artifacts/features_deep_512.bin --meta artifacts/samples_meta.csv --k 7 --trials 3 --out outputs/bench.json
+exit_code: 0
+--- stdout ---
+[bench] KNN 等价性预核验通过: 491/491 查询预测类别 100% 一致。
+[bench] 索引等价性预核验通过: 2458/2458 个 sample_id 查回 row_idx 100% 一致。
+
+| 实验 | 方法 | 预处理/建索引(ms) | 3次原始耗时(ms) | 中位数(ms) | 距离计算 | 比较次数 | 移动/交换 | 额外空间(bytes) |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| KNN主实验 | full_sort_merge_lwf | 0.000 | 340.795 / 351.722 / 360.446 | 351.722 | 844520 | 7932412 | 19105301 | 137600 |
+| KNN主实验 | max_heap_lwf | 0.000 | 270.164 / 271.671 / 268.645 | 270.164 | 844520 | 943818 | 76262 | 280 |
+| 索引辅实验 | 顺序扫描 sl_find_linear | 0.000 | 8.968 / 8.965 / 8.935 | 8.965 | 0 | 3022111 | 0 | 0 |
+| 索引辅实验 | 哈希查找 ht_find | 0.101 | 0.091 / 0.079 / 0.076 | 0.079 | 0 | 4055 | 0 | 138312 |
+
+[bench] JSON 已生成: outputs/bench.json (mock_knn=false)
+{"subcommand":"bench","stub_mode":false,"k":7,"trials":3,"n_train":1720,"n_test":491,"dim":512,"out_json":"outputs/bench.json","median_sort_ms":351.721690,"median_heap_ms":270.163552,"median_scan_ms":8.964787,"median_hash_ms":0.079488,"mock_knn":false}
+--- stderr ---

@@ -1,0 +1,5 @@
+$ build/rose_engine dump-vec --feat artifacts/features_deep_512.bin --meta artifacts/samples_meta.csv --sample-id R00607 --lookup scan --head 8
+exit_code: 0
+--- stdout ---
+{"subcommand":"dump-vec","stub_mode":false,"found":true,"sample_id":"R00607","row_idx":607,"label_id":0,"label_en":"Black Spot","split":"test","lookup":"scan","head":8,"dim":512,"comparisons":608,"values":[2.07884979, -0.853862226, 0.659804881, 0.10548386, 0.0116663156, 0.682960331, -0.181746736, 0.35555613],"ops":{"comparisons":608}}
+--- stderr ---

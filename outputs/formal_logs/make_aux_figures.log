@@ -1,0 +1,6 @@
+$ /home/mparker/Documents/PracticeWeek/.venv/bin/python src_py/make_aux_figures.py --outputs-dir outputs --dataset-root '/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset'
+exit_code: 0
+--- stdout ---
+[OK] Generated outputs/figures/err_gallery.png (8 samples; deep_err=42, trad_err=67)
+[OK] Generated outputs/figures/figA3_code_log.png (code_lines=21, trace_lines=14)
+--- stderr ---

@@ -1,0 +1,133 @@
+{
+  "samples": {
+    "R00042": {
+      "hash": {
+        "subcommand": "dump-vec",
+        "stub_mode": false,
+        "found": true,
+        "sample_id": "R00042",
+        "row_idx": 42,
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "split": "train",
+        "lookup": "hash",
+        "head": 8,
+        "dim": 512,
+        "comparisons": 1,
+        "values": [
+          -0.0851333216,
+          0.0494761467,
+          0.696954608,
+          -0.670166433,
+          0.0234914143,
+          0.610675871,
+          1.07609689,
+          0.978122115
+        ],
+        "ops": {
+          "comparisons": 1
+        }
+      },
+      "scan": {
+        "subcommand": "dump-vec",
+        "stub_mode": false,
+        "found": true,
+        "sample_id": "R00042",
+        "row_idx": 42,
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "split": "train",
+        "lookup": "scan",
+        "head": 8,
+        "dim": 512,
+        "comparisons": 43,
+        "values": [
+          -0.0851333216,
+          0.0494761467,
+          0.696954608,
+          -0.670166433,
+          0.0234914143,
+          0.610675871,
+          1.07609689,
+          0.978122115
+        ],
+        "ops": {
+          "comparisons": 43
+        }
+      },
+      "values_equal": true,
+      "row_idx": 42
+    },
+    "R00607": {
+      "hash": {
+        "subcommand": "dump-vec",
+        "stub_mode": false,
+        "found": true,
+        "sample_id": "R00607",
+        "row_idx": 607,
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "split": "test",
+        "lookup": "hash",
+        "head": 8,
+        "dim": 512,
+        "comparisons": 2,
+        "values": [
+          2.07884979,
+          -0.853862226,
+          0.659804881,
+          0.10548386,
+          0.0116663156,
+          0.682960331,
+          -0.181746736,
+          0.35555613
+        ],
+        "ops": {
+          "comparisons": 2
+        }
+      },
+      "scan": {
+        "subcommand": "dump-vec",
+        "stub_mode": false,
+        "found": true,
+        "sample_id": "R00607",
+        "row_idx": 607,
+        "label_id": 0,
+        "label_en": "Black Spot",
+        "split": "test",
+        "lookup": "scan",
+        "head": 8,
+        "dim": 512,
+        "comparisons": 608,
+        "values": [
+          2.07884979,
+          -0.853862226,
+          0.659804881,
+          0.10548386,
+          0.0116663156,
+          0.682960331,
+          -0.181746736,
+          0.35555613
+        ],
+        "ops": {
+          "comparisons": 608
+        }
+      },
+      "values_equal": true,
+      "row_idx": 607
+    }
+  },
+  "missing": {
+    "R99999": {
+      "subcommand": "dump-vec",
+      "stub_mode": false,
+      "found": false,
+      "sample_id": "R99999",
+      "lookup": "hash",
+      "comparisons": 1,
+      "ops": {
+        "comparisons": 1
+      }
+    }
+  }
+}

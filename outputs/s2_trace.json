@@ -1,0 +1,10 @@
+{
+  "k": 3,
+  "incoming": {"sample_id": "D", "label_id": 1, "dist": 1.000000},
+  "evicted": {"sample_id": "A", "label_id": 0, "dist": 4.000000},
+  "before_heap": [{"sample_id": "A", "label_id": 0, "dist": 4.000000}, {"sample_id": "B", "label_id": 1, "dist": 2.000000}, {"sample_id": "C", "label_id": 3, "dist": 1.000000}],
+  "after_heap": [{"sample_id": "B", "label_id": 1, "dist": 2.000000}, {"sample_id": "D", "label_id": 1, "dist": 1.000000}, {"sample_id": "C", "label_id": 3, "dist": 1.000000}],
+  "comparisons": 3,
+  "swaps": 2,
+  "stub_mode": false
+}

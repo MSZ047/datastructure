@@ -1,11 +1,22 @@
 {
   "seed": 42,
-  "split_ratio": [0.7, 0.1, 0.2],
+  "split_ratio": [
+    0.7,
+    0.1,
+    0.2
+  ],
   "split_manifest": "artifacts/split_manifest.csv",
   "near_dup_method": "ncc_64x64_gray",
   "near_dup_ncc_threshold": 0.96,
-  "k_candidates": [3, 5, 7, 9],
-  "k_reference_only": [1],
+  "k_candidates": [
+    3,
+    5,
+    7,
+    9
+  ],
+  "k_reference_only": [
+    1
+  ],
   "selection_rule": "max_val_accuracy_then_larger_k (adopted jointly on val only; K=1 reported as degenerate baseline reference only)",
   "frozen_k": 7,
   "classifier_method": "heap",
@@ -19,10 +30,41 @@
     "trad_dim": 18
   },
   "classes": {
-    "0": { "en": "Black Spot",   "cn": "黑斑病", "aliases": ["black spot", "black sport"] },
-    "1": { "en": "Downy Mildew", "cn": "霜霉病", "aliases": ["downy mildew"] },
-    "2": { "en": "Dry Leaf",     "cn": "干叶",   "aliases": ["dry leaf"] },
-    "3": { "en": "Healthy Leaf", "cn": "健康叶", "aliases": ["healthy leaf"] },
-    "4": { "en": "Insect Hole",  "cn": "虫孔",   "aliases": ["insect hole"] }
+    "0": {
+      "en": "Black Spot",
+      "cn": "黑斑病",
+      "aliases": [
+        "black spot",
+        "black sport"
+      ]
+    },
+    "1": {
+      "en": "Downy Mildew",
+      "cn": "霜霉病",
+      "aliases": [
+        "downy mildew"
+      ]
+    },
+    "2": {
+      "en": "Dry Leaf",
+      "cn": "干叶",
+      "aliases": [
+        "dry leaf"
+      ]
+    },
+    "3": {
+      "en": "Healthy Leaf",
+      "cn": "健康叶",
+      "aliases": [
+        "healthy leaf"
+      ]
+    },
+    "4": {
+      "en": "Insect Hole",
+      "cn": "虫孔",
+      "aliases": [
+        "insect hole"
+      ]
+    }
   }
 }

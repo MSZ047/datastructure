@@ -1,0 +1,5 @@
+$ /home/mparker/Documents/PracticeWeek/.venv/bin/python src_py/assemble_report.py --audit-data --meta artifacts/samples_meta.csv --outputs-dir outputs
+exit_code: 0
+--- stdout ---
+[AUDIT PASS] Data reconciled in outputs: trad_acc=86.35%, deep_acc=91.45%, n_test=491
+--- stderr ---

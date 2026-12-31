@@ -1,0 +1,5 @@
+$ build/rose_engine select-k --feat artifacts/features_trad_18.bin --meta artifacts/samples_meta.csv --ks 3,5,7,9 --out outputs/select_k_trad.csv
+exit_code: 0
+--- stdout ---
+{"subcommand":"select-k","stub_mode":false,"backend":"heap","n_train":1720,"n_val":247,"dim":18,"scores":[{"k_requested":3,"k_used":3,"correct":209,"total":247,"accuracy":0.84615384615384615},{"k_requested":5,"k_used":5,"correct":208,"total":247,"accuracy":0.84210526315789469},{"k_requested":7,"k_used":7,"correct":210,"total":247,"accuracy":0.8502024291497976},{"k_requested":9,"k_used":9,"correct":207,"total":247,"accuracy":0.83805668016194335}],"best_k":7,"out_csv":"outputs/select_k_trad.csv"}
+--- stderr ---

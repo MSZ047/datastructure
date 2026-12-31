@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "generator": "src_c/benchmark.c",
+    "knn_backend": "custom_adapter",
+    "mock_knn": false,
+    "clock": "timer_now_ms (monotonic)",
+    "trials": 3,
+    "aggregation": "median_of_3",
+    "ops_scope": "one full batch pass (all queries); values from the median trial",
+    "space_scope": "algorithm/index auxiliary working memory; excludes shared feature matrix and caller batch result buffers"
+  },
+  "k": 7,
+  "trials": 3,
+  "n_train": 1720,
+  "n_test": 491,
+  "dim": 512,
+  "knn": {
+    "sort": {"median_ms": 351.721690, "trials_ms": [340.795349, 351.721690, 360.446025], "comparisons": 7932412, "dist_calcs": 844520, "extra_bytes": 137600},
+    "heap": {"median_ms": 270.163552, "trials_ms": [270.163552, 271.671218, 268.645248], "comparisons": 943818, "dist_calcs": 844520, "extra_bytes": 280}
+  },
+  "lookup": {
+    "scan": {"median_ms": 8.964787, "trials_ms": [8.967803, 8.964787, 8.934721], "comparisons": 3022111, "extra_bytes": 0, "build_ms": 0.000000},
+    "hash": {"median_ms": 0.079488, "trials_ms": [0.090855, 0.079488, 0.075699], "comparisons": 4055, "extra_bytes": 138312, "build_ms": 0.101332}
+  },
+  "knn_main": {
+    "n_train": 1720,
+    "n_queries": 491,
+    "dim": 512,
+    "k": 7,
+    "k_effective": 7,
+    "equivalence_verified": true,
+    "equivalence_checked_queries": 491,
+    "speedup_full_sort_over_heap": 1.301884,
+    "methods": {
+      "full_sort_merge":
+      {
+        "prep_ms": 0.000000,
+        "query_trials_ms": [340.795349, 351.721690, 360.446025],
+        "query_median_ms": 351.721690,
+        "extra_bytes": 137600,
+        "extra_space_formula": "2 * n_train * sizeof(NeighborItem)",
+        "ops": {
+          "dist_calcs": 844520,
+          "comparisons": 7932412,
+          "swaps_or_moves": 19105301,
+          "extra_bytes": 137600
+        }
+      },
+      "max_heap":
+      {
+        "prep_ms": 0.000000,
+        "query_trials_ms": [270.163552, 271.671218, 268.645248],
+        "query_median_ms": 270.163552,
+        "extra_bytes": 280,
+        "extra_space_formula": "k_used * sizeof(NeighborItem)",
+        "ops": {
+          "dist_calcs": 844520,
+          "comparisons": 943818,
+          "swaps_or_moves": 76262,
+          "extra_bytes": 280
+        }
+      }
+    }
+  },
+  "index_aux": {
+    "n_samples": 2458,
+    "n_queries": 2458,
+    "bucket_count": 4999,
+    "hash_load_factor": 0.491698,
+    "equivalence_verified": true,
+    "equivalence_checked_keys": 2458,
+    "seq_list_note": "SeqList supplied pre-built by caller; linear query extra_bytes=0",
+    "speedup_linear_over_hash": 112.781640,
+    "methods": {
+      "linear_scan":
+      {
+        "prep_ms": 0.000000,
+        "query_trials_ms": [8.967803, 8.964787, 8.934721],
+        "query_median_ms": 8.964787,
+        "extra_bytes": 0,
+        "extra_space_formula": "0 (SeqList itself is the baseline container)",
+        "ops": {
+          "dist_calcs": 0,
+          "comparisons": 3022111,
+          "swaps_or_moves": 0,
+          "extra_bytes": 0
+        }
+      },
+      "hash_table":
+      {
+        "prep_ms": 0.101332,
+        "ht_build_ms": 0.101332,
+        "query_trials_ms": [0.090855, 0.079488, 0.075699],
+        "query_median_ms": 0.079488,
+        "extra_bytes": 138312,
+        "extra_space_formula": "bucket_count * sizeof(HashNode*) + size * sizeof(HashNode)",
+        "ops": {
+          "dist_calcs": 0,
+          "comparisons": 4055,
+          "swaps_or_moves": 0,
+          "extra_bytes": 138312
+        }
+      }
+    }
+  }
+}

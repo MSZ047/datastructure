@@ -1,0 +1,492 @@
+sample_id,category,true_label_id,true_label_en,true_label_zh,trad_pred_id,trad_pred_zh,deep_pred_id,deep_pred_zh,trad_top1_id,trad_top1_dist,deep_top1_id,deep_top1_dist,rel_path
+R00607,trad_wrong_deep_right,0,Black Spot,黑斑病,1,霜霉病,0,黑斑病,R00856,0.95147654272077398,R00616,16.023758063585802,Train/Black Spot/Black_Sport (203).jpg
+R00669,trad_wrong_deep_right,0,Black Spot,黑斑病,1,霜霉病,0,黑斑病,R00734,1.597781782696537,R00658,21.51435302916218,Train/Black Spot/Black_Sport (26).jpg
+R00685,trad_wrong_deep_right,0,Black Spot,黑斑病,1,霜霉病,0,黑斑病,R00505,0.69528614247219833,R00636,15.806247217750606,Train/Black Spot/Black_Sport (32).jpg
+R00691,trad_wrong_deep_right,0,Black Spot,黑斑病,1,霜霉病,0,黑斑病,R00085,0.62806063559305447,R00692,17.419949745506212,Train/Black Spot/Black_Sport (38).jpg
+R00709,trad_wrong_deep_right,0,Black Spot,黑斑病,1,霜霉病,0,黑斑病,R00116,0.86110176262080185,R00569,15.472515744308854,Train/Black Spot/Black_Sport (54).jpg
+R00724,trad_wrong_deep_right,0,Black Spot,黑斑病,3,健康叶,0,黑斑病,R01662,0.53529918586187841,R00516,17.782304801763409,Train/Black Spot/Black_Sport (68).jpg
+R00733,trad_wrong_deep_right,0,Black Spot,黑斑病,1,霜霉病,0,黑斑病,R00959,1.6985263344321773,R00004,20.837350089906877,Train/Black Spot/Black_Sport (76).jpg
+R00887,trad_wrong_deep_right,1,Downy Mildew,霜霉病,0,黑斑病,1,霜霉病,R00562,0.99801649122229208,R00809,18.580770397201075,Train/Downy Mildew/Downy Mildew (214).jpg
+R00891,trad_wrong_deep_right,1,Downy Mildew,霜霉病,0,黑斑病,1,霜霉病,R00673,1.4058398657521838,R00809,19.879322745582819,Train/Downy Mildew/Downy Mildew (218).jpg
+R00903,trad_wrong_deep_right,1,Downy Mildew,霜霉病,2,干叶,1,霜霉病,R00902,1.1825248156075039,R00765,23.313450378326618,Train/Downy Mildew/Downy Mildew (229).jpg
+R00934,trad_wrong_deep_right,1,Downy Mildew,霜霉病,0,黑斑病,1,霜霉病,R00950,0.80507758947971897,R00962,24.463626940299772,Train/Downy Mildew/Downy Mildew (3).jpg
+R00937,trad_wrong_deep_right,1,Downy Mildew,霜霉病,2,干叶,1,霜霉病,R01296,1.5947166794642453,R00088,21.13669386208996,Train/Downy Mildew/Downy Mildew (32).jpg
+R00979,trad_wrong_deep_right,1,Downy Mildew,霜霉病,0,黑斑病,1,霜霉病,R00740,1.0968895356941775,R00980,22.100984458930519,Train/Downy Mildew/Downy Mildew (70).jpg
+R00985,trad_wrong_deep_right,1,Downy Mildew,霜霉病,2,干叶,1,霜霉病,R01506,1.267689586877897,R00986,24.030367007594116,Train/Downy Mildew/Downy Mildew (76).jpg
+R01481,trad_wrong_deep_right,2,Dry Leaf,干叶,1,霜霉病,2,干叶,R00081,1.6014502783685201,R01062,21.325295663490763,Train/Dry Leaf/Dry_Leaf (522).jpg
+R01502,trad_wrong_deep_right,2,Dry Leaf,干叶,1,霜霉病,2,干叶,R00124,1.3710591381776176,R01419,26.029373447015718,Train/Dry Leaf/Dry_Leaf (541).jpg
+R01508,trad_wrong_deep_right,2,Dry Leaf,干叶,1,霜霉病,2,干叶,R00119,1.003324902060611,R01117,23.296140035959372,Train/Dry Leaf/Dry_Leaf (547).jpg
+R01514,trad_wrong_deep_right,2,Dry Leaf,干叶,1,霜霉病,2,干叶,R01524,1.7829826908297748,R01380,22.922623508305787,Train/Dry Leaf/Dry_Leaf (552).jpg
+R01844,trad_wrong_deep_right,3,Healthy Leaf,健康叶,4,虫孔,3,健康叶,R02331,1.6182129298175754,R01823,23.055195252202108,Train/Healthy Leaf/Healthy_Leaf (335).jpg
+R01846,trad_wrong_deep_right,3,Healthy Leaf,健康叶,4,虫孔,3,健康叶,R01873,0.94629355213403088,R01851,23.022790504395651,Train/Healthy Leaf/Healthy_Leaf (337).jpg
+R01848,trad_wrong_deep_right,3,Healthy Leaf,健康叶,4,虫孔,3,健康叶,R02296,0.68403918901849226,R01847,17.914140489271578,Train/Healthy Leaf/Healthy_Leaf (339).jpg
+R02005,trad_wrong_deep_right,3,Healthy Leaf,健康叶,2,干叶,3,健康叶,R02046,1.4641295589830796,R02046,24.155148901230117,Train/Healthy Leaf/Healthy_Leaf (480).jpg
+R02014,trad_wrong_deep_right,3,Healthy Leaf,健康叶,2,干叶,3,健康叶,R01011,2.2628333207716014,R02012,23.273583765431052,Train/Healthy Leaf/Healthy_Leaf (489).jpg
+R02017,trad_wrong_deep_right,3,Healthy Leaf,健康叶,0,黑斑病,3,健康叶,R00920,1.5442183013348734,R01688,18.847405088388193,Train/Healthy Leaf/Healthy_Leaf (491).jpg
+R02045,trad_wrong_deep_right,3,Healthy Leaf,健康叶,4,虫孔,3,健康叶,R02266,2.1293102806027902,R02012,26.906823352429985,Train/Healthy Leaf/Healthy_Leaf (516).jpg
+R02048,trad_wrong_deep_right,3,Healthy Leaf,健康叶,4,虫孔,3,健康叶,R02266,2.257419808774761,R02003,31.432350322758403,Train/Healthy Leaf/Healthy_Leaf (519).jpg
+R02078,trad_wrong_deep_right,3,Healthy Leaf,健康叶,0,黑斑病,3,健康叶,R00534,0.97268338626417183,R02106,15.354434017923699,Train/Healthy Leaf/Healthy_Leaf (65).jpg
+R02093,trad_wrong_deep_right,3,Healthy Leaf,健康叶,0,黑斑病,3,健康叶,R00515,0.81877019675834795,R02103,16.064376174511207,Train/Healthy Leaf/Healthy_Leaf (79).jpg
+R02099,trad_wrong_deep_right,3,Healthy Leaf,健康叶,0,黑斑病,3,健康叶,R02106,0.94781755515597566,R02091,13.955905779019412,Train/Healthy Leaf/Healthy_Leaf (84).jpg
+R02105,trad_wrong_deep_right,3,Healthy Leaf,健康叶,4,虫孔,3,健康叶,R02164,0.3878075841922749,R00348,14.294290760403024,Train/Healthy Leaf/Healthy_Leaf (9).jpg
+R02271,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R01877,1.0990424857404684,R02274,21.635048795738154,Train/Insect Hole/Insect_Hole (239).jpg
+R02273,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R00307,2.1168764507251305,R02276,19.70783446251539,Train/Insect Hole/Insect_Hole (240).jpg
+R02285,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R01831,1.1505598435308586,R02274,20.309781232405566,Train/Insect Hole/Insect_Hole (251).jpg
+R02287,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R01871,0.56475238999652255,R02280,21.006159868100042,Train/Insect Hole/Insect_Hole (253).jpg
+R02289,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R02300,0.97485052086644797,R02288,23.064088050551995,Train/Insect Hole/Insect_Hole (255).jpg
+R02293,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R02280,1.52040078697473,R02278,26.494663809688806,Train/Insect Hole/Insect_Hole (259).jpg
+R02315,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R01811,0.78219949597999205,R02128,25.108459551128959,Train/Insect Hole/Insect_Hole (279).jpg
+R02330,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R01937,1.6180609176419414,R01881,34.318985358616814,Train/Insect Hole/Insect_Hole (292).jpg
+R02345,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R01877,1.2789780694847666,R02165,21.884125229230179,Train/Insect Hole/Insect_Hole (305).jpg
+R02351,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R02370,0.72470871895302846,R02308,23.266865934358368,Train/Insect Hole/Insect_Hole (310).jpg
+R02354,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R02355,1.1409119760046975,R02284,24.767948132272576,Train/Insect Hole/Insect_Hole (313).jpg
+R02378,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R00362,1.079589270184097,R02173,27.061781991729745,Train/Insect Hole/Insect_Hole (335).jpg
+R02381,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R02314,1.2673697718318364,R00466,22.388090884744724,Train/Insect Hole/Insect_Hole (338).jpg
+R02396,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R00367,1.0046708365446082,R00478,20.598286793957961,Train/Insect Hole/Insect_Hole (43).jpg
+R02414,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R00331,0.71207829125799416,R00456,20.322809739147239,Train/Insect Hole/Insect_Hole (6).jpg
+R02429,trad_wrong_deep_right,4,Insect Hole,虫孔,3,健康叶,4,虫孔,R00458,1.1085303550808456,R00458,26.477046177138376,Train/Insect Hole/Insect_Hole (73).jpg
+R00905,trad_right_deep_wrong,1,Downy Mildew,霜霉病,1,霜霉病,0,黑斑病,R00622,0.8740014620303187,R00616,18.162920276092724,Train/Downy Mildew/Downy Mildew (230).jpg
+R00922,trad_right_deep_wrong,1,Downy Mildew,霜霉病,1,霜霉病,0,黑斑病,R00908,0.80912460448531398,R00894,16.577353262590226,Train/Downy Mildew/Downy Mildew (246).jpg
+R00943,trad_right_deep_wrong,1,Downy Mildew,霜霉病,1,霜霉病,0,黑斑病,R00950,0.87531295231972295,R00536,20.084266434881133,Train/Downy Mildew/Downy Mildew (38).jpg
+R00952,trad_right_deep_wrong,1,Downy Mildew,霜霉病,1,霜霉病,0,黑斑病,R00983,0.73353906105978517,R00713,19.936604685421397,Train/Downy Mildew/Downy Mildew (46).jpg
+R00964,trad_right_deep_wrong,1,Downy Mildew,霜霉病,1,霜霉病,0,黑斑病,R00683,0.91885987641644595,R00053,18.831640260935611,Train/Downy Mildew/Downy Mildew (57).jpg
+R00991,trad_right_deep_wrong,1,Downy Mildew,霜霉病,1,霜霉病,0,黑斑病,R00983,1.6541894618115671,R00995,23.041505173758463,Train/Downy Mildew/Downy Mildew (81).jpg
+R00997,trad_right_deep_wrong,1,Downy Mildew,霜霉病,1,霜霉病,4,虫孔,R00947,1.6115550442192952,R01618,29.663516927749008,Train/Downy Mildew/Downy Mildew (87).jpg
+R01951,trad_right_deep_wrong,3,Healthy Leaf,健康叶,3,健康叶,2,干叶,R01895,1.0945687388515153,R01839,24.185831577058817,Train/Healthy Leaf/Healthy_Leaf (431).jpg
+R01990,trad_right_deep_wrong,3,Healthy Leaf,健康叶,3,健康叶,2,干叶,R02061,1.5891325148416677,R01839,24.991629927837803,Train/Healthy Leaf/Healthy_Leaf (467).jpg
+R02247,trad_right_deep_wrong,4,Insect Hole,虫孔,4,虫孔,3,健康叶,R02241,1.1724294129287327,R00392,22.502579173633549,Train/Insect Hole/Insect_Hole (217).jpg
+R02265,trad_right_deep_wrong,4,Insect Hole,虫孔,4,虫孔,3,健康叶,R02256,2.2703004945091458,R02264,27.565600785801525,Train/Insect Hole/Insect_Hole (233).jpg
+R02267,trad_right_deep_wrong,4,Insect Hole,虫孔,4,虫孔,3,健康叶,R02040,2.5814720253157373,R02298,29.626301836171386,Train/Insect Hole/Insect_Hole (235).jpg
+R02291,trad_right_deep_wrong,4,Insect Hole,虫孔,4,虫孔,3,健康叶,R02326,2.0469494872419229,R02276,19.880861988206803,Train/Insect Hole/Insect_Hole (257).jpg
+R02317,trad_right_deep_wrong,4,Insect Hole,虫孔,4,虫孔,3,健康叶,R02268,1.8387092902932385,R00355,18.435033573133833,Train/Insect Hole/Insect_Hole (280).jpg
+R02327,trad_right_deep_wrong,4,Insect Hole,虫孔,4,虫孔,3,健康叶,R02228,0.74170924400119098,R00334,16.942939940820324,Train/Insect Hole/Insect_Hole (29).jpg
+R02336,trad_right_deep_wrong,4,Insect Hole,虫孔,4,虫孔,3,健康叶,R01988,0.7979884659522174,R02337,21.348135935378103,Train/Insect Hole/Insect_Hole (298).jpg
+R02342,trad_right_deep_wrong,4,Insect Hole,虫孔,4,虫孔,3,健康叶,R02268,1.2410657588267866,R01751,17.605706813286051,Train/Insect Hole/Insect_Hole (302).jpg
+R02369,trad_right_deep_wrong,4,Insect Hole,虫孔,4,虫孔,3,健康叶,R02324,1.0317073687528719,R02337,19.088000652055765,Train/Insect Hole/Insect_Hole (327).jpg
+R02393,trad_right_deep_wrong,4,Insect Hole,虫孔,4,虫孔,3,健康叶,R02439,1.5097105342000752,R00339,20.703602729453735,Train/Insect Hole/Insect_Hole (40).jpg
+R02426,trad_right_deep_wrong,4,Insect Hole,虫孔,4,虫孔,3,健康叶,R02137,1.0885632525948941,R00334,19.001569068969985,Train/Insect Hole/Insect_Hole (70).jpg
+R02453,trad_right_deep_wrong,4,Insect Hole,虫孔,4,虫孔,3,健康叶,R02163,0.70414743694457449,R00276,18.57125401092258,Train/Insect Hole/Insect_Hole (95).jpg
+R00949,both_wrong,1,Downy Mildew,霜霉病,0,黑斑病,0,黑斑病,R00731,1.215989948702747,R00032,17.770011255056684,Train/Downy Mildew/Downy Mildew (43).jpg
+R00982,both_wrong,1,Downy Mildew,霜霉病,0,黑斑病,0,黑斑病,R00743,1.0481948049715197,R00075,18.317544312039693,Train/Downy Mildew/Downy Mildew (73).jpg
+R02251,both_wrong,4,Insect Hole,虫孔,1,霜霉病,3,健康叶,R02240,1.7258885373491224,R00361,22.828328385888604,Train/Insect Hole/Insect_Hole (220).jpg
+R02253,both_wrong,4,Insect Hole,虫孔,1,霜霉病,0,黑斑病,R00579,1.8042182367820303,R00545,17.475793128928856,Train/Insect Hole/Insect_Hole (222).jpg
+R02255,both_wrong,4,Insect Hole,虫孔,2,干叶,3,健康叶,R02246,1.5130953734486718,R01587,31.969561371797049,Train/Insect Hole/Insect_Hole (224).jpg
+R02259,both_wrong,4,Insect Hole,虫孔,1,霜霉病,3,健康叶,R00802,1.8427237220554022,R00328,20.245740821936305,Train/Insect Hole/Insect_Hole (228).jpg
+R02275,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R00320,0.69326218006206131,R00353,21.122855949406961,Train/Insect Hole/Insect_Hole (242).jpg
+R02277,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R02292,1.2332201038044608,R00308,19.332921889713649,Train/Insect Hole/Insect_Hole (244).jpg
+R02279,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R01823,0.94856446930587268,R00383,18.779162620737278,Train/Insect Hole/Insect_Hole (246).jpg
+R02281,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R00320,1.2151875397578091,R02282,16.903850361495223,Train/Insect Hole/Insect_Hole (248).jpg
+R02295,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R01952,1.7548424731162946,R00306,20.834611790488513,Train/Insect Hole/Insect_Hole (260).jpg
+R02297,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R01823,0.74227870074103175,R01871,19.958766446911905,Train/Insect Hole/Insect_Hole (262).jpg
+R02301,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R00306,0.91082467792835586,R00306,20.862019060341531,Train/Insect Hole/Insect_Hole (266).jpg
+R02313,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R01795,0.46082568074684205,R00380,18.513609348909071,Train/Insect Hole/Insect_Hole (277).jpg
+R02319,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R01847,1.1441274491532485,R00272,22.562220864033666,Train/Insect Hole/Insect_Hole (282).jpg
+R02323,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R00305,2.7956749823152953,R02021,25.109337080825856,Train/Insect Hole/Insect_Hole (286).jpg
+R02333,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R02027,0.89824695350281658,R01762,24.253067311240073,Train/Insect Hole/Insect_Hole (295).jpg
+R02348,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R02027,0.75244636282536159,R01911,22.041764964423205,Train/Insect Hole/Insect_Hole (308).jpg
+R02375,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R01815,0.97780387595869767,R01875,22.909688511285434,Train/Insect Hole/Insect_Hole (332).jpg
+R02390,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R02159,1.4827935159264491,R00355,20.692191056107145,Train/Insect Hole/Insect_Hole (38).jpg
+R02411,both_wrong,4,Insect Hole,虫孔,3,健康叶,3,健康叶,R00333,0.63292001155000444,R00354,19.421652305052998,Train/Insect Hole/Insect_Hole (57).jpg
+R00589,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00590,1.0508338784324986,R00624,18.929864669007273,Train/Black Spot/Black_Sport (188).jpg
+R00591,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00977,0.68483622472987882,R00045,18.595068520349571,Train/Black Spot/Black_Sport (19).jpg
+R00593,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00590,1.0634592036927031,R00582,18.046252195924939,Train/Black Spot/Black_Sport (191).jpg
+R00595,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00651,1.6297912452886578,R00571,18.386227936520971,Train/Black Spot/Black_Sport (193).jpg
+R00597,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00618,1.4111028123222975,R00598,16.576191344378412,Train/Black Spot/Black_Sport (195).jpg
+R00599,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00645,1.2457806533817743,R00645,10.799971027811033,Train/Black Spot/Black_Sport (197).jpg
+R00601,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00616,1.6188399033048175,R00576,17.084371410240959,Train/Black Spot/Black_Sport (199).jpg
+R00603,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00722,0.74455486628350864,R00500,15.848354525097109,Train/Black Spot/Black_Sport (20).jpg
+R00605,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00644,1.3301210073247476,R00612,17.24986212840497,Train/Black Spot/Black_Sport (201).jpg
+R00609,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00634,0.62812430111724338,R00608,14.794960688337557,Train/Black Spot/Black_Sport (205).jpg
+R00611,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00626,0.83685348172952745,R00616,23.606472483767629,Train/Black Spot/Black_Sport (207).jpg
+R00613,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00626,0.86544211958480621,R00618,13.175325020571771,Train/Black Spot/Black_Sport (209).jpg
+R00615,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00645,1.1517367115348927,R00677,18.128667582169957,Train/Black Spot/Black_Sport (210).jpg
+R00617,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00584,1.4393401823673047,R00575,19.997181324894203,Train/Black Spot/Black_Sport (212).jpg
+R00619,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00571,1.282607614265391,R00575,18.624067597782094,Train/Black Spot/Black_Sport (214).jpg
+R00621,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00655,0.98194708546270815,R00622,20.640164530439936,Train/Black Spot/Black_Sport (216).jpg
+R00623,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00578,0.80569904251611268,R00620,22.320163242150105,Train/Black Spot/Black_Sport (218).jpg
+R00625,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00989,0.88625591218947397,R00725,17.00550813969652,Train/Black Spot/Black_Sport (22).jpg
+R00627,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00640,0.92362193918976188,R00616,21.648781978613638,Train/Black Spot/Black_Sport (221).jpg
+R00629,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00645,1.1237589626859796,R00592,20.888425648093822,Train/Black Spot/Black_Sport (223).jpg
+R00631,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00562,1.3962657586823342,R00571,18.089680434944412,Train/Black Spot/Black_Sport (225).jpg
+R00633,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00677,0.79926092994255249,R00634,21.975559828974333,Train/Black Spot/Black_Sport (227).jpg
+R00635,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00567,0.97909607087709483,R00624,14.752037011382834,Train/Black Spot/Black_Sport (229).jpg
+R00637,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00564,1.1206400422023393,R00620,19.419566487761905,Train/Black Spot/Black_Sport (230).jpg
+R00639,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00574,1.2169730455811458,R00634,16.860511491461246,Train/Black Spot/Black_Sport (232).jpg
+R00641,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00640,1.0401998900317417,R00616,19.807464078180526,Train/Black Spot/Black_Sport (234).jpg
+R00643,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00651,1.076501372076641,R00563,19.631765802748308,Train/Black Spot/Black_Sport (236).jpg
+R00646,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00670,0.84349764819991713,R00598,15.874781248860309,Train/Black Spot/Black_Sport (239).jpg
+R00648,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00630,0.62530796551767776,R00670,18.372025037265928,Train/Black Spot/Black_Sport (240).jpg
+R00650,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00581,0.76054034338669529,R00634,16.714984736151955,Train/Black Spot/Black_Sport (242).jpg
+R00652,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00604,1.1028073530305726,R00583,17.540787572091805,Train/Black Spot/Black_Sport (244).jpg
+R00654,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00632,0.56446201543103625,R00677,15.032260142024676,Train/Black Spot/Black_Sport (246).jpg
+R00657,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00616,0.85948365658537607,R00598,15.759955867939237,Train/Black Spot/Black_Sport (249).jpg
+R00660,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00653,0.92481081971854773,R00670,19.307171986324054,Train/Black Spot/Black_Sport (251).jpg
+R00663,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00563,1.5347168965460618,R00578,23.639135509446746,Train/Black Spot/Black_Sport (254).jpg
+R00666,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00653,1.2944071782758486,R00670,17.376466844741977,Train/Black Spot/Black_Sport (257).jpg
+R00672,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00644,1.0795090266562097,R00577,17.315635759405133,Train/Black Spot/Black_Sport (262).jpg
+R00676,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00630,1.2018313224143773,R00598,18.47942699358174,Train/Black Spot/Black_Sport (266).jpg
+R00679,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00020,0.59792111253407998,R00496,18.385918703178373,Train/Black Spot/Black_Sport (27).jpg
+R00682,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00549,0.92837830288057899,R00009,17.882959408392235,Train/Black Spot/Black_Sport (3).jpg
+R00688,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00561,0.72272134451099523,R00013,19.93938884610008,Train/Black Spot/Black_Sport (35).jpg
+R00694,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00526,0.60582130844011517,R00031,15.777280784376286,Train/Black Spot/Black_Sport (40).jpg
+R00697,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00047,0.74730357334341535,R00698,18.004419498841948,Train/Black Spot/Black_Sport (43).jpg
+R00700,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00554,0.66527645712362538,R00045,19.664211686545428,Train/Black Spot/Black_Sport (46).jpg
+R00703,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00090,0.74059224511990929,R00737,18.386280414623243,Train/Black Spot/Black_Sport (49).jpg
+R00706,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00539,0.96921055134494216,R00683,18.303504314400438,Train/Black Spot/Black_Sport (51).jpg
+R00712,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00526,0.80287608186218717,R00024,18.092746665262467,Train/Black Spot/Black_Sport (57).jpg
+R00715,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00037,0.64292872098182485,R00051,15.123396054405173,Train/Black Spot/Black_Sport (6).jpg
+R00718,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00016,1.0084323205353445,R00122,19.758731170271265,Train/Black Spot/Black_Sport (62).jpg
+R00721,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00045,0.75576756493271335,R00550,15.012040320804278,Train/Black Spot/Black_Sport (65).jpg
+R00727,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00551,1.1322371935971738,R00128,20.083722589072352,Train/Black Spot/Black_Sport (70).jpg
+R00730,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00517,0.5981091849954121,R00024,16.324138809133096,Train/Black Spot/Black_Sport (73).jpg
+R00736,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00561,0.92357284030335463,R00094,19.191637423108389,Train/Black Spot/Black_Sport (79).jpg
+R00739,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R01603,0.75098380282381705,R00526,15.002332664902362,Train/Black Spot/Black_Sport (81).jpg
+R00742,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00527,0.95631803280792693,R00524,16.628018369022293,Train/Black Spot/Black_Sport (84).jpg
+R00745,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00521,0.89481210641903108,R00743,16.256346906838072,Train/Black Spot/Black_Sport (87).jpg
+R00748,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00557,0.44541509242997385,R00052,15.057916921374963,Train/Black Spot/Black_Sport (9).jpg
+R00751,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00086,1.0382226837949509,R00090,18.988725345597977,Train/Black Spot/Black_Sport (92).jpg
+R00754,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00752,1.544926186556498,R02097,15.889786335729832,Train/Black Spot/Black_Sport (95).jpg
+R00757,both_right,0,Black Spot,黑斑病,0,黑斑病,0,黑斑病,R00647,1.5228213125907628,R00683,16.284466986998087,Train/Black Spot/Black_Sport (98).jpg
+R00853,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00847,1.1874706389043801,R00847,19.378615738667076,Train/Downy Mildew/Downy Mildew (184).jpg
+R00855,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00858,1.4634357496644543,R00850,18.27509068347565,Train/Downy Mildew/Downy Mildew (186).jpg
+R00857,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00642,1.5403029940667869,R00810,18.073782757771049,Train/Downy Mildew/Downy Mildew (188).jpg
+R00859,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00760,0.53480524756102421,R00817,17.88558668160745,Train/Downy Mildew/Downy Mildew (19).jpg
+R00861,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00886,1.7109982510563035,R00886,16.187324869122506,Train/Downy Mildew/Downy Mildew (191).jpg
+R00863,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00851,1.1529531151006873,R00890,20.939569201563483,Train/Downy Mildew/Downy Mildew (193).jpg
+R00865,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00797,0.76710634490435414,R00797,12.131261776125481,Train/Downy Mildew/Downy Mildew (195).jpg
+R00867,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00923,1.3051566120968439,R00791,20.263268375721562,Train/Downy Mildew/Downy Mildew (197).jpg
+R00869,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00892,1.2753695835916166,R00872,20.768829896774598,Train/Downy Mildew/Downy Mildew (199).jpg
+R00871,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00130,1.2339668553672922,R00076,19.306713307572114,Train/Downy Mildew/Downy Mildew (20).jpg
+R00873,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00847,1.1616562655456926,R00616,17.15396020241154,Train/Downy Mildew/Downy Mildew (201).jpg
+R00875,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00824,1.8089759059277968,R00932,21.363511681551024,Train/Downy Mildew/Downy Mildew (203).jpg
+R00877,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00923,0.95711143949000299,R00763,19.934759966406176,Train/Downy Mildew/Downy Mildew (205).jpg
+R00879,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00880,1.2520888599734505,R00780,19.013358090399535,Train/Downy Mildew/Downy Mildew (207).jpg
+R00881,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00844,0.91745117505211327,R00920,19.336615631626479,Train/Downy Mildew/Downy Mildew (209).jpg
+R00883,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00884,1.8562067617883919,R00886,18.139434948225929,Train/Downy Mildew/Downy Mildew (210).jpg
+R00885,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00854,0.85271329715470101,R00850,19.622111268083131,Train/Downy Mildew/Downy Mildew (212).jpg
+R00889,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00796,0.72863637929589564,R00884,20.93404897261248,Train/Downy Mildew/Downy Mildew (216).jpg
+R00893,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00109,0.65297159143277217,R00815,17.198484426009134,Train/Downy Mildew/Downy Mildew (22).jpg
+R00895,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00805,0.97042535234427452,R00956,20.499381939887748,Train/Downy Mildew/Downy Mildew (221).jpg
+R00897,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00894,0.76197485873545656,R00831,16.956639122704345,Train/Downy Mildew/Downy Mildew (223).jpg
+R00899,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00900,1.0652708950894325,R00780,16.351314530906794,Train/Downy Mildew/Downy Mildew (225).jpg
+R00901,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00900,0.97201552921019652,R01010,16.794981056246417,Train/Downy Mildew/Downy Mildew (227).jpg
+R00907,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00816,1.0279394191979037,R01010,20.802725161676531,Train/Downy Mildew/Downy Mildew (232).jpg
+R00909,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00808,1.0499667891579725,R00772,18.441579641652929,Train/Downy Mildew/Downy Mildew (234).jpg
+R00911,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00908,0.99918661096119332,R00906,17.613301817250193,Train/Downy Mildew/Downy Mildew (236).jpg
+R00913,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00766,0.87888007634978305,R01010,17.528289376483716,Train/Downy Mildew/Downy Mildew (238).jpg
+R00916,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00902,0.59696002625707323,R00784,18.476023215559259,Train/Downy Mildew/Downy Mildew (240).jpg
+R00919,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00768,0.99770035621871944,R00854,18.254634897167467,Train/Downy Mildew/Downy Mildew (243).jpg
+R00925,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00902,1.428801862146204,R00784,12.807640131064405,Train/Downy Mildew/Downy Mildew (249).jpg
+R00928,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00912,1.2733146590857078,R01010,18.637801166366668,Train/Downy Mildew/Downy Mildew (251).jpg
+R00931,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00109,0.60230433490941737,R00956,16.177232526992299,Train/Downy Mildew/Downy Mildew (27).jpg
+R00940,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00956,1.11241131042445,R00941,23.707139949391085,Train/Downy Mildew/Downy Mildew (35).jpg
+R00946,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00111,1.2700901101174382,R00938,23.198641950060885,Train/Downy Mildew/Downy Mildew (40).jpg
+R00955,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00128,1.2879326872411045,R00539,21.84278621471541,Train/Downy Mildew/Downy Mildew (49).jpg
+R00958,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00760,0.68842381174526557,R00105,19.363726573011789,Train/Downy Mildew/Downy Mildew (51).jpg
+R00961,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00848,0.45687271428848192,R00944,25.320150471878602,Train/Downy Mildew/Downy Mildew (54).jpg
+R00967,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00560,0.60727064488689941,R00968,19.462526609531487,Train/Downy Mildew/Downy Mildew (6).jpg
+R00970,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00087,0.78577236300888165,R00117,22.202217640963092,Train/Downy Mildew/Downy Mildew (62).jpg
+R00973,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00115,0.99543107395676556,R00944,21.154886813198331,Train/Downy Mildew/Downy Mildew (65).jpg
+R00976,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00938,1.2819228911215585,R00944,18.898638677359607,Train/Downy Mildew/Downy Mildew (68).jpg
+R00988,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00791,1.7267237912718076,R00088,20.093507200510405,Train/Downy Mildew/Downy Mildew (79).jpg
+R00994,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00809,1.3774442091190851,R00896,19.924042986332427,Train/Downy Mildew/Downy Mildew (84).jpg
+R01000,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00100,0.82256693314516882,R00073,15.791650645221109,Train/Downy Mildew/Downy Mildew (9).jpg
+R01003,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00785,1.065652871466618,R00851,19.949946777864596,Train/Downy Mildew/Downy Mildew (92).jpg
+R01006,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R01010,1.3536394026517908,R00912,22.12432521148639,Train/Downy Mildew/Downy Mildew (95).jpg
+R01009,both_right,1,Downy Mildew,霜霉病,1,霜霉病,1,霜霉病,R00910,1.3790487779881224,R00929,22.658605027831019,Train/Downy Mildew/Downy Mildew (98).jpg
+R01225,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01040,1.1671157135949011,R01216,20.280799306048436,Train/Dry Leaf/Dry_Leaf (292).jpg
+R01227,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01242,0.81047976170741354,R01119,21.08433554180732,Train/Dry Leaf/Dry_Leaf (294).jpg
+R01229,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01266,0.77147814189726793,R01127,20.802057806827321,Train/Dry Leaf/Dry_Leaf (296).jpg
+R01231,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01494,1.3646355034378266,R01176,21.004108266822755,Train/Dry Leaf/Dry_Leaf (298).jpg
+R01233,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01122,1.4350495227697488,R01322,22.686083823365433,Train/Dry Leaf/Dry_Leaf (3).jpg
+R01235,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01242,0.78537885092734294,R01254,19.642558436453534,Train/Dry Leaf/Dry_Leaf (300).jpg
+R01237,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01209,0.63126998533082845,R01170,18.978657982361295,Train/Dry Leaf/Dry_Leaf (302).jpg
+R01239,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01209,0.67594468101559002,R01182,23.054355393619232,Train/Dry Leaf/Dry_Leaf (304).jpg
+R01241,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01154,0.78690518645391805,R01218,20.863161257858913,Train/Dry Leaf/Dry_Leaf (306).jpg
+R01243,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01057,0.56063803959651248,R01140,22.99958788619746,Train/Dry Leaf/Dry_Leaf (308).jpg
+R01245,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01306,1.8664154843727987,R01320,24.791494299099707,Train/Dry Leaf/Dry_Leaf (31).jpg
+R01247,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00154,0.9219452142100808,R00264,19.469843530383809,Train/Dry Leaf/Dry_Leaf (311).jpg
+R01249,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01181,0.85016350256507067,R01386,22.000447106984012,Train/Dry Leaf/Dry_Leaf (313).jpg
+R01251,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01205,0.76403578437746178,R01018,20.595649055672979,Train/Dry Leaf/Dry_Leaf (315).jpg
+R01253,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01181,0.67524649813890136,R01216,19.848923779311964,Train/Dry Leaf/Dry_Leaf (317).jpg
+R01255,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01223,0.97573280514456118,R01258,22.411648620291519,Train/Dry Leaf/Dry_Leaf (319).jpg
+R01257,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01206,1.1726815153457133,R01120,19.403344454487748,Train/Dry Leaf/Dry_Leaf (320).jpg
+R01259,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01242,0.66599883574743335,R01200,20.154590126707546,Train/Dry Leaf/Dry_Leaf (322).jpg
+R01261,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00242,0.79165210877131609,R00148,19.514088135674328,Train/Dry Leaf/Dry_Leaf (324).jpg
+R01263,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01083,0.7895729712547952,R00167,19.86232680413725,Train/Dry Leaf/Dry_Leaf (326).jpg
+R01265,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01216,0.95564177735742728,R01185,23.6236076456379,Train/Dry Leaf/Dry_Leaf (328).jpg
+R01267,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01167,0.92318982555134166,R01084,21.213207799688931,Train/Dry Leaf/Dry_Leaf (33).jpg
+R01269,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01192,0.79796610773700849,R01515,24.100945646613983,Train/Dry Leaf/Dry_Leaf (331).jpg
+R01271,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01110,1.021087539736603,R01443,22.616546523491614,Train/Dry Leaf/Dry_Leaf (333).jpg
+R01273,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00140,1.1977868786221171,R01270,21.432054364375507,Train/Dry Leaf/Dry_Leaf (335).jpg
+R01275,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01214,0.92775389410851061,R01029,19.666858012425131,Train/Dry Leaf/Dry_Leaf (337).jpg
+R01277,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01282,1.273440118201548,R01527,23.537792736625658,Train/Dry Leaf/Dry_Leaf (339).jpg
+R01279,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01238,0.79621163608752998,R01203,20.62959308391904,Train/Dry Leaf/Dry_Leaf (340).jpg
+R01281,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01196,0.78996819666605778,R01272,24.287132072755501,Train/Dry Leaf/Dry_Leaf (342).jpg
+R01283,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01324,0.91681056525066451,R01114,21.359614416586329,Train/Dry Leaf/Dry_Leaf (344).jpg
+R01285,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00258,1.1619663827512097,R01163,20.917744777022836,Train/Dry Leaf/Dry_Leaf (346).jpg
+R01287,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01318,0.43648194333531071,R01358,24.404714681093914,Train/Dry Leaf/Dry_Leaf (348).jpg
+R01289,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01344,1.1602536081395978,R01238,20.758176203370439,Train/Dry Leaf/Dry_Leaf (35).jpg
+R01291,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01449,1.5349423396997122,R01340,17.737754191538372,Train/Dry Leaf/Dry_Leaf (351).jpg
+R01293,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01290,1.0103495223090002,R01068,24.252858002567116,Train/Dry Leaf/Dry_Leaf (353).jpg
+R01295,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01401,0.91594230531488974,R01284,23.198172060827723,Train/Dry Leaf/Dry_Leaf (355).jpg
+R01297,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01446,0.84637822766010806,R01102,23.534991038392327,Train/Dry Leaf/Dry_Leaf (357).jpg
+R01299,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01292,0.48911949886420275,R00238,18.901339674200099,Train/Dry Leaf/Dry_Leaf (359).jpg
+R01301,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01290,0.81387963234648653,R00145,19.691526149536493,Train/Dry Leaf/Dry_Leaf (360).jpg
+R01303,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01346,0.51813868828123533,R00241,17.774835153300739,Train/Dry Leaf/Dry_Leaf (362).jpg
+R01305,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01157,0.65353413796205617,R01358,25.670279957196449,Train/Dry Leaf/Dry_Leaf (364).jpg
+R01307,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00239,0.87900919700940505,R01324,20.857316030955083,Train/Dry Leaf/Dry_Leaf (366).jpg
+R01309,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01398,0.69896365604736221,R01358,23.103400049426298,Train/Dry Leaf/Dry_Leaf (368).jpg
+R01311,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01056,1.115939982829232,R01398,19.755044519608806,Train/Dry Leaf/Dry_Leaf (37).jpg
+R01313,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01154,0.64790653340763593,R00152,23.117679564496292,Train/Dry Leaf/Dry_Leaf (371).jpg
+R01315,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01036,1.2484089228970943,R01041,21.583392354355823,Train/Dry Leaf/Dry_Leaf (373).jpg
+R01317,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01371,0.75339335190957124,R01358,22.124609266059718,Train/Dry Leaf/Dry_Leaf (375).jpg
+R01319,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01364,0.79356204250803186,R00149,20.533926452671952,Train/Dry Leaf/Dry_Leaf (377).jpg
+R01321,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01142,0.72257383140025411,R00132,22.943800165443822,Train/Dry Leaf/Dry_Leaf (379).jpg
+R01323,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01324,0.7733813887670643,R01061,17.497103717944789,Train/Dry Leaf/Dry_Leaf (380).jpg
+R01325,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01364,1.0410231078275929,R01342,23.558237216839579,Train/Dry Leaf/Dry_Leaf (382).jpg
+R01327,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01352,0.82762296451968453,R01102,19.649753881140605,Train/Dry Leaf/Dry_Leaf (384).jpg
+R01329,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01371,0.62418011174038601,R01093,22.297983498951996,Train/Dry Leaf/Dry_Leaf (386).jpg
+R01331,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01095,0.55316093071373051,R00239,21.753467778155116,Train/Dry Leaf/Dry_Leaf (388).jpg
+R01333,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00140,0.7672812242948579,R01068,29.289573237305095,Train/Dry Leaf/Dry_Leaf (39).jpg
+R01335,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01386,0.85637743196320892,R01563,20.997963276297082,Train/Dry Leaf/Dry_Leaf (391).jpg
+R01337,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01368,1.0592344963635196,R01328,24.214144982181562,Train/Dry Leaf/Dry_Leaf (393).jpg
+R01339,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01090,0.7973235065135873,R01206,19.056282992090534,Train/Dry Leaf/Dry_Leaf (395).jpg
+R01341,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01324,0.5200992298980176,R01392,22.754654003814849,Train/Dry Leaf/Dry_Leaf (397).jpg
+R01343,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01041,0.65729238478638452,R01310,22.017636664429897,Train/Dry Leaf/Dry_Leaf (399).jpg
+R01345,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01300,0.43978505299615755,R01109,20.131000907275901,Train/Dry Leaf/Dry_Leaf (40).jpg
+R01347,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00258,0.38941281907786901,R01096,17.718587977208969,Train/Dry Leaf/Dry_Leaf (401).jpg
+R01349,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01304,0.48779761483052692,R01112,22.095328258115128,Train/Dry Leaf/Dry_Leaf (403).jpg
+R01351,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01336,0.75760596690481752,R01346,21.042292648805301,Train/Dry Leaf/Dry_Leaf (405).jpg
+R01353,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01110,0.57340440211649013,R00198,20.430657475851561,Train/Dry Leaf/Dry_Leaf (407).jpg
+R01355,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00246,1.1045481799453434,R01021,19.413231937825113,Train/Dry Leaf/Dry_Leaf (409).jpg
+R01357,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01404,0.67177451449836389,R01035,20.929295533206442,Train/Dry Leaf/Dry_Leaf (410).jpg
+R01359,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01310,0.83280259795965672,R01362,20.335953796994474,Train/Dry Leaf/Dry_Leaf (412).jpg
+R01361,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01380,0.62869375918423831,R01302,18.512034510661287,Train/Dry Leaf/Dry_Leaf (414).jpg
+R01363,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01090,0.76760782670217398,R01358,22.232861802934259,Train/Dry Leaf/Dry_Leaf (416).jpg
+R01365,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01371,0.62788943418117493,R01533,28.587252736962306,Train/Dry Leaf/Dry_Leaf (418).jpg
+R01367,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00246,1.0359441437626202,R00230,20.67106154382131,Train/Dry Leaf/Dry_Leaf (42).jpg
+R01370,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01084,0.56400405762977157,R01154,24.564791466693226,Train/Dry Leaf/Dry_Leaf (422).jpg
+R01373,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01368,0.65390831457159315,R01536,22.007482681261909,Train/Dry Leaf/Dry_Leaf (425).jpg
+R01376,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01336,0.99749461474527834,R01407,25.769111098459128,Train/Dry Leaf/Dry_Leaf (428).jpg
+R01379,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01292,0.87923711551762063,R01177,19.686480869386504,Train/Dry Leaf/Dry_Leaf (430).jpg
+R01382,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01304,0.7050130136487186,R01063,20.401153503122099,Train/Dry Leaf/Dry_Leaf (433).jpg
+R01385,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01386,0.9409231896404342,R01407,22.390723514683607,Train/Dry Leaf/Dry_Leaf (436).jpg
+R01388,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01308,0.56306670884394772,R01310,15.882225724870608,Train/Dry Leaf/Dry_Leaf (439).jpg
+R01391,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01401,1.0256186494156576,R01334,24.39408464166976,Train/Dry Leaf/Dry_Leaf (441).jpg
+R01394,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01416,0.68617935912649342,R01358,19.424109887513207,Train/Dry Leaf/Dry_Leaf (444).jpg
+R01397,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01324,0.42026202284404895,R01013,19.090840609423324,Train/Dry Leaf/Dry_Leaf (447).jpg
+R01400,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01389,0.94401799269842368,R01467,20.520847161714258,Train/Dry Leaf/Dry_Leaf (45).jpg
+R01403,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01350,0.59428567596707527,R01194,22.320801898687659,Train/Dry Leaf/Dry_Leaf (452).jpg
+R01406,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00179,0.8284788876472905,R00239,21.986060194619952,Train/Dry Leaf/Dry_Leaf (455).jpg
+R01409,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01061,0.72590368189364962,R01096,23.366460428174847,Train/Dry Leaf/Dry_Leaf (458).jpg
+R01412,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01364,0.7452289708583355,R01452,19.792743392370742,Train/Dry Leaf/Dry_Leaf (460).jpg
+R01415,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01416,0.70284188572289275,R01416,21.513216283148676,Train/Dry Leaf/Dry_Leaf (463).jpg
+R01418,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00256,0.64227007843078832,R00264,17.810380596450116,Train/Dry Leaf/Dry_Leaf (466).jpg
+R01421,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01416,1.0252582725174133,R01449,23.966740303580494,Train/Dry Leaf/Dry_Leaf (469).jpg
+R01424,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01144,0.9527113000156251,R01202,21.647604843074536,Train/Dry Leaf/Dry_Leaf (471).jpg
+R01427,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01371,0.69048467734017449,R01395,23.817658015102172,Train/Dry Leaf/Dry_Leaf (474).jpg
+R01430,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01350,0.68576166948023265,R01328,22.086975618885184,Train/Dry Leaf/Dry_Leaf (477).jpg
+R01433,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00196,1.2319129543542238,R01110,20.2290285098528,Train/Dry Leaf/Dry_Leaf (48).jpg
+R01436,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01324,0.57343095864016924,R00168,24.228621195037512,Train/Dry Leaf/Dry_Leaf (482).jpg
+R01439,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01141,0.64188704546628617,R01082,20.231467779055382,Train/Dry Leaf/Dry_Leaf (485).jpg
+R01442,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01401,0.63750261681822018,R01306,23.528464840190892,Train/Dry Leaf/Dry_Leaf (488).jpg
+R01445,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01316,0.70740435597233109,R01428,18.06819947230878,Train/Dry Leaf/Dry_Leaf (490).jpg
+R01448,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01103,1.0524535118238751,R01163,25.601338619504517,Train/Dry Leaf/Dry_Leaf (493).jpg
+R01451,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01103,0.88893943880911908,R01434,24.983091034481305,Train/Dry Leaf/Dry_Leaf (496).jpg
+R01454,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01071,0.74969103150571437,R01068,23.523328946025433,Train/Dry Leaf/Dry_Leaf (499).jpg
+R01457,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00194,0.80720612285412152,R01173,20.075839954830247,Train/Dry Leaf/Dry_Leaf (500).jpg
+R01460,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01334,0.59934741799862412,R01163,19.383947030090845,Train/Dry Leaf/Dry_Leaf (503).jpg
+R01463,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01449,0.88506798989352087,R01298,21.333536409511254,Train/Dry Leaf/Dry_Leaf (506).jpg
+R01466,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01316,0.64816671743761134,R01193,19.085739442017093,Train/Dry Leaf/Dry_Leaf (509).jpg
+R01469,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01431,0.91617745770271575,R01342,22.912790421571565,Train/Dry Leaf/Dry_Leaf (511).jpg
+R01472,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01431,0.72816603765647159,R01334,16.771958522103578,Train/Dry Leaf/Dry_Leaf (514).jpg
+R01475,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01482,0.66263494050124483,R01260,20.852645710046943,Train/Dry Leaf/Dry_Leaf (517).jpg
+R01478,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01356,1.0881427765626872,R00213,18.332103404969271,Train/Dry Leaf/Dry_Leaf (52).jpg
+R01484,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01527,1.3765321012367058,R01209,19.691488999703644,Train/Dry Leaf/Dry_Leaf (525).jpg
+R01487,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01260,0.66100226487280689,R01221,20.564251313918344,Train/Dry Leaf/Dry_Leaf (528).jpg
+R01490,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01503,0.66663645085085055,R01419,23.024287984002658,Train/Dry Leaf/Dry_Leaf (530).jpg
+R01493,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00980,1.3060439608928851,R01104,19.850819840941096,Train/Dry Leaf/Dry_Leaf (533).jpg
+R01496,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01485,0.81099331597665525,R01524,22.709340634101782,Train/Dry Leaf/Dry_Leaf (536).jpg
+R01499,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00986,1.1176080089717768,R01374,24.051658693684306,Train/Dry Leaf/Dry_Leaf (539).jpg
+R01505,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01518,1.0162363416590972,R01238,19.940926282959705,Train/Dry Leaf/Dry_Leaf (544).jpg
+R01511,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01389,1.1391610217726131,R00237,19.523660223204718,Train/Dry Leaf/Dry_Leaf (55).jpg
+R01517,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01092,1.4003993377853938,R01254,20.359025362573096,Train/Dry Leaf/Dry_Leaf (555).jpg
+R01520,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01488,0.96612032562141459,R01215,24.251920691352304,Train/Dry Leaf/Dry_Leaf (558).jpg
+R01523,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01207,0.95374504734718479,R00227,19.955455973356365,Train/Dry Leaf/Dry_Leaf (560).jpg
+R01526,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01488,0.93221127394516534,R01342,23.610920093805312,Train/Dry Leaf/Dry_Leaf (563).jpg
+R01529,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01491,1.8247166815801634,R01055,24.075582548318593,Train/Dry Leaf/Dry_Leaf (566).jpg
+R01532,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01503,1.4033870914036057,R01446,24.435245453396067,Train/Dry Leaf/Dry_Leaf (569).jpg
+R01535,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01488,1.4858820555260175,R01524,26.094817742190198,Train/Dry Leaf/Dry_Leaf (571).jpg
+R01538,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01455,0.99527234084683147,R00167,18.804314135063436,Train/Dry Leaf/Dry_Leaf (6).jpg
+R01541,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00208,1.1373201032404971,R01111,19.008986287243371,Train/Dry Leaf/Dry_Leaf (62).jpg
+R01544,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00171,0.65244155299989171,R01090,22.589177215905707,Train/Dry Leaf/Dry_Leaf (65).jpg
+R01547,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00226,0.9343782774959023,R01067,26.122433483060526,Train/Dry Leaf/Dry_Leaf (68).jpg
+R01550,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R00174,0.61144958771948399,R01222,24.636562207764566,Train/Dry Leaf/Dry_Leaf (70).jpg
+R01553,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01069,0.85863349954198909,R01431,22.661414235262178,Train/Dry Leaf/Dry_Leaf (73).jpg
+R01556,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01024,0.87792103478145622,R01024,23.069251483494497,Train/Dry Leaf/Dry_Leaf (76).jpg
+R01559,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01029,1.5018770790577336,R01024,20.760787587863302,Train/Dry Leaf/Dry_Leaf (79).jpg
+R01562,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01024,0.83291001977752188,R01557,24.256803852253277,Train/Dry Leaf/Dry_Leaf (81).jpg
+R01565,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01065,0.75340607492421052,R01401,20.880987269922635,Train/Dry Leaf/Dry_Leaf (84).jpg
+R01568,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01102,1.0586670282248043,R00222,20.679611216709297,Train/Dry Leaf/Dry_Leaf (87).jpg
+R01571,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01200,0.67759319577037969,R01326,23.324703378227387,Train/Dry Leaf/Dry_Leaf (9).jpg
+R01574,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01069,0.89889773586986099,R01096,21.726924637792646,Train/Dry Leaf/Dry_Leaf (92).jpg
+R01577,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01569,1.0350067037511368,R01096,20.169567301832526,Train/Dry Leaf/Dry_Leaf (95).jpg
+R01580,both_right,2,Dry Leaf,干叶,2,干叶,2,干叶,R01013,0.69906994818775336,R01575,20.690585934969626,Train/Dry Leaf/Dry_Leaf (98).jpg
+R01782,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01849,0.74086456670364198,R00355,17.666183175467552,Train/Healthy Leaf/Healthy_Leaf (28).jpg
+R01784,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01663,1.2454802690821791,R02103,15.983605532902946,Train/Healthy Leaf/Healthy_Leaf (281).jpg
+R01786,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01909,1.0163465282706168,R01897,18.936895949285717,Train/Healthy Leaf/Healthy_Leaf (283).jpg
+R01788,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01787,0.7192580395366982,R02217,17.05586300508141,Train/Healthy Leaf/Healthy_Leaf (285).jpg
+R01790,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01897,0.96556233740865849,R01909,21.565267178977514,Train/Healthy Leaf/Healthy_Leaf (287).jpg
+R01792,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01801,0.5644607448750425,R00363,26.738143287685777,Train/Healthy Leaf/Healthy_Leaf (289).jpg
+R01794,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01913,0.88888923860147151,R01863,18.209055877766716,Train/Healthy Leaf/Healthy_Leaf (290).jpg
+R01796,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01885,1.129495317338769,R01762,22.999883075734363,Train/Healthy Leaf/Healthy_Leaf (292).jpg
+R01798,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01885,0.77753700375792811,R01922,17.965722864827836,Train/Healthy Leaf/Healthy_Leaf (294).jpg
+R01800,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01946,0.68166615812263764,R01887,18.390051361989428,Train/Healthy Leaf/Healthy_Leaf (296).jpg
+R01802,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01903,0.9282176273658902,R01803,21.999472569617556,Train/Healthy Leaf/Healthy_Leaf (298).jpg
+R01804,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01616,1.4996164056214554,R00372,19.62549543792607,Train/Healthy Leaf/Healthy_Leaf (3).jpg
+R01806,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01946,0.93588816166029776,R01905,21.988591887800226,Train/Healthy Leaf/Healthy_Leaf (300).jpg
+R01808,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01976,0.72240381515745011,R01911,17.316576758018581,Train/Healthy Leaf/Healthy_Leaf (302).jpg
+R01810,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01821,0.81291984608214318,R01821,26.440870827760993,Train/Healthy Leaf/Healthy_Leaf (304).jpg
+R01812,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01879,1.0864820550794043,R01817,20.134643713801871,Train/Healthy Leaf/Healthy_Leaf (306).jpg
+R01814,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01865,0.70848072267857365,R01817,17.559302167077099,Train/Healthy Leaf/Healthy_Leaf (308).jpg
+R01816,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01793,0.83090368576644447,R02015,21.285210068145403,Train/Healthy Leaf/Healthy_Leaf (31).jpg
+R01818,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01869,0.94937147599952465,R01817,16.918887320460811,Train/Healthy Leaf/Healthy_Leaf (311).jpg
+R01820,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02331,1.5135852982835003,R01797,22.043613096022632,Train/Healthy Leaf/Healthy_Leaf (313).jpg
+R01822,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01829,0.76328681323609171,R01875,17.95918899570982,Train/Healthy Leaf/Healthy_Leaf (315).jpg
+R01824,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01829,0.79796645865698046,R01851,21.085499353971311,Train/Healthy Leaf/Healthy_Leaf (317).jpg
+R01826,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01835,0.83565590818760171,R01829,18.435153259728025,Train/Healthy Leaf/Healthy_Leaf (319).jpg
+R01828,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01885,0.64440843312253282,R01885,21.591202577495938,Train/Healthy Leaf/Healthy_Leaf (320).jpg
+R01830,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01869,0.90013143715063249,R01913,19.821286307956012,Train/Healthy Leaf/Healthy_Leaf (322).jpg
+R01832,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01791,1.124161884272376,R01934,23.947349521634326,Train/Healthy Leaf/Healthy_Leaf (324).jpg
+R01834,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01839,0.85371834843212735,R01881,22.158175447482773,Train/Healthy Leaf/Healthy_Leaf (326).jpg
+R01836,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01976,0.82230944375438786,R01646,22.484204769977367,Train/Healthy Leaf/Healthy_Leaf (328).jpg
+R01838,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R00395,0.93495744793293611,R00373,18.189303484670052,Train/Healthy Leaf/Healthy_Leaf (33).jpg
+R01840,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01867,1.2946516137513204,R02367,30.487660882972701,Train/Healthy Leaf/Healthy_Leaf (331).jpg
+R01842,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02326,0.72292286483321178,R01851,18.224203822592365,Train/Healthy Leaf/Healthy_Leaf (333).jpg
+R01850,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01861,0.97766444665762164,R01863,16.158136589740106,Train/Healthy Leaf/Healthy_Leaf (340).jpg
+R01852,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01839,0.56669963914856014,R01943,20.533525771745452,Train/Healthy Leaf/Healthy_Leaf (342).jpg
+R01854,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01865,0.8668311029697725,R01873,18.389917670667259,Train/Healthy Leaf/Healthy_Leaf (344).jpg
+R01856,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01905,0.99632671975442777,R01903,23.788268196655586,Train/Healthy Leaf/Healthy_Leaf (346).jpg
+R01858,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01897,0.62980682349319295,R01847,19.859109558828088,Train/Healthy Leaf/Healthy_Leaf (348).jpg
+R01860,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01771,0.83803752053838598,R00348,16.602545926764861,Train/Healthy Leaf/Healthy_Leaf (35).jpg
+R01862,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02382,1.1817840913798443,R01769,23.539807463937436,Train/Healthy Leaf/Healthy_Leaf (351).jpg
+R01864,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01813,0.60341671126625507,R01829,16.47503496275829,Train/Healthy Leaf/Healthy_Leaf (353).jpg
+R01866,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01815,0.4767202384096802,R01829,22.462576977521252,Train/Healthy Leaf/Healthy_Leaf (355).jpg
+R01868,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01833,0.85543089519095505,R01934,21.789703517733042,Train/Healthy Leaf/Healthy_Leaf (357).jpg
+R01870,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01813,0.27322194099222236,R01829,21.284753523377528,Train/Healthy Leaf/Healthy_Leaf (359).jpg
+R01872,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01946,0.85207708651593017,R01897,18.002800802939596,Train/Healthy Leaf/Healthy_Leaf (360).jpg
+R01874,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01885,0.62775105232092621,R01875,17.450534846890722,Train/Healthy Leaf/Healthy_Leaf (362).jpg
+R01876,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01934,0.99587723210776802,R01887,17.218135223560562,Train/Healthy Leaf/Healthy_Leaf (364).jpg
+R01878,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01799,0.76287012939517729,R01879,22.261659437226282,Train/Healthy Leaf/Healthy_Leaf (366).jpg
+R01880,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01799,1.2151805750964535,R01875,23.273773184172775,Train/Healthy Leaf/Healthy_Leaf (368).jpg
+R01882,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R00295,0.74398373283878083,R01916,25.305622742015942,Train/Healthy Leaf/Healthy_Leaf (37).jpg
+R01884,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01799,0.72967284351732065,R01795,22.830864577620936,Train/Healthy Leaf/Healthy_Leaf (371).jpg
+R01886,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01855,0.71364771978282771,R01829,14.822815733348142,Train/Healthy Leaf/Healthy_Leaf (373).jpg
+R01888,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01916,1.0989379559180441,R01887,18.706017172575727,Train/Healthy Leaf/Healthy_Leaf (375).jpg
+R01890,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01789,1.163055492480437,R00294,23.976111470944929,Train/Healthy Leaf/Healthy_Leaf (377).jpg
+R01892,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01952,0.48986554719925379,R01764,18.119932850579772,Train/Healthy Leaf/Healthy_Leaf (379).jpg
+R01894,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02364,1.8984022888677077,R01897,22.236510321804111,Train/Healthy Leaf/Healthy_Leaf (380).jpg
+R01896,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01821,0.62940153080736194,R01897,24.297148975390673,Train/Healthy Leaf/Healthy_Leaf (382).jpg
+R01898,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02314,1.1002219947388627,R01922,18.765072513041591,Train/Healthy Leaf/Healthy_Leaf (384).jpg
+R01900,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01899,0.85165540460499434,R01865,16.152109501496334,Train/Healthy Leaf/Healthy_Leaf (386).jpg
+R01902,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01952,1.1257963137453439,R01928,22.078505381214686,Train/Healthy Leaf/Healthy_Leaf (388).jpg
+R01904,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R00315,0.96934013585201795,R00373,19.45929113204248,Train/Healthy Leaf/Healthy_Leaf (39).jpg
+R01906,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01901,1.0158437943997967,R01789,21.059743425992707,Train/Healthy Leaf/Healthy_Leaf (391).jpg
+R01908,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01958,1.183049191304175,R01970,21.542688044769339,Train/Healthy Leaf/Healthy_Leaf (393).jpg
+R01910,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01952,0.90720752008233618,R01889,24.782817452817469,Train/Healthy Leaf/Healthy_Leaf (395).jpg
+R01912,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02314,0.99562506075324131,R01897,20.142749011289229,Train/Healthy Leaf/Healthy_Leaf (397).jpg
+R01915,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01616,1.007596917763153,R00298,21.933878824250137,Train/Healthy Leaf/Healthy_Leaf (4).jpg
+R01918,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01946,0.92072474490465861,R01934,21.269498124199828,Train/Healthy Leaf/Healthy_Leaf (401).jpg
+R01921,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02280,1.2771123768876509,R01885,19.938983175174215,Train/Healthy Leaf/Healthy_Leaf (404).jpg
+R01924,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01952,0.99721333455694106,R01863,18.330977501678632,Train/Healthy Leaf/Healthy_Leaf (407).jpg
+R01927,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01895,1.2533413869538548,R00381,17.070015451576499,Train/Healthy Leaf/Healthy_Leaf (41).jpg
+R01930,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01839,0.72554606683239065,R01839,24.032797118588405,Train/Healthy Leaf/Healthy_Leaf (412).jpg
+R01933,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01909,1.1271188041590736,R01865,19.64473962908259,Train/Healthy Leaf/Healthy_Leaf (415).jpg
+R01936,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01889,0.922512100548736,R00274,17.776824261196552,Train/Healthy Leaf/Healthy_Leaf (418).jpg
+R01939,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01940,0.64666120603285981,R01847,15.927984949969838,Train/Healthy Leaf/Healthy_Leaf (420).jpg
+R01942,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01952,0.75135427171073155,R01823,18.553988245596511,Train/Healthy Leaf/Healthy_Leaf (423).jpg
+R01945,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01865,1.0022938750220374,R01863,19.553706699499145,Train/Healthy Leaf/Healthy_Leaf (426).jpg
+R01948,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01905,1.0340266937429079,R00383,19.417691713961563,Train/Healthy Leaf/Healthy_Leaf (429).jpg
+R01954,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01867,0.9613315274049844,R01624,22.581453117289001,Train/Healthy Leaf/Healthy_Leaf (434).jpg
+R01957,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01907,1.3835093661428532,R01958,18.402375242326496,Train/Healthy Leaf/Healthy_Leaf (437).jpg
+R01960,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R00384,0.66773110861545881,R00384,17.256336842104503,Train/Healthy Leaf/Healthy_Leaf (44).jpg
+R01963,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01821,1.0382327288733335,R01979,22.371658031778253,Train/Healthy Leaf/Healthy_Leaf (442).jpg
+R01966,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01946,0.75205084267664668,R01946,20.83955601704918,Train/Healthy Leaf/Healthy_Leaf (445).jpg
+R01969,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01825,1.191544048570427,R01817,24.736224653230277,Train/Healthy Leaf/Healthy_Leaf (448).jpg
+R01972,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01903,0.98599982695320154,R01863,18.406269877187523,Train/Healthy Leaf/Healthy_Leaf (450).jpg
+R01975,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01891,0.62909123821601309,R01911,18.470666468692926,Train/Healthy Leaf/Healthy_Leaf (453).jpg
+R01978,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02308,0.96287916823417619,R01958,21.790478418706162,Train/Healthy Leaf/Healthy_Leaf (456).jpg
+R01981,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01895,1.3885612122639746,R01839,22.654200671477916,Train/Healthy Leaf/Healthy_Leaf (459).jpg
+R01984,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01889,0.88706006224881517,R01985,19.862999357714639,Train/Healthy Leaf/Healthy_Leaf (461).jpg
+R01987,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02308,1.4239298221927643,R00297,18.000376234757454,Train/Healthy Leaf/Healthy_Leaf (464).jpg
+R01993,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01793,0.75813318112468642,R01793,19.472105100732257,Train/Healthy Leaf/Healthy_Leaf (47).jpg
+R01996,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01994,0.64005235282131223,R02006,21.39814116442372,Train/Healthy Leaf/Healthy_Leaf (472).jpg
+R01999,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01994,1.7421355441992687,R02033,21.121688047844792,Train/Healthy Leaf/Healthy_Leaf (475).jpg
+R02002,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02006,1.0444911292906154,R02037,29.103689484736119,Train/Healthy Leaf/Healthy_Leaf (478).jpg
+R02008,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02043,1.0624594415955551,R02006,21.387251783882881,Train/Healthy Leaf/Healthy_Leaf (483).jpg
+R02011,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02018,1.6239499696601327,R02018,23.897299147235184,Train/Healthy Leaf/Healthy_Leaf (486).jpg
+R02020,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02018,2.0311055753862575,R01665,24.060670301789969,Train/Healthy Leaf/Healthy_Leaf (494).jpg
+R02023,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02046,1.9894433922451438,R00281,26.167148896896922,Train/Healthy Leaf/Healthy_Leaf (497).jpg
+R02026,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01605,1.9613011865654877,R01632,17.201630884232678,Train/Healthy Leaf/Healthy_Leaf (5).jpg
+R02029,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02043,1.0343380935006308,R00310,22.979129618535232,Train/Healthy Leaf/Healthy_Leaf (501).jpg
+R02032,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02043,1.4028104679501443,R02030,20.135163480642756,Train/Healthy Leaf/Healthy_Leaf (504).jpg
+R02036,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02006,0.85147188835082632,R02030,23.428408642428391,Train/Healthy Leaf/Healthy_Leaf (508).jpg
+R02039,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02043,1.0430353549996221,R02033,18.52492939120437,Train/Healthy Leaf/Healthy_Leaf (510).jpg
+R02042,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02040,0.79498496735803137,R02040,27.854777774043651,Train/Healthy Leaf/Healthy_Leaf (513).jpg
+R02051,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02037,2.3510557446170774,R01665,29.889713185427997,Train/Healthy Leaf/Healthy_Leaf (521).jpg
+R02054,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02061,1.637087237054375,R02033,27.301474719647537,Train/Healthy Leaf/Healthy_Leaf (524).jpg
+R02057,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02021,1.1442169313785751,R01991,25.438621684806677,Train/Healthy Leaf/Healthy_Leaf (527).jpg
+R02060,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R00329,2.2504504364982481,R00315,22.167882354320533,Train/Healthy Leaf/Healthy_Leaf (53).jpg
+R02063,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02061,1.0761498224551151,R02043,24.988496277388677,Train/Healthy Leaf/Healthy_Leaf (532).jpg
+R02066,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02027,0.7907126973385632,R00332,18.25269375402446,Train/Healthy Leaf/Healthy_Leaf (54).jpg
+R02069,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01730,0.59985556686420971,R01779,16.998128036395471,Train/Healthy Leaf/Healthy_Leaf (57).jpg
+R02072,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02167,0.5202780524792403,R00349,17.740552407327161,Train/Healthy Leaf/Healthy_Leaf (6).jpg
+R02075,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01773,0.2927493729788978,R00390,21.437602691123395,Train/Healthy Leaf/Healthy_Leaf (62).jpg
+R02081,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01678,0.92892225275996076,R01768,13.89862162212348,Train/Healthy Leaf/Healthy_Leaf (68).jpg
+R02084,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R02088,0.92849201089524958,R01675,16.341809181158244,Train/Healthy Leaf/Healthy_Leaf (70).jpg
+R02087,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01662,0.83391287977988704,R02085,14.231911317953793,Train/Healthy Leaf/Healthy_Leaf (73).jpg
+R02090,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R00020,0.73974431078450931,R01688,14.352915150833484,Train/Healthy Leaf/Healthy_Leaf (76).jpg
+R02096,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01628,0.85795401382704284,R01689,15.145880615298827,Train/Healthy Leaf/Healthy_Leaf (81).jpg
+R02102,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01589,0.67741261858016633,R01639,16.543625876076625,Train/Healthy Leaf/Healthy_Leaf (87).jpg
+R02108,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R00041,1.1744148756248594,R01676,16.571101754741498,Train/Healthy Leaf/Healthy_Leaf (92).jpg
+R02111,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01639,1.2195915191628957,R01772,19.020387949223903,Train/Healthy Leaf/Healthy_Leaf (95).jpg
+R02114,both_right,3,Healthy Leaf,健康叶,3,健康叶,3,健康叶,R01590,1.142696508593624,R01635,15.776942666204741,Train/Healthy Leaf/Healthy_Leaf (98).jpg
+R02245,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02241,1.4679139429785328,R02172,31.16146773148029,Train/Insect Hole/Insect_Hole (215).jpg
+R02249,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02241,1.0649438021947377,R00468,24.248675160842083,Train/Insect Hole/Insect_Hole (219).jpg
+R02257,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02260,1.5018997223448642,R02222,25.877686997314193,Train/Insect Hole/Insect_Hole (226).jpg
+R02261,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R00477,1.8820506189781905,R02186,26.346866043859364,Train/Insect Hole/Insect_Hole (23).jpg
+R02263,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02252,3.0373705876260328,R02264,29.180160520171942,Train/Insect Hole/Insect_Hole (231).jpg
+R02269,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02276,1.4261129271022461,R00470,20.334881512991224,Train/Insect Hole/Insect_Hole (237).jpg
+R02283,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02412,0.74468250044934969,R02272,17.22871818548931,Train/Insect Hole/Insect_Hole (25).jpg
+R02299,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R01845,0.99832492407957885,R02288,17.514026923993157,Train/Insect Hole/Insect_Hole (264).jpg
+R02303,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R00421,1.8145464606412325,R00438,20.571654223200358,Train/Insect Hole/Insect_Hole (268).jpg
+R02305,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R00431,1.1549566475419608,R02412,21.51954945259001,Train/Insect Hole/Insect_Hole (27).jpg
+R02307,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02352,1.2488279069587802,R02154,21.700764092480334,Train/Insect Hole/Insect_Hole (271).jpg
+R02309,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02352,0.72024351222844352,R02352,23.620118597631382,Train/Insect Hole/Insect_Hole (273).jpg
+R02311,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02310,1.6114595633182369,R02300,21.649639429661583,Train/Insect Hole/Insect_Hole (275).jpg
+R02321,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02292,1.2101279980454984,R02322,29.717266852297318,Train/Insect Hole/Insect_Hole (284).jpg
+R02325,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R01887,1.1486934336302712,R02204,16.736659862874802,Train/Insect Hole/Insect_Hole (288).jpg
+R02339,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R01749,0.64894627148074602,R00434,16.881086706170745,Train/Insect Hole/Insect_Hole (30).jpg
+R02357,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02310,1.4087040450502435,R02358,20.081803742706587,Train/Insect Hole/Insect_Hole (316).jpg
+R02360,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02318,1.0543422927201038,R00466,21.766412625144227,Train/Insect Hole/Insect_Hole (319).jpg
+R02363,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02382,0.55722441922427635,R02274,18.653416823770058,Train/Insect Hole/Insect_Hole (321).jpg
+R02366,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R00444,1.2945812034523847,R00306,25.277580158439203,Train/Insect Hole/Insect_Hole (324).jpg
+R02372,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02209,0.5903308562913363,R02129,24.360911000558609,Train/Insect Hole/Insect_Hole (33).jpg
+R02384,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R00467,2.5491811776932884,R00459,24.118813154047078,Train/Insect Hole/Insect_Hole (340).jpg
+R02387,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02388,0.95631348526931093,R01738,17.691571485745953,Train/Insect Hole/Insect_Hole (35).jpg
+R02399,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R00448,1.4850734225756974,R02400,19.215368197803791,Train/Insect Hole/Insect_Hole (46).jpg
+R02402,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R00429,1.0726355923070556,R00447,19.979944535484908,Train/Insect Hole/Insect_Hole (49).jpg
+R02405,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R00477,1.304483210065666,R00426,21.847998265930265,Train/Insect Hole/Insect_Hole (51).jpg
+R02408,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R00489,1.2416660008476135,R02409,22.613097739724612,Train/Insect Hole/Insect_Hole (54).jpg
+R02417,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R00424,1.1196261550235493,R00427,24.351395743910906,Train/Insect Hole/Insect_Hole (62).jpg
+R02420,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R00455,0.80405451983628151,R02276,19.595507440200695,Train/Insect Hole/Insect_Hole (65).jpg
+R02423,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02207,0.75370679058074397,R02193,22.9153383665458,Train/Insect Hole/Insect_Hole (68).jpg
+R02432,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02152,0.86572823944992672,R02187,21.710143950337667,Train/Insect Hole/Insect_Hole (76).jpg
+R02435,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02145,1.2749953174818374,R00470,19.612371906923681,Train/Insect Hole/Insect_Hole (79).jpg
+R02438,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02146,0.73328821955011725,R02151,19.372341233114607,Train/Insect Hole/Insect_Hole (81).jpg
+R02441,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R00484,1.1490470988767347,R02181,20.118115466766913,Train/Insect Hole/Insect_Hole (84).jpg
+R02444,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R00453,0.55767518832527385,R00442,21.608820085747084,Train/Insect Hole/Insect_Hole (87).jpg
+R02447,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02189,0.96836074030185992,R00468,21.05582964261782,Train/Insect Hole/Insect_Hole (9).jpg
+R02450,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R00416,1.3546278330594757,R02126,24.112395745276057,Train/Insect Hole/Insect_Hole (92).jpg
+R02456,both_right,4,Insect Hole,虫孔,4,虫孔,4,虫孔,R02228,1.0843205205114854,R00442,20.951597647593264,Train/Insect Hole/Insect_Hole (98).jpg

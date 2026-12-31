@@ -1,0 +1,18 @@
+{
+  "bucket_count": 7,
+  "collision_bucket": 3,
+  "inserted_key": "R00012",
+  "inserted_row_idx": 22,
+  "before": {
+    "3": [{"key": "R00007", "row_idx": 11}]
+  },
+  "after": {
+    "3": [{"key": "R00012", "row_idx": 22}, {"key": "R00007", "row_idx": 11}]
+  },
+  "lookup_missing_key": "R99999",
+  "lookup_missing_comparisons": 0,
+  "collision_inserts_before": 0,
+  "collision_inserts_after": 1,
+  "max_chain_len_before": 1,
+  "max_chain_len_after": 2
+}

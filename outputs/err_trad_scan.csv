@@ -1,0 +1,68 @@
+sample_id,true_label_id,pred_label_id,rel_path
+R00607,0,1,Train/Black Spot/Black_Sport (203).jpg
+R00669,0,1,Train/Black Spot/Black_Sport (26).jpg
+R00685,0,1,Train/Black Spot/Black_Sport (32).jpg
+R00691,0,1,Train/Black Spot/Black_Sport (38).jpg
+R00709,0,1,Train/Black Spot/Black_Sport (54).jpg
+R00724,0,3,Train/Black Spot/Black_Sport (68).jpg
+R00733,0,1,Train/Black Spot/Black_Sport (76).jpg
+R00887,1,0,Train/Downy Mildew/Downy Mildew (214).jpg
+R00891,1,0,Train/Downy Mildew/Downy Mildew (218).jpg
+R00903,1,2,Train/Downy Mildew/Downy Mildew (229).jpg
+R00934,1,0,Train/Downy Mildew/Downy Mildew (3).jpg
+R00937,1,2,Train/Downy Mildew/Downy Mildew (32).jpg
+R00949,1,0,Train/Downy Mildew/Downy Mildew (43).jpg
+R00979,1,0,Train/Downy Mildew/Downy Mildew (70).jpg
+R00982,1,0,Train/Downy Mildew/Downy Mildew (73).jpg
+R00985,1,2,Train/Downy Mildew/Downy Mildew (76).jpg
+R01481,2,1,Train/Dry Leaf/Dry_Leaf (522).jpg
+R01502,2,1,Train/Dry Leaf/Dry_Leaf (541).jpg
+R01508,2,1,Train/Dry Leaf/Dry_Leaf (547).jpg
+R01514,2,1,Train/Dry Leaf/Dry_Leaf (552).jpg
+R01844,3,4,Train/Healthy Leaf/Healthy_Leaf (335).jpg
+R01846,3,4,Train/Healthy Leaf/Healthy_Leaf (337).jpg
+R01848,3,4,Train/Healthy Leaf/Healthy_Leaf (339).jpg
+R02005,3,2,Train/Healthy Leaf/Healthy_Leaf (480).jpg
+R02014,3,2,Train/Healthy Leaf/Healthy_Leaf (489).jpg
+R02017,3,0,Train/Healthy Leaf/Healthy_Leaf (491).jpg
+R02045,3,4,Train/Healthy Leaf/Healthy_Leaf (516).jpg
+R02048,3,4,Train/Healthy Leaf/Healthy_Leaf (519).jpg
+R02078,3,0,Train/Healthy Leaf/Healthy_Leaf (65).jpg
+R02093,3,0,Train/Healthy Leaf/Healthy_Leaf (79).jpg
+R02099,3,0,Train/Healthy Leaf/Healthy_Leaf (84).jpg
+R02105,3,4,Train/Healthy Leaf/Healthy_Leaf (9).jpg
+R02251,4,1,Train/Insect Hole/Insect_Hole (220).jpg
+R02253,4,1,Train/Insect Hole/Insect_Hole (222).jpg
+R02255,4,2,Train/Insect Hole/Insect_Hole (224).jpg
+R02259,4,1,Train/Insect Hole/Insect_Hole (228).jpg
+R02271,4,3,Train/Insect Hole/Insect_Hole (239).jpg
+R02273,4,3,Train/Insect Hole/Insect_Hole (240).jpg
+R02275,4,3,Train/Insect Hole/Insect_Hole (242).jpg
+R02277,4,3,Train/Insect Hole/Insect_Hole (244).jpg
+R02279,4,3,Train/Insect Hole/Insect_Hole (246).jpg
+R02281,4,3,Train/Insect Hole/Insect_Hole (248).jpg
+R02285,4,3,Train/Insect Hole/Insect_Hole (251).jpg
+R02287,4,3,Train/Insect Hole/Insect_Hole (253).jpg
+R02289,4,3,Train/Insect Hole/Insect_Hole (255).jpg
+R02293,4,3,Train/Insect Hole/Insect_Hole (259).jpg
+R02295,4,3,Train/Insect Hole/Insect_Hole (260).jpg
+R02297,4,3,Train/Insect Hole/Insect_Hole (262).jpg
+R02301,4,3,Train/Insect Hole/Insect_Hole (266).jpg
+R02313,4,3,Train/Insect Hole/Insect_Hole (277).jpg
+R02315,4,3,Train/Insect Hole/Insect_Hole (279).jpg
+R02319,4,3,Train/Insect Hole/Insect_Hole (282).jpg
+R02323,4,3,Train/Insect Hole/Insect_Hole (286).jpg
+R02330,4,3,Train/Insect Hole/Insect_Hole (292).jpg
+R02333,4,3,Train/Insect Hole/Insect_Hole (295).jpg
+R02345,4,3,Train/Insect Hole/Insect_Hole (305).jpg
+R02348,4,3,Train/Insect Hole/Insect_Hole (308).jpg
+R02351,4,3,Train/Insect Hole/Insect_Hole (310).jpg
+R02354,4,3,Train/Insect Hole/Insect_Hole (313).jpg
+R02375,4,3,Train/Insect Hole/Insect_Hole (332).jpg
+R02378,4,3,Train/Insect Hole/Insect_Hole (335).jpg
+R02381,4,3,Train/Insect Hole/Insect_Hole (338).jpg
+R02390,4,3,Train/Insect Hole/Insect_Hole (38).jpg
+R02396,4,3,Train/Insect Hole/Insect_Hole (43).jpg
+R02411,4,3,Train/Insect Hole/Insect_Hole (57).jpg
+R02414,4,3,Train/Insect Hole/Insect_Hole (6).jpg
+R02429,4,3,Train/Insect Hole/Insect_Hole (73).jpg

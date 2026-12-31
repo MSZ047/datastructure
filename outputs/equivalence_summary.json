@@ -1,0 +1,68 @@
+{
+  "deep_heap_vs_sort": {
+    "pred_same": 491,
+    "top1_same": 491,
+    "total": 491
+  },
+  "trad_heap_vs_sort": {
+    "pred_same": 491,
+    "top1_same": 491,
+    "total": 491
+  },
+  "deep_hash_vs_scan": {
+    "pred_same": 491,
+    "total": 491
+  },
+  "trad_hash_vs_scan": {
+    "pred_same": 491,
+    "total": 491
+  },
+  "groups": {
+    "trad": {
+      "correct": 424,
+      "total": 491,
+      "accuracy": 0.8635437881873728
+    },
+    "deep": {
+      "correct": 449,
+      "total": 491,
+      "accuracy": 0.9144602851323829
+    },
+    "trad_sort": {
+      "correct": 424,
+      "total": 491,
+      "accuracy": 0.8635437881873728
+    },
+    "deep_sort": {
+      "correct": 449,
+      "total": 491,
+      "accuracy": 0.9144602851323829
+    },
+    "deep_scan": {
+      "correct": 449,
+      "total": 491,
+      "accuracy": 0.9144602851323829
+    },
+    "trad_scan": {
+      "correct": 424,
+      "total": 491,
+      "accuracy": 0.8635437881873728
+    }
+  },
+  "cm_row_sums": {
+    "trad": [
+      67,
+      63,
+      143,
+      133,
+      85
+    ],
+    "deep": [
+      67,
+      63,
+      143,
+      133,
+      85
+    ]
+  }
+}

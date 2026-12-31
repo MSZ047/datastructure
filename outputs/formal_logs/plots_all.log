@@ -1,0 +1,13 @@
+$ /home/mparker/Documents/PracticeWeek/.venv/bin/python src_py/plots.py --all-from-outputs --outputs-dir outputs --image '/home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (203).jpg'
+exit_code: 0
+--- stdout ---
+[OK] Generated outputs/figures/fig1_system_architecture.png
+[OK] Generated outputs/figures/figA1_knn_heap_flowchart.png
+[OK] Generated outputs/figures/figS1_hash_collision.png from outputs/s1_trace.json
+[OK] Generated outputs/figures/figS2_maxheap_siftdown.png from outputs/s2_trace.json
+[OK] Generated outputs/figures/fig2_bench_comparison.png from outputs/bench.json
+[OK] Generated outputs/figures/fig3_single_predict_demo.png from outputs/predict_one.json + /home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (203).jpg
+[OK] Generated outputs/figures/cm_dual_comparison.png from outputs/cm_trad.csv & outputs/cm_deep.csv
+[Flip-Case Summary] total=491 | trad_wrong_deep_right=46 | trad_right_deep_wrong=21 | both_right=403 | both_wrong=21 | net_gain=+25 | out=outputs/flip_cases.csv
+[OK] Batch rendered 7 figure(s) (font=Noto Sans CJK SC)
+--- stderr ---
