@@ -1,4 +1,26 @@
-# 基于机器视觉的玫瑰花叶病虫害检测系统（选题 3）
+# 基于机器视觉的玫瑰花叶病虫害检测系统（选题 3 · 方案三）
+
+> ## ⚠ 正式交付说明（Line B 主线，先看这里）
+>
+> **正式交付、演示、实验与报告只使用 Line B（纯 C11 CLI 主线）：**
+> `src_c/`（C11 可执行程序 `rose_engine`）+ `src_py/`（Python 外围）+ `artifacts/`（RFEAT001 特征缓存与划分清单）+ `configs/default.json`。
+> Python 通过 `subprocess` 调用独立可执行程序 `rose_engine`，**不使用 ctypes 动态库**。
+>
+> `src/`、`native/`、`data/`、`results/` 是早期 ctypes 原型线（Line A）的历史目录，
+> **仅保留作历史参考，不用于正式实验与演示，正式提交压缩包不包含它们**；
+> 本文档下方从「早期原型线（Line A）历史说明」开始的内容均已过时，仅供追溯。
+>
+> - 最新数据资产：Release **`v0.2-data`**（`v0.2-data.zip` 包内带 `artifacts/` 前缀，解压到仓库根目录）。
+> - `rose_engine` 的 9 个核心子命令（test-ds / test-ae / verify-equiv / select-k / predict-one /
+>   predict-batch / bench / dump-vec / graph-analyze）加 `cm-from-csv` **全部为真实实现**，
+>   输出 JSON 均带 `"stub_mode": false`；`tests/stub_handlers.c` 不再被编译链接。
+> - 构建与测试：`./build.sh` → `./build/rose_engine test-ds` → `ctest --test-dir build --output-on-failure`；
+>   `./build.sh --debug` 为 ASan+UBSan 版；`python tests/test_integration.py` 跑集成测试。
+> - 详细说明见 [`docs/MAINLINE.md`](docs/MAINLINE.md)。
+
+---
+
+## 早期原型线（Line A）历史说明
 
 《数据结构》课程设计 · 方案三（创新型）：**预训练 ResNet18 冻结深度特征 + 自编 C11 K 近邻分类器**。  
 核心数据结构全部自写：**容量为 K 的大根堆**（近邻筛选）与**链地址法哈希表**（`sample_id → 特征库行号`），经 ctypes 由 Python 调用；Python 负责数据准备、特征提取、实验编排、可视化与报告生成。

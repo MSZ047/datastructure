@@ -7,7 +7,7 @@
 #include "common.h"             /* NUM_CLASSES = 5，SAMPLE_ID_MAX = 24 */
 #include "label_map.h"
 
-#define MAX_SAMPLES      1024   /* 单次统计最多登记的样本数（当前测试集 493 张，留足余量） */
+#define MAX_SAMPLES      1024   /* 单次统计最多登记的样本数（当前测试集 491 张，容量 1024 留足余量） */
 #define MAX_MISCLASSIFIED 512   /* 合理上限：误分数不可能超过样本数 */
 
 typedef struct {

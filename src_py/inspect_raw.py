@@ -144,6 +144,78 @@ def diff_original_vs_precessed(orig: Dict, proc: Dict) -> Dict:
     }
 
 
+def _split_counts_lower(version: Dict, split_name: str) -> Dict[str, int]:
+    for key, value in version["counts_by_split"].items():
+        if key.strip().lower() == split_name:
+            return value
+    return {}
+
+
+def count_diff_by_label_and_split(orig: Dict, proc: Dict) -> Dict:
+    """Accurate Precessed-vs-Original diff based on (class, split) directory counts.
+
+    The filename-based diff above is unreliable because Precessed Train/Test were
+    renumbered independently (duplicate file names across splits) and use
+    underscores instead of spaces; this function only relies on directory counts.
+    """
+    class_names = [
+        "Black Spot",
+        "Downy Mildew",
+        "Dry Leaf",
+        "Healthy Leaf",
+        "Insect Hole",
+    ]
+    orig_train = _split_counts_lower(orig, "train")
+    orig_test = _split_counts_lower(orig, "test")
+    proc_train = _split_counts_lower(proc, "train")
+    proc_test = _split_counts_lower(proc, "test")
+
+    by_class = []
+    tot_ot = tot_pt = tot_ots = tot_pts = 0
+    for name in class_names:
+        ot = int(orig_train.get(name, 0))
+        ots = int(orig_test.get(name, 0))
+        pt = int(proc_train.get(name, 0))
+        pts = int(proc_test.get(name, 0))
+        tot_ot += ot
+        tot_ots += ots
+        tot_pt += pt
+        tot_pts += pts
+        td = pt - ot
+        tsd = pts - ots
+        by_class.append(
+            {
+                "label_en": name,
+                "orig_train": ot,
+                "proc_train": pt,
+                "train_delta": td,
+                "orig_test": ots,
+                "proc_test": pts,
+                "test_delta": tsd,
+                "orig_total": ot + ots,
+                "proc_total": pt + pts,
+                "total_delta": td + tsd,
+            }
+        )
+
+    return {
+        "orig_train": tot_ot,
+        "proc_train": tot_pt,
+        "train_delta": tot_pt - tot_ot,
+        "orig_test": tot_ots,
+        "proc_test": tot_pts,
+        "test_delta": tot_pts - tot_ots,
+        "total_delta": (tot_pt + tot_pts) - (tot_ot + tot_ots),
+        "by_class": by_class,
+        "method_note": (
+            "Precessed 图像经过重新编码/处理，且 Train/Test 各自从 1 重新编号（两目录存在重名文件），"
+            "文件名还存在空格与下划线差异，因此本审计以 (类别, split) 目录清点为准；"
+            "按原始 filename 字符串比对的 missing_count / extra_in_precessed / moved_between_splits "
+            "仅反映文件名字符串差异，不代表真实图像缺失张数，不应写入报告。"
+        ),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Audit Rose Leaf Disease Dataset versions.")
     parser.add_argument("--ros-root", type=Path, default=DEFAULT_ROS_ROOT)
@@ -158,6 +230,8 @@ def main() -> None:
     )
 
     diff = diff_original_vs_precessed(orig, proc)
+    count_diff = count_diff_by_label_and_split(orig, proc)
+    diff["count_diff_by_label_and_split"] = count_diff
 
     for d in (orig, proc, aug):
         d.pop("_file_index", None)
@@ -180,8 +254,19 @@ def main() -> None:
     print(f"Precessed: {proc['total']} images | anomalies: {proc['spelling_anomalies']}")
     print(f"Augmented: {aug['total']} images | anomalies: {aug['spelling_anomalies']}")
     print(f"Diff (Precessed - Original): {diff['total_delta']} images")
-    print(f"Missing in Precessed ({diff['missing_count']}): {diff['missing_by_class']}")
-    print(f"Moved between Train/Test ({len(diff['moved_between_splits'])}):")
+    print(
+        "Directory-count diff (accurate): "
+        f"train {count_diff['orig_train']} -> {count_diff['proc_train']} ({count_diff['train_delta']:+d}), "
+        f"test {count_diff['orig_test']} -> {count_diff['proc_test']} ({count_diff['test_delta']:+d}), "
+        f"total {count_diff['total_delta']:+d}"
+    )
+    for row in count_diff["by_class"]:
+        print(
+            f"  {row['label_en']}: train {row['orig_train']}->{row['proc_train']} ({row['train_delta']:+d}), "
+            f"test {row['orig_test']}->{row['proc_test']} ({row['test_delta']:+d})"
+        )
+    print(f"Filename-based diff (unreliable, filename collisions): missing_count={diff['missing_count']}")
+    print(f"Moved between Train/Test by filename ({len(diff['moved_between_splits'])}):")
     for m in diff["moved_between_splits"]:
         print(f"  - {m['label_en']}/{m['filename']}: {m['orig_splits']} -> {m['proc_splits']}")
 

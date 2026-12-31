@@ -4039,6 +4039,78 @@
           "Train/Downy Mildew/Downy_Mildew (9).jpg"
         ]
       }
-    ]
+    ],
+    "count_diff_by_label_and_split": {
+      "orig_train": 1967,
+      "proc_train": 1953,
+      "train_delta": -14,
+      "orig_test": 491,
+      "proc_test": 492,
+      "test_delta": 1,
+      "total_delta": -13,
+      "by_class": [
+        {
+          "label_en": "Black Spot",
+          "orig_train": 268,
+          "proc_train": 267,
+          "train_delta": -1,
+          "orig_test": 67,
+          "proc_test": 68,
+          "test_delta": 1,
+          "orig_total": 335,
+          "proc_total": 335,
+          "total_delta": 0
+        },
+        {
+          "label_en": "Downy Mildew",
+          "orig_train": 252,
+          "proc_train": 252,
+          "train_delta": 0,
+          "orig_test": 64,
+          "proc_test": 64,
+          "test_delta": 0,
+          "orig_total": 316,
+          "proc_total": 316,
+          "total_delta": 0
+        },
+        {
+          "label_en": "Dry Leaf",
+          "orig_train": 571,
+          "proc_train": 561,
+          "train_delta": -10,
+          "orig_test": 141,
+          "proc_test": 141,
+          "test_delta": 0,
+          "orig_total": 712,
+          "proc_total": 702,
+          "total_delta": -10
+        },
+        {
+          "label_en": "Healthy Leaf",
+          "orig_train": 534,
+          "proc_train": 534,
+          "train_delta": 0,
+          "orig_test": 134,
+          "proc_test": 134,
+          "test_delta": 0,
+          "orig_total": 668,
+          "proc_total": 668,
+          "total_delta": 0
+        },
+        {
+          "label_en": "Insect Hole",
+          "orig_train": 342,
+          "proc_train": 339,
+          "train_delta": -3,
+          "orig_test": 85,
+          "proc_test": 85,
+          "test_delta": 0,
+          "orig_total": 427,
+          "proc_total": 424,
+          "total_delta": -3
+        }
+      ],
+      "method_note": "Precessed 图像经过重新编码/处理，且 Train/Test 各自从 1 重新编号（两目录存在重名文件），文件名还存在空格与下划线差异，因此本审计以 (类别, split) 目录清点为准；按原始 filename 字符串比对的 missing_count / extra_in_precessed / moved_between_splits 仅反映文件名字符串差异，不代表真实图像缺失张数，不应写入报告。"
+    }
   }
 }
