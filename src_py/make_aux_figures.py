@@ -186,7 +186,8 @@ def _select_trace_lines(trace_steps: List[str]) -> List[Tuple[int, str, str]]:
             if "sample_id=E" in line:
                 tag = "03"
             else:
-                tag = "01"
+                # 插入/替换等堆维护步骤对应表 A2 的 02；01 只留给 KNN start。
+                tag = "02"
         elif line.startswith("[HEAP]"):
             tag = "02"
         elif line.startswith("[KNN] summary"):
