@@ -102,7 +102,7 @@ python src_py/assemble_report.py --audit-data --meta artifacts/samples_meta.csv 
 实验二：Sort 351.7 ms → Heap 270.2 ms（1.30×），关键比较 7,932,412 → 943,818（-88.1%），额外空间 137,600 B → 280 B；
 索引：Scan 8.965 ms → Hash 0.079 ms（113×），建表 0.101 ms、额外 138,312 B。
 
-**K 参数口径统一说明**：`configs/default.json` 中 `k_candidates` 取总 Plan v2.0 的验证候选全集 `[1,3,5,7,9]`，`selection_rule` 为 `max_val_accuracy_then_larger_k`；其中 `k_reference_only: [1]` 表示 K=1 仅作参考对照（K=1 时投票裁决与多节点大根堆下沉退化为平凡情形），正式采纳候选集为 `{3,5,7,9}`，两组在验证集 247 张上的 `select-k` 最优值均为 **K=7**，故实验一/二与单图演示统一冻结 `frozen_k: 7`（实验一固定 K 与算法只换特征）。CLI 侧 `main.c` 的 `--k` 默认值与 `select-k` 默认 `--ks` 已同步到 `7` 和 `1,3,5,7,9`；D2 阶段历史记录（`docs/design/`、`docs/analysis/`）中出现的 `[1,3,5]` 是当时冻结的早期候选，历史记录保持原样不改写，正式冻结口径以本节与 `configs/default.json` / `outputs/frozen_params.json` 为准。
+**K 参数口径统一说明**：`configs/default.json` 中 `k_candidates` 取总 Plan v2.0 的验证候选全集 `[1,3,5,7,9]`，`selection_rule` 为 `max_val_accuracy_then_larger_k`；其中 `k_reference_only: [1]` 表示 K=1 仅作参考对照（K=1 时投票裁决与多节点大根堆下沉退化为平凡情形），正式采纳候选集为 `{3,5,7,9}`，两组在验证集 247 张上的 `select-k` 最优值均为 **K=7**，故实验一/二与单图演示统一冻结 `frozen_k: 7`（实验一固定 K 与算法只换特征）。CLI 侧 `main.c` 的 `--k` 默认值已同步为 `7`；`select-k` 的默认 `--ks` 为正式采纳候选 `3,5,7,9`（不含 K=1；如需查看 K=1 参考对照，显式传 `--ks 1,3,5,7,9`，其中 K=1 仅作参考、不参与正式采纳）；D2 阶段历史记录（`docs/design/`、`docs/analysis/`）中出现的 `[1,3,5]` 是当时冻结的早期候选，历史记录保持原样不改写，正式冻结口径以本节与 `configs/default.json` / `outputs/frozen_params.json` 为准。
 
 ## 6. 报告、PPT 与提交包再生成
 
