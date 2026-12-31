@@ -1,0 +1,40 @@
+# D10 断网演示验证日志（2026-12-31）
+# 原理：深度权重已缓存于 ~/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth（45MB）；
+# 用指向本机不存在端口 9 的假代理环境变量强制阻断 HTTPS 外连，若 torchvision 试图联网下载权重会立刻连接失败。
+# 在假代理下成功完成深度在线单图预测，证明全程读取本地缓存、无外网请求需求。
+$ ls -lh /home/mparker/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+-rw-r--r-- 1 mparker mparker 45M Dec 29 13:32 /home/mparker/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+$ env http_proxy=http://127.0.0.1:9 https_proxy=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 NO_PROXY= no_proxy= \
+    /home/mparker/Documents/PracticeWeek/.venv/bin/python src_py/query_deep.py --image "" --k 7 --print-report
+exit_code: 0
+==========================================================================
+  玫瑰叶病害单图预测报告 (Rose Leaf Disease Single-Image Prediction)
+==========================================================================
+输入来源 (仅展示): /home/mparker/Documents/PracticeWeek/选题3-数据集/ros/Original_Rose_leaf_Disease_Dataset/Train/Black Spot/Black_Sport (188).jpg
+预测类别        : 黑斑病 (Black Spot, label_id=0)
+推理参数        : K=7 | KNN后端=heap | 索引方式=hash
+--------------------------------------------------------------------------
+Top-K 最近邻详情:
+Rank | Sample ID  |   Row | 类别 (中/英)                 |         欧氏距离
+--------------------------------------------------------------------------
+   1 | R00624     |   624 | 黑斑病 (Black Spot)       |    18.929865
+   2 | R00618     |   618 | 黑斑病 (Black Spot)       |    19.603458
+   3 | R00059     |    59 | 黑斑病 (Black Spot)       |    19.822509
+   4 | R00616     |   616 | 黑斑病 (Black Spot)       |    19.941781
+   5 | R00596     |   596 | 黑斑病 (Black Spot)       |    20.381927
+   6 | R00571     |   571 | 黑斑病 (Black Spot)       |    20.439727
+   7 | R00670     |   670 | 黑斑病 (Black Spot)       |    20.517075
+--------------------------------------------------------------------------
+各类别投票与距离和 (Tie-Break: 票数多优先 -> 距离和最小 -> label_id 最小):
+ID | 类别 (中/英)                 |     票数 |            距离和
+--------------------------------------------------------------------------
+ 0 | 黑斑病 (Black Spot)       |      7 |     139.636342
+ 1 | 霜霉病 (Downy Mildew)     |      0 |       0.000000
+ 2 | 干叶 (Dry Leaf)          |      0 |       0.000000
+ 3 | 健康叶 (Healthy Leaf)     |      0 |       0.000000
+ 4 | 虫孔 (Insect Hole)       |      0 |       0.000000
+--------------------------------------------------------------------------
+C11 算法操作计数 (OpsCounter):
+  dist_calcs=1720 | comparisons=1868 | swaps_or_moves=120 | extra_bytes=280 B
+==========================================================================
+--- stderr ---
