@@ -912,11 +912,14 @@ class TestDemoSamplesEndToEnd(unittest.TestCase):
         if not real_images:
             return
 
-        # Use real reference library if present, else fallback to temporary reference library
-        real_feat = REPO_ROOT / "data" / "feat_trad_18.bin"
-        real_meta = REPO_ROOT / "data" / "samples_meta.csv"
-        feat_to_use = real_feat if real_feat.is_file() else self.fx["feat_bin"]
-        meta_to_use = real_meta if real_meta.is_file() else self.fx["meta_csv"]
+        # Use real reference library under artifacts/ if present, else fallback to synthetic fixture
+        real_feat = REPO_ROOT / "artifacts" / "features_trad_18.bin"
+        real_meta = REPO_ROOT / "artifacts" / "samples_meta.csv"
+        real_norm = REPO_ROOT / "artifacts" / "norm_stats_trad_18.json"
+        using_real_lib = real_feat.is_file() and real_meta.is_file()
+        feat_to_use = real_feat if using_real_lib else self.fx["feat_bin"]
+        meta_to_use = real_meta if using_real_lib else self.fx["meta_csv"]
+        norm_to_use = real_norm if (using_real_lib and real_norm.is_file()) else None
 
         for img_path in real_images:
             with self.subTest(real_demo_sample=str(img_path.relative_to(real_demo_dir))):
@@ -925,11 +928,82 @@ class TestDemoSamplesEndToEnd(unittest.TestCase):
                     feat_path=feat_to_use,
                     meta_path=meta_to_use,
                     image_path=img_path,
+                    norm_stats_path=norm_to_use,
                     k=3,
                     backend="heap",
                     lookup="hash",
                 )
                 assert_predict_one_schema(self, res, expected_k=3)
+                if using_real_lib:
+                    self.assertFalse(res.get("stub_mode", True), "Real production rose_engine must report stub_mode=false")
+                    self.assertEqual(res["ops"]["dist_calcs"], 1720)
+
+    def test_real_production_engine_anti_leakage_and_trace_plots(self) -> None:
+        """D4-D5 real-engine verification: real trad-18d anti-leakage + real S1/S2 trace plotting."""
+        real_demo_dir = REPO_ROOT / "artifacts" / "demo_samples"
+        real_feat = REPO_ROOT / "artifacts" / "features_trad_18.bin"
+        real_meta = REPO_ROOT / "artifacts" / "samples_meta.csv"
+        real_norm = REPO_ROOT / "artifacts" / "norm_stats_trad_18.json"
+        if not (real_demo_dir.is_dir() and real_feat.is_file() and real_meta.is_file() and real_norm.is_file()):
+            return
+
+        real_images = sorted(
+            p for p in real_demo_dir.rglob("*")
+            if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS
+        )
+        self.assertGreater(len(real_images), 0)
+        sample_img = real_images[0]
+
+        # 1. Anti-leakage rename check on real production rose_engine + real 2,458-sample trad-18d library
+        proof = demo_cli.run_anti_leakage_test(
+            engine_path=self.engine,
+            feat_path=real_feat,
+            meta_path=real_meta,
+            image_path=sample_img,
+            norm_stats_path=real_norm,
+            k=3,
+            backend="heap",
+            lookup="hash",
+        )
+        self.assertTrue(proof["passed"])
+        self.assertEqual(proof["feature_l2_diff"], 0.0)
+        pred = proof["prediction"]
+        assert_predict_one_schema(self, pred, expected_k=3)
+        self.assertFalse(pred.get("stub_mode", True))
+        self.assertEqual(pred["ops"]["dist_calcs"], 1720)
+
+        # 2. Verify heap vs sort exact equivalence on the same real sample
+        pred_sort = demo_cli.predict_one_image(
+            engine_path=self.engine,
+            feat_path=real_feat,
+            meta_path=real_meta,
+            image_path=sample_img,
+            norm_stats_path=real_norm,
+            k=3,
+            backend="sort",
+            lookup="hash",
+        )
+        self.assertFalse(pred_sort.get("stub_mode", True))
+        self.assertEqual(pred["pred_label_id"], pred_sort["pred_label_id"])
+        self.assertEqual(pred["votes"], pred_sort["votes"])
+        self.assertEqual(pred["neighbors"], pred_sort["neighbors"])
+
+        # 3. Real test-ds S1/S2 trace export -> plots.py 300 DPI rendering check
+        s1_json = self.tmp / "real_s1_trace.json"
+        s2_json = self.tmp / "real_s2_trace.json"
+        proc_ds = run_cmd([self.engine, "test-ds", "--s1-log-out", s1_json, "--s2-log-out", s2_json])
+        self.assertEqual(proc_ds.returncode, 0, proc_ds.stderr)
+        self.assertTrue(s1_json.is_file() and s2_json.is_file())
+
+        s1_png = plots.plot_figS1_hash_collision(s1_json, self.tmp / "real_figS1.png")
+        s2_png = plots.plot_figS2_maxheap_siftdown(s2_json, self.tmp / "real_figS2.png")
+        for png_path in (s1_png, s2_png):
+            self.assertTrue(png_path.is_file())
+            with Image.open(png_path) as im:
+                im.load()
+                dpi = im.info.get("dpi")
+                self.assertIsNotNone(dpi)
+                self.assertGreaterEqual(dpi[0], 299.0)
 
 
 # ---------------------------------------------------------------------------
