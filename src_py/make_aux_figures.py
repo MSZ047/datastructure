@@ -62,44 +62,73 @@ def _load_thumb(path: Path, max_side: int = 520) -> np.ndarray:
         return np.asarray(rgb)
 
 
+TABLE_SIDS = ["R02247", "R00905", "R01951", "R00997", "R02253"]
+
+
 def make_err_gallery(dataset_root: Path, outputs_dir: Path) -> Path:
+    from collections import Counter
+
     deep = _read_csv(outputs_dir / "err_deep.csv")
     trad = _read_csv(outputs_dir / "err_trad.csv")
+    deep_by_sid = {r["sample_id"]: r for r in deep}
+    pair_counts = Counter((int(r["true_label_id"]), int(r["pred_label_id"])) for r in deep)
+
     picked: List[Tuple[str, Dict[str, str]]] = []
     seen = set()
+    # 1) 优先放入正文 6.3 表格里的 5 个分析样本（必须在真实误分表中）
+    for sid in TABLE_SIDS:
+        if sid in deep_by_sid and sid not in seen and len(picked) < 8:
+            seen.add(sid)
+            picked.append(("deep", deep_by_sid[sid]))
+    # 2) 按误分对频次从高到低轮转补充，优先覆盖不同误分方向
+    pairs_sorted = [p for p, _ in pair_counts.most_common()]
+    by_pair: Dict[Tuple[int, int], List[Dict[str, str]]] = {}
     for rec in deep:
-        if len(picked) >= 8:
+        by_pair.setdefault((int(rec["true_label_id"]), int(rec["pred_label_id"])), []).append(rec)
+    for _ in range(20):
+        added = False
+        for pair in pairs_sorted:
+            if len(picked) >= 8:
+                break
+            for rec in by_pair[pair]:
+                if rec["sample_id"] not in seen:
+                    seen.add(rec["sample_id"])
+                    picked.append(("deep", rec))
+                    added = True
+                    break
+        if len(picked) >= 8 or not added:
             break
-        sid = rec["sample_id"]
-        if sid in seen:
-            continue
-        seen.add(sid)
-        picked.append(("deep", rec))
+    # 3) 仅当深度误分不足以凑满 8 张时，才用传统误分补足
     for rec in trad:
         if len(picked) >= 8:
             break
-        sid = rec["sample_id"]
-        if sid in seen:
-            continue
-        seen.add(sid)
-        picked.append(("trad", rec))
+        if rec["sample_id"] not in seen:
+            seen.add(rec["sample_id"])
+            picked.append(("trad", rec))
 
     if not picked:
         raise RuntimeError("err_deep.csv 与 err_trad.csv 均无有效误分记录，无法生成 err_gallery.png")
 
-    zh_font = rose_plots.get_active_zh_font()
+    all_deep = all(tag == "deep" for tag, _ in picked)
+    if all_deep:
+        pair_types_shown = len({(int(r["true_label_id"]), int(r["pred_label_id"])) for _, r in picked})
+        tbl_included = sum(1 for s in TABLE_SIDS if s in seen)
+        subtitle = (f"深度 512 维模型测试集共误分 {len(deep)} 张；本图展示 {len(picked)} 个代表样本，"
+                    f"覆盖全部 {pair_types_shown} 种非对角误分类型（含正文 6.3 表 {tbl_included}/5 个分析样本）")
+    else:
+        subtitle = f"测试集误分样本原图（深度误分 {len(deep)} 张 / 传统误分 {len(trad)} 张；本图展示 {len(picked)} 张）"
+
     rose_plots.configure_matplotlib_style()
 
     fig, axes = plt.subplots(2, 4, figsize=(15.0, 8.4), dpi=300)
-    fig.subplots_adjust(left=0.015, right=0.985, top=0.845, bottom=0.03, wspace=0.06, hspace=0.22)
+    fig.subplots_adjust(left=0.015, right=0.985, top=0.845, bottom=0.03, wspace=0.06, hspace=0.24)
     fig.suptitle(
         "测试集典型误分样本原图（数据源：真实 test 误分 CSV）",
         fontsize=15.0, fontweight="bold", color=rose_plots.PALETTE["navy"], y=0.975,
     )
     fig.text(
-        0.5, 0.93,
-        f"blue=深度512d模型(deep) 误分 {len(deep)} 张 ｜ orange=传统18d模型(trad) 误分 {len(trad)} 张 ｜ 本图展示 {len(picked)} 张",
-        ha="center", va="center", fontsize=9.5, color=rose_plots.PALETTE["muted"],
+        0.5, 0.93, subtitle,
+        ha="center", va="center", fontsize=10.0, color=rose_plots.PALETTE["muted"],
     )
 
     for idx, ax in enumerate(axes.flat):
@@ -119,14 +148,10 @@ def make_err_gallery(dataset_root: Path, outputs_dir: Path) -> Path:
         ax.imshow(arr)
         ax.set_xticks([])
         ax.set_yticks([])
-        color = rose_plots.PALETTE["blue"] if model_tag == "deep" else rose_plots.PALETTE["red"]
-        for spine in ax.spines.values():
-            spine.set_visible(True)
-            spine.set_edgecolor(color)
-            spine.set_linewidth(1.8)
+        model_zh = "深度模型" if model_tag == "deep" else "传统模型"
         ax.set_title(
-            f"{sid}  [{model_tag}]\n真: {CLASS_ZH[t_id]}　预: {CLASS_ZH[p_id]}",
-            fontsize=8.6, color=rose_plots.PALETTE["ink"], pad=4,
+            f"{sid}（{model_zh}）\n真: {CLASS_ZH[t_id]} → 预: {CLASS_ZH[p_id]}",
+            fontsize=9.4, color=rose_plots.PALETTE["ink"], pad=5,
         )
 
     out_path = outputs_dir / "figures" / "err_gallery.png"

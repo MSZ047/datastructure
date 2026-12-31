@@ -421,13 +421,18 @@ def build_ppt(data: Dict[str, Any], out_path: Path, five_classes_png: Path) -> P
 
     # ---------------- Slide 6 ----------------
     s = new_slide(prs, "实验一：传统 18 维 vs 深度 512 维", "HJC & CHY", 6)
+    zh_cls = ["黑斑病", "霜霉病", "干叶", "健康叶", "虫孔"]
+    pairs_d = sorted(
+        ((D["cm_deep"][u][v], u, v) for u in range(5) for v in range(5) if u != v and D["cm_deep"][u][v] > 0),
+        key=lambda x: (-x[0], x[1], x[2]),
+    )
     add_bullets(s, 0.6, 1.42, 6.2, 5.0, [
         f"控制变量：同划分、同 C11 引擎与投票规则、同 K={K}、同 backend=heap，只换特征",
         "验证集选参（247 张）：K=1 仅参考；K∈{3,5,7,9} 中两组最优均为 K=7 → 冻结",
         f"测试集 491 张：传统 18 维 {D['acc_trad'] * 491:.0f}/491 = {D['acc_trad'] * 100:.2f}% → 深度 512 维 "
         f"{D['acc_deep'] * 491:.0f}/491 = {D['acc_deep'] * 100:.2f}%（{(D['acc_deep'] - D['acc_trad']) * 100:+.2f} 个百分点）",
         f"Macro-F1 {D['f1_trad'] * 100:.2f}% → {D['f1_deep'] * 100:.2f}%；翻转：传统错→深度对 {D['n_td']} 张，反向 {D['n_dt']} 张，净增益 {D['n_td'] - D['n_dt']:+d}",
-        "深度最大误分：虫孔→健康叶 30 张；霜霉病→黑斑病 8 张",
+        f"深度最大误分：{zh_cls[pairs_d[0][1]]}→{zh_cls[pairs_d[0][2]]} {pairs_d[0][0]} 张；{zh_cls[pairs_d[1][1]]}→{zh_cls[pairs_d[1][2]]} {pairs_d[1][0]} 张",
     ], size=13.5, gap=8)
     add_picture_fit(s, ROOT / "outputs/figures/cm_dual_comparison.png", 6.95, 1.5, 5.9, 4.9)
     set_notes(s, "实验一固定划分、引擎、投票规则、K 和 backend，只换特征。验证集 247 张上，K=1 只作退化参考，候选 3/5/7/9 里两组最优都是 K=7，所以冻结 K=7。"
@@ -460,15 +465,15 @@ def build_ppt(data: Dict[str, Any], out_path: Path, five_classes_png: Path) -> P
         "在线链路：读图 → extract_one 512 维 → 训练集 norm → 1 行 RFEAT001 → predict-one → 大根堆筛近邻 + 三级投票",
         f"演示样本 {demo['sample_id']}（真 黑斑病）：votes {p1['votes']}，距离计算 {p1['ops']['dist_calcs']:,} 次，"
         f"比较 {p1['ops']['comparisons']:,} 次，额外 {p1['ops']['extra_bytes']} B",
-        "深度最大误分对 虫孔→健康叶 30 张（小孔洞在大图中占比小、整体偏绿）",
-        "其次 霜霉病→黑斑病 8 张（黄化伴散在黑斑，全局特征相近）；健康叶→干叶 2 张",
+        f"深度最大误分对：{zh_cls[pairs_d[0][1]]}→{zh_cls[pairs_d[0][2]]} {pairs_d[0][0]} 张（小孔在大图中占比小）",
+        f"其次 {zh_cls[pairs_d[1][1]]}→{zh_cls[pairs_d[1][2]]} {pairs_d[1][0]} 张（黄化伴散在黑斑）；健康叶→干叶 {D['cm_deep'][3][2]} 张",
         "典型误分：R02247 虫孔叶偏红褐、孔小被分健康叶；R00905 霜霉叶黄化伴黑斑被分黑斑病",
     ], size=13.0, gap=7)
     add_picture_fit(s, ROOT / "outputs/figures/fig3_single_predict_demo.png", 6.75, 1.45, 6.15, 4.9)
     set_notes(s, "在线单图链路是：读图、extract_one 提 512 维、用训练集 norm 标准化、写一行 RFEAT001、调 rose_engine predict-one。"
                  f"演示样本 {demo['sample_id']} 真实是黑斑病，K=7 投票 {p1['votes']}，距离计算 1,720 次、比较 {p1['ops']['comparisons']:,} 次、额外 280 字节。"
-                 "误分分析：深度模型最大误分是虫孔→健康叶 30 张，虫孔类的孔洞在 3000 多像素大图里占比小、颜色接近健康叶；"
-                 "霜霉病→黑斑病 8 张，是黄化伴散在坏斑。这两类图片 HJC 都逐张看过原图。"
+                 f"误分分析：深度模型最大误分是{zh_cls[pairs_d[0][1]]}到{zh_cls[pairs_d[0][2]]}，共 {pairs_d[0][0]} 张，小孔洞在 3000 多像素大图里占比小；"
+                 f"第二误分方向是{zh_cls[pairs_d[1][1]]}到{zh_cls[pairs_d[1][2]]}，共 {pairs_d[1][0]} 张，黄化伴散在坏斑。以上误分样本均已逐张对照原图核查。"
                  "数据来源：outputs/predict_one.json、outputs/err_deep.csv、outputs/figures/err_gallery.png。")
 
     # ---------------- Slide 9 ----------------

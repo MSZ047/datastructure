@@ -998,14 +998,19 @@ def build(args: argparse.Namespace) -> int:
                     best = (mat[rr][cc], (rr, cc))
         return best[0], best[1]
     n_te, (tr_, tc_) = top_err(D["cm_trad"])
-    n_de, (dr_, dc_) = top_err(D["cm_deep"])
+    pairs_d = sorted(
+        ((D["cm_deep"][u][v], u, v) for u in range(5) for v in range(5) if u != v and D["cm_deep"][u][v] > 0),
+        key=lambda x: (-x[0], x[1], x[2]),
+    )
+    top1_ds = f"{CLASS_ZH[pairs_d[0][1]]}→{CLASS_ZH[pairs_d[0][2]]} {pairs_d[0][0]} 张"
+    top2_ds = (f"{CLASS_ZH[pairs_d[1][1]]}→{CLASS_ZH[pairs_d[1][2]]} {pairs_d[1][0]} 张" if len(pairs_d) > 1 else "无")
     H.replace_keep_style(p_other,
         f"另一组特征的混淆矩阵　所用特征：传统 18 维特征（同 C11 KNN、K={K}、backend=heap）。与第 6 章深度 512 维逐类对照："
         f"对角线正确数 传统 {diag_t} vs 深度 {diag_d}（顺序 黑斑病/霜霉病/干叶/健康叶/虫孔）；总误分 传统 {err_t} 张、深度 {err_d} 张。"
-        f"最大单向误分对：传统 {CLASS_ZH[tr_]}→{CLASS_ZH[tc_]} {n_te} 张；深度 {CLASS_ZH[dr_]}→{CLASS_ZH[dc_]} {n_de} 张。"
-        f"深度把黑斑病 {diag_t[0]}→{diag_d[0]}、健康叶 {diag_t[3]}→{diag_d[3]}、虫孔 {diag_t[4]}→{diag_d[4]} 拉高，"
-        f"干叶 {diag_t[2]}→{diag_d[2]}，霜霉病同为 {diag_d[1]}；但深度的 霜霉病→黑斑病 误分 {D['cm_deep'][1][0]} 张（传统 {D['cm_trad'][1][0]} 张），"
-        f"仍是深度最大误分对，说明黄化伴斑的霜霉叶与黑斑病在全局特征上仍较难区分。")
+        f"传统最大单向误分对为 {CLASS_ZH[tr_]}→{CLASS_ZH[tc_]} {n_te} 张。"
+        f"五类对角线正确数变化（传统→深度）：黑斑病 {diag_t[0]}→{diag_d[0]}、霜霉病 {diag_t[1]}→{diag_d[1]}、干叶 {diag_t[2]}→{diag_d[2]}、健康叶 {diag_t[3]}→{diag_d[3]}、虫孔 {diag_t[4]}→{diag_d[4]}。"
+        f"深度模型的前两位单向误分方向依次为 {top1_ds}（第一）与 {top2_ds}（第二）；"
+        f"其中霜霉病→黑斑病 {D['cm_deep'][1][0]} 张（传统 {D['cm_trad'][1][0]} 张），说明黄化伴深色坏斑的霜霉叶与黑斑病在全局特征上仍存在混淆。")
 
     # T30：只留方案三行
     for r_i in reversed(range(1, len(T[30].rows))):
@@ -1251,16 +1256,16 @@ def build(args: argparse.Namespace) -> int:
 
     # 6.3 误分案例
     err_cases = [
-        ("R02247", "整片叶呈浅红褐至粉白色、叶面平滑，左下部有一枚圆形孔洞（孔缘略褐）；大图 3056×3056 中孔洞占比很小，"
-                   "全局颜色与纹理更接近健康叶模板。"),
-        ("R00905", "叶片上半部仍绿、中下部大片黄化，叶面散布多枚深褐色至黑色坏死斑，近叶脉有一块较大不规则枯斑；"
-                   "黄化伴密集小黑斑的全局特征更像黑斑病。"),
-        ("R01951", "整片叶已完全红褐色、边缘干缩略卷曲，几乎没有绿色（数据集标注为健康叶，可能是红叶品种或标本老化）；"
-                   "外观与干叶高度接近，属标注与外观不一致的难样本。"),
-        ("R00997", "叶片整体黄白色、仅叶缘少量淡绿，上部有一处橙褐边近圆形小病斑（似小孔），叶面另有几块深褐焦枯；"
-                   "孔状小病斑与整体褪绿使票型分散。"),
-        ("R02253", "叶片鲜绿有光泽，左上部一个小圆孔、中下部一个不规则白色小孔，孔缘仅细窄褐边、无大片黑斑；"
-                   "孔洞占比小，孔缘暗边易被当作小黑斑。"),
+        ("R02247", "叶片整体呈浅粉褐至肉色调，可见清晰网状叶脉而无明显坏死斑，左中部偏下有一枚近圆形孔洞（孔缘略褐）；"
+                   "原图 3056×3056 下孔洞面积占比很小，ResNet18 全局池化特征易被整体叶色与质地主导，从而偏向颜色偏浅的健康叶。"),
+        ("R00905", "叶片上部仍保持绿色，中下部大面积黄化，叶面散布多枚深褐色至黑色坏死小斑，主脉旁中上部还有一块较大的深褐色不规则枯斑；"
+                   "“黄化底加密集黑色坏斑”的视觉组合与黑斑病的典型外观高度相似。"),
+        ("R01951", "整片叶已呈深红褐色、边缘略收卷，除主脉旁极少量淡色痕迹外几乎无绿色（数据集标注为健康叶，可能为红叶嫩叶品种或拍摄前自然老化）；"
+                   "颜色与偏干质地和干叶高度接近，属于标注为健康但表型偏红褐的干化边界样本。"),
+        ("R00997", "叶片大面积黄白化、仅边缘残留少量淡绿，左中部偏上有一枚边缘褐色、内部橙褐透空的近圆形斑，孔状外观接近虫孔，同时叶面和下缘另有几处深褐焦枯；"
+                   "孔状特征吸引虫孔近邻，但整体黄白褪绿又接近健康叶/霜霉样本，多类特征混合使票型分散后由虫孔占相对多数。"),
+        ("R02253", "叶片鲜绿有光泽、无大片黑斑，上方偏左有一枚灰褐色近圆形小孔（外观近似一枚小褐斑），下方偏右另有一枚不规则形透出白底的小孔；"
+                   "孔洞整体占比很小，其中灰褐色圆斑在缩略特征中更像黑斑病的小斑点，孔洞边缘信号不足以支撑虫孔类。"),
     ]
     err_by_sid = {r["sample_id"]: r for r in D["err_deep"]}
     votes_info: Dict[str, Dict[str, Any]] = {}
@@ -1301,20 +1306,30 @@ def build(args: argparse.Namespace) -> int:
     H.no_split_rows(t43, start_row=1)
     cur = Cursor(doc, T[43]._tbl)
     cur.image(fig_dir / "err_gallery.png", 6.0)
-    cur.caption("图 6-2　测试集典型误分样本原图拼图（8 张，blue=深度 512 维模型误分；数据源 outputs/err_deep.csv）")
+    err_pair_types = len({(int(r["true_label_id"]), int(r["pred_label_id"])) for r in D["err_deep"]})
+    cur.caption(f"图 6-2　深度 512 维模型测试集代表性误分样本原图拼图（覆盖全部 {err_pair_types} 种非对角误分类型并含上表 5 个分析样本；数据源：outputs/err_deep.csv）")
 
-    # T44 讨论
+    # T44 讨论（全部数值从 cm_deep 动态计算）
+    cm_d = D["cm_deep"]
+    row_sums_d = [sum(cm_d[r]) for r in range(5)]
+    err_per_cls_d = [row_sums_d[r] - cm_d[r][r] for r in range(5)]
+    off_d = sorted(
+        ((cm_d[u][v], u, v) for u in range(5) for v in range(5) if u != v and cm_d[u][v] > 0),
+        key=lambda x: (-x[0], x[1], x[2]),
+    )
+    t1_n, t1_u, t1_v = off_d[0]
+    other_p = "、".join(f"{CLASS_ZH[u]}→{CLASS_ZH[v]} {n} 张" for n, u, v in off_d[1:4]) or "无"
     H.fill_placeholder(T[44].cell(0, 0), [
-        ("p", f"结合混淆矩阵与原图看易混类别（测试集各类样本量 黑斑病 67 / 霜霉病 63 / 干叶 143 / 健康叶 133 / 虫孔 85）："
-              f"深度 512 维模型最大误分对是 虫孔→健康叶 {D['cm_deep'][4][3]} 张（占虫孔类 85 张的 {D['cm_deep'][4][3] / 85 * 100:.0f}%），"
-              f"其次 霜霉病→黑斑病 {D['cm_deep'][1][0]} 张、健康叶→干叶 {D['cm_deep'][3][2]} 张。"
-              "原图观察（图 6-2）：虫孔类中有些叶片孔洞很小（在大图里占比低）或孔缘带褐变，整体颜色与健康叶接近，"
-              "最容易与健康叶互混；霜霉病叶片的大片黄化加散在深色坏斑在颜色统计上与黑斑病接近；"
-              "而健康叶中混有整叶发红/干缩的标本，被分到干叶。"),
-        ("p", "与样本量的关系：干叶（143）与健康叶（133）测试样本最多，但干叶只误分 2 张，说明类内外观较集中；"
-              "虫孔（85）和霜霉病（63）样本较少且类内跨度大（有的几乎无孔、有的大片黄化），误分比例更高。"
-              "这只是与矩阵和原图一致的观察，不作为因果结论；改进方向包括更多同源复核后的困难样本、局部病斑裁剪或前景掩膜，"
-              "而非仅调 K。"),
+        ("p", f"结合混淆矩阵与原图看易混类别（测试集各类样本量 黑斑病 {row_sums_d[0]} / 霜霉病 {row_sums_d[1]} / 干叶 {row_sums_d[2]} / 健康叶 {row_sums_d[3]} / 虫孔 {row_sums_d[4]}）："
+              f"深度 512 维模型最大误分对是 {CLASS_ZH[t1_u]}→{CLASS_ZH[t1_v]} {t1_n} 张（占{CLASS_ZH[t1_u]}类 {row_sums_d[t1_u]} 张的 {t1_n / row_sums_d[t1_u] * 100:.1f}%），"
+              f"其余主要误分方向为 {other_p}。"
+              "原图观察（图 6-2 与上表）：小孔洞在大分辨率原图里面积占比小，整片叶又偏浅粉褐色时容易被全局特征归向浅色健康叶；"
+              "而灰褐色小圆孔在特征缩略后近似小黑点，可能被判为黑斑病。霜霉病若伴随大面积黄化与密集黑色坏死斑，其全局颜色分布与黑斑病接近；"
+              "另有少数标注为健康叶的样本整叶呈红褐色、偏干枯表型，因而落入干叶类。"),
+        ("p", f"与各类误分数量的关系：干叶（{row_sums_d[2]} 张）误分 {err_per_cls_d[2]} 张、黑斑病（{row_sums_d[0]} 张）误分 {err_per_cls_d[0]} 张、"
+              f"健康叶（{row_sums_d[3]} 张）误分 {err_per_cls_d[3]} 张，这几类在测试集上的类内判别较稳定；"
+              f"虫孔（{row_sums_d[4]} 张）误分 {err_per_cls_d[4]} 张、霜霉病（{row_sums_d[1]} 张）误分 {err_per_cls_d[1]} 张，误分主要集中于上述外观跨类重叠的方向。"
+              "以上仅为与混淆矩阵和原图一致的观察，不作因果断言；可行改进方向包括局部病斑区域裁剪、局部纹理/边缘特征与深度特征融合，而非单纯调整 K。"),
     ], size=9.6)
 
     # ======================================================================
@@ -1349,7 +1364,7 @@ def build(args: argparse.Namespace) -> int:
         ("CHY", "跨模块契约、CLI 路由、18 维传统特征、demo_cli 防泄漏、plots 300 DPI 出图、assemble_report --audit-data、集成测试",
          "src_c/main.c、src_py/extract_trad.py、src_py/demo_cli.py、src_py/plots.py、src_py/assemble_report.py、tests/test_integration.py",
          "tests/test_integration.py 22 项 OK；demo_cli --anti-leak-test passed=true；assemble_report --audit-data [AUDIT PASS]；PR #4"),
-        ("HJC", "label_map / confusion_matrix / cm-from-csv、样本台账、误分分析（6.3 图已看过确认）",
+        ("HJC", "label_map / confusion_matrix / cm-from-csv、样本台账核对、误分清单与筛选演示模块",
          "src_c/label_map.c、src_c/confusion_matrix.c、src_c/test_cm.c、src_c/cm_from_csv.c",
          "test-ds 的 HJC 48/48；cm-from-csv 筛选 0→2 与 4→3 实际输出；outputs/err_deep.csv 与图 6-2"),
     ]
