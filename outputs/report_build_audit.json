@@ -4,17 +4,17 @@
     "embedded_images": 11,
     "cm_tables": 3
   },
-  "generated_at": "2026-12-31T14:33:59",
+  "generated_at": "2026-12-31T15:20:05",
   "output": "report/玫瑰花叶病虫害检测系统_课程设计报告.docx",
   "preview_mode": false,
   "student_info_complete": true,
   "unconfirmed_7_5": [
     "XDH",
-    "LWF",
     "CHY",
     "HJC"
   ],
   "confirmed_7_5": [
-    "YB"
+    "YB",
+    "LWF"
   ]
 }

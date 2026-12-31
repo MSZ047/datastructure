@@ -106,13 +106,23 @@ def load_data() -> Dict[str, Any]:
     # student info（可选）
     si_path = ROOT / "configs" / "student_info.json"
     names = {m: m for m in MEMBERS}
+    group_no = ""
+    teacher = ""
     if si_path.is_file():
         si = json.loads(si_path.read_text(encoding="utf-8"))
         for m in MEMBERS:
             nm = str(si.get("members", {}).get(m, {}).get("name", "")).strip()
             if nm and "【" not in nm:
                 names[m] = nm
+        gn = str(si.get("group_no", "")).strip()
+        te = str(si.get("teacher", "")).strip()
+        if gn and "【" not in gn:
+            group_no = gn
+        if te and "【" not in te:
+            teacher = te
     d["names"] = names
+    d["group_no"] = group_no
+    d["teacher"] = teacher
     return d
 
 
@@ -341,11 +351,18 @@ def build_ppt(data: Dict[str, Any], out_path: Path, five_classes_png: Path) -> P
         "分工：YB 数据/深特征/集成；XDH 哈希/IO/基准；LWF 堆/KNN；CHY 契约/CLI/18维；HJC 矩阵/误分",
     ], size=15.5, gap=9)
     add_picture_fit(s, five_classes_png, 7.25, 1.55, 5.6, 3.5)
-    add_text(s, 7.3, 5.2, 5.5, 1.3, [
-        {"text": "课程：数据结构课程设计", "size": 12, "color": GRAY},
+    cover_lines = [{"text": "课程：数据结构课程设计", "size": 12, "color": GRAY}]
+    if D.get("group_no") or D.get("teacher"):
+        gt = []
+        if D.get("group_no"):
+            gt.append(f"第 {D['group_no']} 组")
+        if D.get("teacher"):
+            gt.append(f"指导教师：{D['teacher']}")
+        cover_lines.append({"text": " · ".join(gt), "size": 12, "color": GRAY})
+    cover_lines.append(
         {"text": "成员：" + " · ".join(f"{m}（{names[m]}）" if names[m] != m else m for m in MEMBERS),
-         "size": 12, "color": GRAY},
-    ])
+         "size": 12, "color": GRAY})
+    add_text(s, 7.3, 5.15, 5.5, 1.6, cover_lines)
     set_notes(s, "各位老师好，我们组的题目是玫瑰花叶病虫害检测系统，选方案三创新型。任务是对玫瑰叶片做五类单标签整图分类，"
                  "不做病斑定位。数据只用 Original 原图 2,458 张，经过 64×64 灰度 NCC≥0.96 同源聚类后再分层划分为 1,720 / 247 / 491。"
                  "核心是纯 C11 自编的两个数据结构：链地址法哈希表和容量 K 大根堆，Python 只负责特征工程，通过 subprocess 调 C11 引擎。"
