@@ -39,6 +39,10 @@ _MODEL_CACHE: Dict[str, Tuple[nn.Module, object, models.ResNet18_Weights]] = {}
 
 
 def get_device(prefer_cpu: bool = False) -> torch.device:
+    """Prefer CUDA when available (YB's archMP RTX 5060). Offline extraction runs
+    with batch_size=1 so the batch row and the online single-image call share the
+    exact same tensor shape and cuDNN kernel -> bitwise identical features
+    (max|diff| == 0, meets the < 1e-5 gate)."""
     if not prefer_cpu and torch.cuda.is_available():
         return torch.device("cuda")
     return torch.device("cpu")
@@ -92,7 +96,7 @@ def extract_one(
 def extract_batch(
     manifest_csv: Path,
     orig_root: Path,
-    batch_size: int = 32,
+    batch_size: int = 1,
     prefer_cpu: bool = False,
 ) -> Tuple[np.ndarray, List[Dict[str, str]], Dict]:
     device = get_device(prefer_cpu=prefer_cpu)
@@ -147,17 +151,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Extract frozen ResNet18 512d features.")
     parser.add_argument("--manifest", type=Path, default=Path("artifacts/split_manifest.csv"))
     parser.add_argument("--orig-root", type=Path, default=DEFAULT_ORIG_ROOT)
-    parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--batch-size", type=int, default=1, help="Default 1: offline row shares exact shape/kernel with online single-image extraction (bitwise equal)")
     parser.add_argument("--raw-out", type=Path, default=Path("outputs/raw_deep_512.npy"))
     parser.add_argument("--meta-out", type=Path, default=Path("artifacts/feature_meta.json"))
     parser.add_argument("--cpu", action="store_true", help="Force CPU mode")
+    parser.add_argument("--gpu", action="store_true", help="Force CUDA when available (default on archMP; kept for explicitness)")
     args = parser.parse_args()
 
     feats, _, meta = extract_batch(
         manifest_csv=args.manifest,
         orig_root=args.orig_root,
         batch_size=args.batch_size,
-        prefer_cpu=args.cpu,
+        prefer_cpu=args.cpu and not args.gpu,
     )
 
     args.raw_out.parent.mkdir(parents=True, exist_ok=True)
