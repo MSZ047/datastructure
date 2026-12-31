@@ -12,5 +12,5 @@
   "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
   "device_used": "cuda",
   "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
-  "raw_sha256": "b24cb45c4143a5518acf36b5c1e8e0840e834d65e638244601f26dc78e19b262"
+  "raw_sha256": "0e74ec6e6e3137aaf0b396d5631fc55f8bdcf5a6cb35af274160d1c40ed622d4"
 }
