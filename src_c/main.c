@@ -83,7 +83,7 @@ static void print_help_select_k(FILE *out) {
             "Options:\n"
             "  --feat <path>      Path to RFEAT001 feature binary (required)\n"
             "  --meta <path>      Path to samples_meta.csv (required)\n"
-            "  --ks <csv_ints>    Comma-separated positive K list (default: 1,3,5,7,9)\n"
+            "  --ks <csv_ints>    Comma-separated positive K list (default: 3,5,7,9)\n"
             "  --out <path>       Optional CSV path for K selection results\n"
             "  -h, --help         Show this help message\n");
 }
@@ -497,12 +497,11 @@ static int run_select_k(int argc, char **argv) {
     int i;
 
     memset(&opts, 0, sizeof(opts));
-    opts.ks[0] = 1;
-    opts.ks[1] = 3;
-    opts.ks[2] = 5;
-    opts.ks[3] = 7;
-    opts.ks[4] = 9;
-    opts.n_ks = 5;
+    opts.ks[0] = 3;
+    opts.ks[1] = 5;
+    opts.ks[2] = 7;
+    opts.ks[3] = 9;
+    opts.n_ks = 4;
 
     for (i = 2; i < argc; ++i) {
         const char *val = NULL;
