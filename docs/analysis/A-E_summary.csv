@@ -1,0 +1,5 @@
+scenario,k,e_dist,full_sort_order,heap_sorted_neighbors,votes_0,votes_1,votes_2,votes_3,votes_4,dist_sum_0,dist_sum_1,dist_sum_2,dist_sum_3,dist_sum_4,vote_note,predicted_label,predicted_cn,push_comparisons,push_swaps_or_moves,export_comparisons,export_swaps_or_moves,total_comparisons,total_swaps_or_moves
+K3_E2.0,3,2.0,"C(3, 1.0) > D(1, 1.0) > B(1, 2.0) > E(0, 2.0) > A(0, 4.0)","C(label=3, d=1.0); D(label=1, d=1.0); B(label=1, d=2.0)",0,2,0,1,0,0.0,3.0,0.0,1.0,0.0,票数唯一最多：类别1（2票）,1,霜霉病,6,5,1,6,7,11
+K1_E2.0,1,2.0,"C(3, 1.0) > D(1, 1.0) > B(1, 2.0) > E(0, 2.0) > A(0, 4.0)","C(label=3, d=1.0)",0,0,0,1,0,0.0,0.0,0.0,1.0,0.0,票数唯一最多：类别3（1票）,3,健康叶,4,3,0,1,4,4
+K3_E1.5,3,1.5,"C(3, 1.0) > D(1, 1.0) > E(0, 1.5) > B(1, 2.0) > A(0, 4.0)","C(label=3, d=1.0); D(label=1, d=1.0); E(label=0, d=1.5)",1,1,0,1,0,1.5,1.0,0.0,1.0,0.0,3类同为1票；类别1与类别3真实距离和均为1.0（差0<=EPS），按规则取较小类别号1,1,霜霉病,8,6,1,6,9,12
+K1_E1.5,1,1.5,"C(3, 1.0) > D(1, 1.0) > E(0, 1.5) > B(1, 2.0) > A(0, 4.0)","C(label=3, d=1.0)",0,0,0,1,0,0.0,0.0,0.0,1.0,0.0,票数唯一最多：类别3（1票）,3,健康叶,4,3,0,1,4,4

@@ -1,11 +1,12 @@
 ﻿true_id,true_en,true_zh,pred_id,pred_en,pred_zh,count
-4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,32
-3,Healthy Leaf,健康叶,4,Insect Hole,虫孔,19
-0,Black Spot,黑斑病,1,Downy Mildew,霜霉病,8
-3,Healthy Leaf,健康叶,0,Black Spot,黑斑病,6
-0,Black Spot,黑斑病,3,Healthy Leaf,健康叶,3
-1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,3
-1,Downy Mildew,霜霉病,2,Dry Leaf,干叶,3
-4,Insect Hole,虫孔,2,Dry Leaf,干叶,2
-1,Downy Mildew,霜霉病,3,Healthy Leaf,健康叶,1
-2,Dry Leaf,干叶,3,Healthy Leaf,健康叶,1
+4,Insect Hole,虫孔,3,Healthy Leaf,健康叶,39
+0,Black Spot,黑斑病,1,Downy Mildew,霜霉病,7
+3,Healthy Leaf,健康叶,0,Black Spot,黑斑病,5
+3,Healthy Leaf,健康叶,4,Insect Hole,虫孔,5
+1,Downy Mildew,霜霉病,0,Black Spot,黑斑病,2
+1,Downy Mildew,霜霉病,2,Dry Leaf,干叶,2
+0,Black Spot,黑斑病,3,Healthy Leaf,健康叶,1
+1,Downy Mildew,霜霉病,4,Insect Hole,虫孔,1
+2,Dry Leaf,干叶,1,Downy Mildew,霜霉病,1
+4,Insect Hole,虫孔,0,Black Spot,黑斑病,1
+4,Insect Hole,虫孔,1,Downy Mildew,霜霉病,1

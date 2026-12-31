@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29 14:07:56",
+  "generated_at": "2026-12-29 16:18:37",
   "core_library": "C11 native/rose_core.c（ctypes 调用）",
   "acceptance_sample": {
     "name": "任务书验收样例 A-E（查询原点）",
@@ -329,11 +329,11 @@
     "single_vs_batch_deep": {
       "passed": true,
       "max_abs_diff": 0.0,
-      "sample_id": "S0184"
+      "sample_id": "S0170"
     },
     "single_vs_batch_prediction": {
       "passed": true,
-      "sample_id": "S0184",
+      "sample_id": "S0170",
       "single_pred": 0,
       "batch_pred": 0
     },

@@ -11,7 +11,7 @@
      cm_add_sample 失败原子性、明细表满后不脏矩阵等）；
   3) 2.1 台账：Original 实收 vs data/split.csv，并核对 Precessed（少 13 张）与 Augmented（12,991）；
      导出 outputs/split_manifest.csv、outputs/excluded_samples.csv、outputs/ledger_2_1.csv/.md；
-  4) 用 `rose_engine cm-from-csv` 对真实测试集（当前 YB 统一划分 493 张）预测结果生成 outputs/cm_test.csv、
+  4) 用 `rose_engine cm-from-csv` 对真实测试集（当前 YB 统一划分 491 张）预测结果生成 outputs/cm_test.csv、
      outputs/misclassified.csv，并与 results/metrics.json 逐格对拍（深度 + 传统）；
   5) 导出 outputs/err_test.csv（误分明细 + K=1 最近邻）、易混类对计数、误分看图画廊。
 """
@@ -192,8 +192,9 @@ def ledger_2_1():
         rows_csv.append([i, en, zh, recv, exc, kept, tr, va, te,
                          "%d - %d = %d = %d + %d + %d" % (recv, exc, recv - exc, tr, va, te),
                          "通过" if ok else "不通过", "；".join(note)])
-        rows_md.append("| %d | %s | %s | %d | %d | %d | %d | %d | %d | %s | %s |"
-                       % (i, en, zh, recv, exc, kept, tr, va, te,
+        # Markdown 表只保留 10 列（实收、排除、训练、验证、测试已隐含 kept=recv-exc，避免多一列错位）
+        rows_md.append("| %d | %s | %s | %d | %d | %d | %d | %d | %s | %s |"
+                       % (i, en, zh, recv, exc, tr, va, te,
                           "%d − %d = %d = %d + %d + %d" % (recv, exc, recv - exc, tr, va, te),
                           "通过" if ok else "不通过"))
     tot_r = sum(r[3] for r in rows_csv)
@@ -206,8 +207,8 @@ def ledger_2_1():
     rows_csv.append(["合计", "5 类", "全部类别", tot_r, tot_e, tot_r - tot_e, tot_t, tot_v, tot_s,
                      "%d - %d = %d = %d + %d + %d" % (tot_r, tot_e, tot_r - tot_e, tot_t, tot_v, tot_s),
                      "通过" if tot_ok else "不通过", ""])
-    rows_md.append("| 合计 | 5 类 | 全部类别 | %d | %d | %d | %d | %d | %d | %s | %s |"
-                   % (tot_r, tot_e, tot_r - tot_e, tot_t, tot_v, tot_s,
+    rows_md.append("| 合计 | 全部类别 | 5 类 | %d | %d | %d | %d | %d | %s | %s |"
+                   % (tot_r, tot_e, tot_t, tot_v, tot_s,
                       "%d − %d = %d = %d + %d + %d" % (tot_r, tot_e, tot_r - tot_e, tot_t, tot_v, tot_s),
                       "通过" if tot_ok else "不通过"))
     write_csv(OUT / "ledger_2_1.csv",
@@ -268,9 +269,9 @@ def ledger_2_1():
         "它是另一种预处理版本，**未参与**本组任何训练/验证/测试。" % (pre_tot, 2458 - pre_tot),
         "3. **Augmented 不能与 Original 相加**：`Augmented_Train_Rose_Leaf_Dataset.zip` 共 %d 张 = 增强 Train %d 张（5 类各 2,500 张）+ Test %d 张（与 Original 的 Test 相同）。"
         "任务书的“增强后参考总数 12,991”即此数，与原图 2,458 是两个口径，不能相加，也未用于本组实验。" % (aug_tot, aug_train, aug_test),
-        "4. **采用团队统一划分（YB，`artifacts/split_manifest.csv`）**：原始 Train/Test 两目录合并为 2,458 张后，按 dHash 簇分组（阈值 0）再分层 7∶1∶2、种子 42 划分，得到训练 1,720 / 验证 245 / 测试 493。"
-        "本组 `data/split.csv` 保留 `S0001…` 稳定编号与特征缓存，按 `rel_path` 逐张映射该清单的 `split`（清单 sha256 `18c6b55c…`，已随 main 合入）；"
-        "因此测试集样本的 `path` 可能来自原始 `Train` 目录（如 S0184、S0481），这是统一重划分的结果，不是数据泄漏。",
+        "4. **采用团队统一划分（YB，`artifacts/split_manifest.csv`）**：原始 Train/Test 两目录合并为 2,458 张后，按 64×64 灰度 NCC≥0.96 对近重复图聚类分组，再分层 7∶1∶2、种子 42 划分，得到训练 1,720 / 验证 247 / 测试 491。"
+        "本组 `data/split.csv` 保留 `S0001…` 稳定编号与特征缓存，按 `rel_path` 逐张映射该清单的 `split`（清单 sha256 见 `data/inventory.json` 的 `split_manifest` 字段，已随 main 合入）；"
+        "因此测试集样本的 `path` 可能来自原始 `Train` 目录，这是统一重划分的结果，不是数据泄漏。",
         "5. **排除数为 0 的说明**：初版 `prepare_data.py --near-dup 2` 曾把 dHash 汉明距离为 2 的 3 对原图误判为近重复（有效 2,455 张）；"
         "逐对看图并把阈值收紧为 1 后全部保留（全库两两 dHash 距离 ≤1 的对数为 0，最小值为 2 且恰为这 3 对，见 `results/dhash_pairs.txt`）。"
         "因此最终 `outputs/excluded_samples.csv` 只有表头、0 行；`outputs/split_manifest.csv` 与 `data/split.csv` 一致（2,458 行）。",
@@ -400,8 +401,7 @@ def err_details(res, metrics):
     log("  err_test.csv：%d 行（误分 + K=1 最近邻）；误分样本原图所在目录：%s"
         % (len(detail), ", ".join("%s=%d" % kv for kv in sorted(mis_by_path.items()))))
 
-    # 看图画廊：当前 YB 统一划分下 40 张深度误分覆盖 6 个误分类对，
-    # 每个误分类对各选 1 张代表（0→1、0→3、1→0、3→4、4→3、4→0），与原图目录无关。
+    # 看图画廊：当前 YB 统一划分下，对每个非零误分类对各选 1 张代表（按样本编号排序取首张），与原图目录无关。
     pair_rep = {}
     for r in detail:
         pair_rep.setdefault((r[1], r[4]), []).append(r[0])
@@ -563,7 +563,7 @@ def main():
         "| D2（12-29） | 用 `split_manifest.csv` 逐类核算 2.1 表，拍手算草稿照 | 程序核算完成，手写草稿照待拍 | `outputs/ledger_2_1.md`、`outputs/ledger_2_1.csv`、`outputs/split_manifest.csv`、`outputs/excluded_samples.csv`；5 类 + 合计等式全部通过 |",
         "| D3（12-30） | 写 `label_map.h/.c` 与 `confusion_matrix.h/.c`，逐行中文注释 | 已完成 | `src_c/` 四个文件，零 malloc/零链表/纯数组；`NUM_CLASSES`、`SAMPLE_ID_MAX` 统一取自 `common.h` |",
         "| D4（12-31） | 5 张假数据（对 4 错 1）手算 `cm[5][5]` 与程序比对 100%% 一致 | 已完成 | `rose_engine test-ds` 自测 %d/%d 通过；假数据 S0005 为 0 黑斑病→2 干叶，`4/5=80.00%%`，25 格逐格一致；越界 -1/5/99 全拒绝，`cm_add_sample` 失败不脏矩阵 |" % (st["pass"], st["pass"] + st["fail"]),
-        "| D5（01-01） | 照 README 在 Windows 跑通 1 次单图预测并截图 | 已完成 | `python src/demo_single.py --sample S0184 --k 5` → `results/demo_S0184_deep_k5.log`（演示样本 S0184，深度 K=5 预测 0 黑斑病，与真实一致）；README 已补全 |",
+        "| D5（01-01） | 照 README 在 Windows 跑通 1 次单图预测并截图 | 已完成 | `python src/demo_single.py --sample S0170 --k 5` → `results/demo_S0170_deep_k5.log`（演示样本 S0170，深度 K=5 预测 0 黑斑病，与真实一致；传统 K=1 正确、K=5 误判霜霉病）；README 已补全 |",
         "| D6（01-04） | 填 3.3 节测试表（输入/预期/实际/通过） | 可复跑，数据就绪 | `rose_engine test-ds` %d 项自测（CMake/CI 统一入口）；`results/acceptance_tests.json`（堆/哈希表验收 A–E、等距、K>n、冲突链）；3.3 表已在报告中填写 |" % st["pass"],
         "| D7（01-05） | 复查 `label_map` 越界与 `Black Sport` | 已完成 | `label_en(-1/5/99)=\"UNKNOWN\"`、`label_cn(-1/5/99)=\"未知\"`；`label_from_en(\"black sport\")=0`、`\"BLACK SPORT\"=0`；多余空格/`\"Rose\"`/空串/NULL 均返回 -1 |",
         "| D8（01-06） | 核验 `cm_test.csv`、`err_test.csv`；写 3～5 张误分原因 | 已完成 | `outputs/cm_test.csv` 与 `metrics.json` 逐格一致；行合计 %s=%d；对角线和 %d÷%d=%.2f%%；`outputs/err_test.csv` %d 行；`outputs/hjc_error_analysis.md` 分析 6 张代表 + 6 张拼图 `outputs/hjc_error_gallery.png` |" % (row_str, deep_n, diag_sum, deep_n, deep_acc, deep_mis_n),

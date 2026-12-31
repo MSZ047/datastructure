@@ -5,16 +5,16 @@
 
 ## 结果速览（真实运行值）
 
-数据为 Kaggle Rose Leaf Disease Dataset 的 **Original 原图 2,458 张**（不使用增强集 12,991 张，不使用 Processed 版），采用团队统一划分清单 `artifacts/split_manifest.csv`（YB，dHash 簇分组后分层 7∶1∶2，seed=42）：
+数据为 Kaggle Rose Leaf Disease Dataset 的 **Original 原图 2,458 张**（不使用增强集 12,991 张，不使用 Processed 版），采用团队最新统一划分清单 `artifacts/split_manifest.csv`（YB PR #5：64×64 灰度 NCC≥0.96 近重复聚类后分层 7∶1∶2，seed=42）：
 
 | 项目 | 训练 / 验证 / 测试 | 说明 |
 |---|---:|---|
-| 样本数 | 1,720 / 245 / 493 | 本组 `data/split.csv` 保留 `S0001…S2458` 稳定编号，按 `rel_path` 映射团队清单 |
-| 验证集选参（K∈{1,3,5}） | 深度 K=1：219/245 = 89.39%<br>传统 K=1：213/245 = 86.94% | 并列取较大 K；两种特征最终均选 K=1 |
-| 测试集（K=1） | 深度 453/493 = **91.89%**<br>传统 415/493 = **84.18%** | 深度比传统高 7.71 个百分点；逐图预测见 `results/predictions_*_test.csv` |
-| 结构对照（深度 K=5，493 查询，3 次中位数） | 邻居顺序 / 预测一致 493/493 | 仅筛选：110.57 → 11.17 ms（约 9.90×）<br>全流程：911.68 → 821.16 ms（约 9.9%） |
-| 关键字比较（K=5） | 7,985,908 → 916,895 | 约 8.71×；额外空间 165,120 → 82,800 B（私有） |
-| 哈希表 vs 顺序扫描（2,458 次查找） | ASL 1.3303 vs 1,229.5 | 中位数 2.544 ms vs 143.452 ms（约 56.4×） |
+| 样本数 | 1,720 / 247 / 491 | 本组 `data/split.csv` 保留 `S0001…S2458` 稳定编号，按 `rel_path` 映射团队清单 |
+| 验证集选参（K∈{1,3,5}） | 深度 K=1：225/247 = 91.09%<br>传统 K=5：211/247 = 85.43% | 取验证最高准确率，并列取较大 K；最终深度 K=1、传统 K=5 |
+| 测试集 | 深度 K=1：443/491 = **90.22%**<br>传统 K=5：426/491 = **86.76%** | 深度比传统高 3.46 个百分点；逐图预测见 `results/predictions_*_test.csv` |
+| 结构对照（深度 K=5，491 查询，3 次中位数） | 邻居顺序 / 预测一致 491/491 | 仅筛选：108.12 → 10.50 ms（约 10.30×）<br>全流程：902.22 → 815.52 ms（约 9.6%） |
+| 关键字比较（K=5） | 7,959,488 → 912,889 | 约 8.72×；额外空间 165,120 → 82,800 B（私有） |
+| 哈希表 vs 顺序扫描（2,458 次查找） | ASL 1.3303 vs 1,229.5 | 中位数 2.670 ms vs 136.790 ms（约 51.2×） |
 
 > 口径：`results/metrics.json` 是全部指标的最终数据源；`results/experiments.json`、`results/scaling_structure.csv` 记录结构实验与规模扩展。报告中的数字与这些文件一致。
 
@@ -69,9 +69,9 @@ python -X utf8 src/prepare_data.py --raw data/real/Original_Rose_leaf_Disease_Da
 ```
 
 - 只扫描 Original 原图，忽略增强/Processed 目录；逐张校验图像、MD5 精确去重、dHash 近重复检查（`--near-dup 1` 下排除 0 张；全库两两距离最小值 2，共 3 对，详见 `python src/check_dhash.py` → `results/dhash_pairs.txt`）。
-- `--split-manifest artifacts/split_manifest.csv` 来自 `main` 上 YB 的 PR #2（清单 sha256 `18c6b55c…`）：严格校验 2,458 行、`rel_path`/标签/数量一致后，按相对路径映射 `split`；`data/inventory.json` 记录 `split_source=team_manifest`。
+- `--split-manifest artifacts/split_manifest.csv` 来自 `main` 上 YB 的 PR #5（当前清单 sha256 `a9a05c66…`，NCC≥0.96 近重复聚类）：严格校验 2,458 行、`rel_path`/标签/数量一致后，按相对路径映射 `split`；`data/inventory.json` 记录 `split_source=team_manifest`。
 - 标签只按英文目录名映射：`Black Spot`（兼容数据中的拼写变体 `Black Sport`）→ 0 黑斑病、`Downy Mildew` → 1 霜霉病、`Dry Leaf` → 2 干叶、`Healthy Leaf` → 3 健康叶、`Insect Hole` → 4 虫孔。
-- 统一重划分后，测试集样本的 `path` 可能位于原始 `Train` 目录（如演示样本 S0184），这是重划分结果而非数据泄漏。
+- 统一重划分后，测试集样本的 `path` 可能位于原始 `Train` 目录（如演示样本 S0170），这是重划分结果而非数据泄漏。
 
 特征提取（已有缓存时复用）：
 
@@ -88,11 +88,12 @@ python -X utf8 src/run_experiments.py     # 结构对照、哈希 vs 扫描、�
 python -X utf8 src/check_acceptance.py    # 验收样例 A–E、边界、哈希冲突、单图 vs 批量 → results/acceptance_tests.json
 ```
 
-单图演示（默认即 S0184 / 深度 / K=5）：
+单图演示（默认即 S0170 / 深度 / K=5）：
 
 ```bash
-python -X utf8 src/demo_single.py --sample S0184 --k 5 --feature deep --log results/demo_S0184_deep_k5.log
-python -X utf8 src/demo_single.py --sample S0184 --k 5 --feature traditional --log results/demo_S0184_traditional_k5.log
+python -X utf8 src/demo_single.py --sample S0170 --k 5 --feature deep --log results/demo_S0170_deep_k5.log
+python -X utf8 src/demo_single.py --sample S0170 --k 5 --feature traditional --log results/demo_S0170_traditional_k5.log
+python -X utf8 src/demo_single.py --sample S0170 --k 1 --feature traditional --log results/demo_S0170_traditional_k1.log
 # 任意外部图片：python src/demo_single.py --image <图片路径>（仅用像素特征预测）
 ```
 
@@ -127,7 +128,7 @@ python -X utf8 src/run_hjc_plan.py --engine build/rose_engine.exe
 | `CMakeLists.txt`、`.github/workflows/ci.yml` | 统一构建 `rose_engine` 并在 CI 运行 `test-ds`（含 ASan+UBSan） |
 | `src/make_figures.py` / `build_report.py` / `report_content_*.py` | 插图与报告生成（模板 `report/template/report_template.docx`） |
 | `data/split.csv`、`data/features_*.npz` | 稳定编号划分清单与特征矩阵（样本行号与 `split.csv` 一一对应） |
-| `artifacts/split_manifest.csv` | 团队统一划分清单（YB，来自 `main` 的 PR #2） |
+| `artifacts/split_manifest.csv` | 团队最新统一划分清单（YB PR #5：NCC≥0.96 近重复聚类，1,720 / 247 / 491） |
 | `results/`、`outputs/`、`report/` | 指标、实验、逐图预测、HJC 交付物、图表与报告 |
 | `configs/default.json` | 关键参数与类别映射说明（与实际实现保持一致） |
 
@@ -142,7 +143,7 @@ python -X utf8 src/check_dhash.py          # dHash 两两距离统计
 
 ## 已知限制
 
-- 深度特征是冻结的 ResNet18 全局平均池化特征，未微调、未做数据增强；单张图对 K 与特征较敏感（例如 S0184：深度 K=1/5 正确、K=3 误判，传统 K=1/5 均误判）。
-- 距离计算占 K=5 全流程耗时约 98.6%，堆只优化近邻筛选阶段；更大规模可引入 SIMD/向量化、KD-tree/ball tree 或近似最近邻。
+- 深度特征是冻结的 ResNet18 全局平均池化特征，未微调、未做数据增强；单张图对 K 与特征较敏感（例如 S0170：深度 K=1/3/5 均正确，传统 K=1 正确、K=5（验证选参）误判霜霉病；S0265、S0512 则 K=1 错、K=5 对）。
+- 距离计算占 K=5 全流程耗时约 98.7%，堆只优化近邻筛选阶段；更大规模可引入 SIMD/向量化、KD-tree/ball tree 或近似最近邻。
 - 深度特征提取离线耗时约 78 s（2,458 张，CPU），训练与测试均不包含该离线开销。
 - 报告中的姓名、学号、记录人、作者等信息保留 `〔待填〕/〔填写〕` 占位，提交前请按实际填写。

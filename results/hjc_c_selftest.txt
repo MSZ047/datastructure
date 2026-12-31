@@ -1,79 +1,79 @@
-{"subcommand":"test-ds","stub_mode":true,"verbose":false,"s1_log_out":null,"s2_log_out":null,"note":"DEV/TEST STUB: production DS self-tests are owned by XDH (hash_table.c) and LWF (max_heap.c, test_suite.c)."}
-==== 一、label_map：编号 <-> 名称 ====
-[PASS] label_en(0) == "Black Spot"
-[PASS] label_en(4) == "Insect Hole"
-[PASS] label_cn(1) == "霜霉病"
-[PASS] label_cn(4) == "虫孔"
-[PASS] label_en(-1) == "UNKNOWN"（越界保护）
-[PASS] label_en(5) == "UNKNOWN"（越界保护）
-[PASS] label_en(99) == "UNKNOWN"（越界保护）
-[PASS] label_cn(-1) == "未知"（越界保护）
-[PASS] label_cn(5) == "未知"（越界保护）
-[PASS] label_cn(99) == "未知"（越界保护）
----- label_from_en：大小写与拼写兼容 ----
-[PASS] label_from_en("Black Spot") == 0
-[PASS] label_from_en("black sport") == 0（兼容错拼）
-[PASS] label_from_en("BLACK SPORT") == 0（大小写+错拼）
-[PASS] label_from_en("Downy Mildew") == 1
-[PASS] label_from_en("dry leaf") == 2
-[PASS] label_from_en("Healthy Leaf") == 3
-[PASS] label_from_en("INSECT HOLE") == 4
-[PASS] label_from_en("Black Sport ") == -1（多余空格不匹配）
-[PASS] label_from_en("Rose") == -1（未识别不猜类别）
-[PASS] label_from_en("") == -1
-[PASS] label_from_en(NULL) == -1
-
-==== 二、confusion_matrix：5 张假样本手算比对 ====
-[PASS] cm_init 后全为 0
-[PASS] 5 张假样本逐张 cm_add_sample 成功
----- 人工手算的期望矩阵 ----
-行0 黑斑病: 1 0 1 0 0 | 行1 霜霉病: 0 1 0 0 0 | 行2 干叶: 0 0 1 0 0 | 行3 健康叶: 0 0 0 1 0 | 行4 虫孔: 0 0 0 0 0
----- 程序实际矩阵 ----
-真实\预测 | 0 Black Spot  | 1 Downy Mildew | 2 Dry Leaf    | 3 Healthy Leaf | 4 Insect Hole | 行合计
-0 黑斑病 |           1 |           0 |           1 |           0 |           0 |      2
-1 霜霉病 |           0 |           1 |           0 |           0 |           0 |      1
-2 干叶    |           0 |           0 |           1 |           0 |           0 |      1
-3 健康叶 |           0 |           0 |           0 |           1 |           0 |      1
-4 虫孔    |           0 |           0 |           0 |           0 |           0 |      0
-
-正确数（对角线之和）= 4，总张数 = 5，准确率 = 80.00%（误分 1 张）
-[PASS] 实际 5×5 矩阵与手算期望矩阵逐格一致（25/25）
-[PASS] 对角线之和 == 4
-[PASS] 总张数 == 5（= 25 格之和）
-[PASS] 总张数 == 正确 4 + 误分 1
-[PASS] 准确率 == 80.00%（4/5）
-[PASS] 误分样本数 == 1
----- 越界累加必须被拒绝，且不改变任何计数 ----
-[PASS] cm_add(-1, 0) 返回 -1
-[PASS] cm_add(5, 0) 返回 -1
-[PASS] cm_add(0, 99) 返回 -1
-[PASS] cm_add(-1, -1) 返回 -1
-[PASS] 非法累加后 total 仍为 5，矩阵未变
----- cm_add_sample 失败必须原子：矩阵、total、sample_count 均不变 ----
-[PASS] cm_add_sample(NULL 编号) 返回 -1
-[PASS] 编号为 NULL 后 total=5、sample_count=5、矩阵未变
-[PASS] cm_add_sample(true=-1) 返回 -1
-[PASS] cm_add_sample(pred=5) 返回 -1
-[PASS] 非法类别登记失败后 total=5、sample_count=5、矩阵未变
----- 明细表满 MAX_SAMPLES 后第 MAX_SAMPLES+1 张被拒绝且不脏矩阵 ----
-[PASS] 填满 MAX_SAMPLES 条明细成功
-[PASS] 第 MAX_SAMPLES+1 条 cm_add_sample 返回 -1
-[PASS] 超容量失败后 total/sample_count/矩阵均未被污染
----- 空矩阵边界 ----
-[PASS] 空矩阵准确率为 0.0（不发生除零）
----- 易混类筛选打印（现场改参数演示：true=0, pred=2）----
-[筛选] true=0(黑斑病) -> pred=2(干叶)：
-    S0005
-[筛选] 共 1 张（2 格计数=1）
-[PASS] cm_filter_print(0, 2) 命中 1 张（S0005）
-[筛选] true=3(健康叶) -> pred=0(黑斑病)：
-[筛选] 共 0 张（15 格计数=0）
-[PASS] cm_filter_print(3, 0) 命中 0 张
-[筛选] 参数越界：true_id=-1 pred_id=0（应为 0..4）
-[PASS] cm_filter_print(-1, 0) 参数越界返回 -1
----- 导出 CSV（outputs/ 目录需已存在）----
-[PASS] cm_save_csv -> outputs/cm_selftest_fake.csv
-[PASS] cm_save_misclassified_csv 写出 1 行（S0005）
-
-==== 自测汇总：48 / 48 通过 ====
-ALL TESTS PASSED
+{"subcommand":"test-ds","stub_mode":true,"verbose":false,"s1_log_out":null,"s2_log_out":null,"note":"DEV/TEST STUB: production DS self-tests are owned by XDH (hash_table.c) and LWF (max_heap.c, test_suite.c)."}
+==== 一、label_map：编号 <-> 名称 ====
+[PASS] label_en(0) == "Black Spot"
+[PASS] label_en(4) == "Insect Hole"
+[PASS] label_cn(1) == "霜霉病"
+[PASS] label_cn(4) == "虫孔"
+[PASS] label_en(-1) == "UNKNOWN"（越界保护）
+[PASS] label_en(5) == "UNKNOWN"（越界保护）
+[PASS] label_en(99) == "UNKNOWN"（越界保护）
+[PASS] label_cn(-1) == "未知"（越界保护）
+[PASS] label_cn(5) == "未知"（越界保护）
+[PASS] label_cn(99) == "未知"（越界保护）
+---- label_from_en：大小写与拼写兼容 ----
+[PASS] label_from_en("Black Spot") == 0
+[PASS] label_from_en("black sport") == 0（兼容错拼）
+[PASS] label_from_en("BLACK SPORT") == 0（大小写+错拼）
+[PASS] label_from_en("Downy Mildew") == 1
+[PASS] label_from_en("dry leaf") == 2
+[PASS] label_from_en("Healthy Leaf") == 3
+[PASS] label_from_en("INSECT HOLE") == 4
+[PASS] label_from_en("Black Sport ") == -1（多余空格不匹配）
+[PASS] label_from_en("Rose") == -1（未识别不猜类别）
+[PASS] label_from_en("") == -1
+[PASS] label_from_en(NULL) == -1
+
+==== 二、confusion_matrix：5 张假样本手算比对 ====
+[PASS] cm_init 后全为 0
+[PASS] 5 张假样本逐张 cm_add_sample 成功
+---- 人工手算的期望矩阵 ----
+行0 黑斑病: 1 0 1 0 0 | 行1 霜霉病: 0 1 0 0 0 | 行2 干叶: 0 0 1 0 0 | 行3 健康叶: 0 0 0 1 0 | 行4 虫孔: 0 0 0 0 0
+---- 程序实际矩阵 ----
+真实\预测 | 0 Black Spot  | 1 Downy Mildew | 2 Dry Leaf    | 3 Healthy Leaf | 4 Insect Hole | 行合计
+0 黑斑病 |           1 |           0 |           1 |           0 |           0 |      2
+1 霜霉病 |           0 |           1 |           0 |           0 |           0 |      1
+2 干叶    |           0 |           0 |           1 |           0 |           0 |      1
+3 健康叶 |           0 |           0 |           0 |           1 |           0 |      1
+4 虫孔    |           0 |           0 |           0 |           0 |           0 |      0
+
+正确数（对角线之和）= 4，总张数 = 5，准确率 = 80.00%（误分 1 张）
+[PASS] 实际 5×5 矩阵与手算期望矩阵逐格一致（25/25）
+[PASS] 对角线之和 == 4
+[PASS] 总张数 == 5（= 25 格之和）
+[PASS] 总张数 == 正确 4 + 误分 1
+[PASS] 准确率 == 80.00%（4/5）
+[PASS] 误分样本数 == 1
+---- 越界累加必须被拒绝，且不改变任何计数 ----
+[PASS] cm_add(-1, 0) 返回 -1
+[PASS] cm_add(5, 0) 返回 -1
+[PASS] cm_add(0, 99) 返回 -1
+[PASS] cm_add(-1, -1) 返回 -1
+[PASS] 非法累加后 total 仍为 5，矩阵未变
+---- cm_add_sample 失败必须原子：矩阵、total、sample_count 均不变 ----
+[PASS] cm_add_sample(NULL 编号) 返回 -1
+[PASS] 编号为 NULL 后 total=5、sample_count=5、矩阵未变
+[PASS] cm_add_sample(true=-1) 返回 -1
+[PASS] cm_add_sample(pred=5) 返回 -1
+[PASS] 非法类别登记失败后 total=5、sample_count=5、矩阵未变
+---- 明细表满 MAX_SAMPLES 后第 MAX_SAMPLES+1 张被拒绝且不脏矩阵 ----
+[PASS] 填满 MAX_SAMPLES 条明细成功
+[PASS] 第 MAX_SAMPLES+1 条 cm_add_sample 返回 -1
+[PASS] 超容量失败后 total/sample_count/矩阵均未被污染
+---- 空矩阵边界 ----
+[PASS] 空矩阵准确率为 0.0（不发生除零）
+---- 易混类筛选打印（现场改参数演示：true=0, pred=2）----
+[筛选] true=0(黑斑病) -> pred=2(干叶)：
+    S0005
+[筛选] 共 1 张（2 格计数=1）
+[PASS] cm_filter_print(0, 2) 命中 1 张（S0005）
+[筛选] true=3(健康叶) -> pred=0(黑斑病)：
+[筛选] 共 0 张（15 格计数=0）
+[PASS] cm_filter_print(3, 0) 命中 0 张
+[筛选] 参数越界：true_id=-1 pred_id=0（应为 0..4）
+[PASS] cm_filter_print(-1, 0) 参数越界返回 -1
+---- 导出 CSV（outputs/ 目录需已存在）----
+[PASS] cm_save_csv -> outputs/cm_selftest_fake.csv
+[PASS] cm_save_misclassified_csv 写出 1 行（S0005）
+
+==== 自测汇总：48 / 48 通过 ====
+ALL TESTS PASSED
