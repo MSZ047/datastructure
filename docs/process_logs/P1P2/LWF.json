@@ -1,24 +1,49 @@
 {
   "member": "LWF",
-  "confirmed": false,
+  "confirmed": true,
   "p1_rows": [
-    ["12-28", "D2 接口提案与 common.h 审阅：冻结 KnnTrainSet / KnnResult / KnnKScore 与 knn_predict_one / knn_select_k 签名；用 A→E 样例手算堆与投票（K=3 邻居 C,D,B→霜霉病；K=1 仅 C→健康叶）", "docs/design/D2_LWF_interface_proposal.md、docs/analysis/A-E_reference.md；commit 3517f5b", "初版比较器用 DIST_EPS 容差，后来被审计 B-1 指出不满足传递性"],
-    ["12-29", "实现 src_c/max_heap.c 与 tests/test_max_heap_lwf.c：容量 K 大根堆、neighbor_is_better 精确全序、heap_push_or_replace / _traced、heap_export_sorted 与 OpsCounter 统计", "commit 6aef7cf（PR #7）；tests/test_max_heap_lwf.c、ctest max_heap_lwf", "堆数组布局与近邻导出顺序的区别需在图 S2 说明清楚"],
-    ["12-29", "实现 src_c/knn.c 与 tests/test_knn_lwf.c：手写归并排序与容量 K 堆两种后端共用欧氏距离与三级投票；k>n_train 截断；knn_select_k 只读验证集、并列取较大 K", "commit 6aef7cf；tests/test_knn_lwf.c、ctest knn_lwf", "select-k 的资格规则与较大 K 并列先行为组内议题"],
-    ["12-30", "新增 test_suite.c 与 cli_bridge.c：把 test-ae / verify-equiv / select-k 从开发桩换成真实实现，写入 K=3、K=1、E=1.5 的 trace 输出与全量等价核验", "PR #8（8fee563）；commit 49c4070、7173ebd；docs/process_logs/LWF_D3-D4_验收记录.md", "当时 XDH/HJC 的模块还没合并，只能先验证 LWF 三个子命令"],
-    ["12-31", "正式数据全量验收：verify-equiv K=7 深度 491/491、传统 491/491 全等；select-k 选出共同 K=7；test-ds 的 K=1 / K>n / traced 用例", "outputs/verify_equiv_deep.json、verify_equiv_trad.json、select_k_deep.csv；outputs/formal_logs/test_ds.log", "本文件待人本人确认后再改为 confirmed:true"]
+    [
+      "12-28",
+      "D2 接口提案与 common.h 审阅：冻结 KnnTrainSet / KnnResult / KnnKScore 与 knn_predict_one / knn_select_k 签名；用 A→E 样例手算堆与投票（K=3 邻居 C,D,B→霜霉病；K=1 仅 C→健康叶）",
+      "docs/design/D2_LWF_interface_proposal.md、docs/analysis/A-E_reference.md；commit 3517f5b",
+      "初版比较器用 DIST_EPS 容差，后来被审计 B-1 指出不满足传递性"
+    ],
+    [
+      "12-29",
+      "实现 src_c/max_heap.c 与 tests/test_max_heap_lwf.c：容量 K 大根堆、neighbor_is_better 精确全序、heap_push_or_replace / _traced、heap_export_sorted 与 OpsCounter 统计",
+      "commit 6aef7cf（PR #7）；tests/test_max_heap_lwf.c、ctest max_heap_lwf",
+      "堆数组布局与近邻导出顺序的区别需在图 S2 说明清楚"
+    ],
+    [
+      "12-29",
+      "实现 src_c/knn.c 与 tests/test_knn_lwf.c：手写归并排序与容量 K 堆两种后端共用欧氏距离与三级投票；k>n_train 截断；knn_select_k 只读验证集、并列取较大 K",
+      "commit 6aef7cf；tests/test_knn_lwf.c、ctest knn_lwf",
+      "select-k 的资格规则与较大 K 并列先行为组内议题"
+    ],
+    [
+      "12-30",
+      "新增 test_suite.c 与 cli_bridge.c：把 test-ae / verify-equiv / select-k 从开发桩换成真实实现，写入 K=3、K=1、E=1.5 的 trace 输出与全量等价核验",
+      "PR #8（8fee563）；commit 49c4070（test_suite/cli_bridge）、7173ebd（堆/KNN 中文注释）、cb6c3ea（D3–D4 验收记录）；docs/process_logs/LWF_D3-D4_验收记录.md",
+      "当时 XDH/HJC 的模块还没合并，只能先验证 LWF 三个子命令"
+    ],
+    [
+      "12-31",
+      "正式数据验收（K=7）：verify-equiv 深度/传统各 491/491 全等；select-k 在候选 {3,5,7,9}（K=1 仅作参考）下两组均选 K=7；test 准确率 deep 449/491、trad 424/491；test-ds 的 K=1 / K>n / traced 用例通过",
+      "outputs/verify_equiv_deep.json、verify_equiv_trad.json、select_k_deep.csv、select_k_trad.csv；outputs/formal_logs/test_ds.log",
+      "已复核确认：上述结果与正式产物及本地引擎重跑一致；K=1 参考值 deep 226/247、trad 208/247"
+    ]
   ],
   "p2_title": "审计 B-1：比较器非传递性（DIST_EPS 环）到精确全序 (double dist, sample_id) 的修复",
   "p2_initial_text": "初版 neighbor_is_better 用容差比较：|d1-d2|≤1e-12 时再比 sample_id。审计报告 docs/reviews/D2_code_audit_LWF.md 构造出 Z@0.0、M@4e-13、A@1.3e-12 三个合法 NeighborItem：Z 优于 A（距离差 1.3e-12 > EPS，按距离）、A 优于 M（差 9e-13 ≤ EPS，按编号 A < M）、M 优于 Z（差 4e-13 ≤ EPS，按编号 M < Z），形成 Z > A > M > Z 的环。该关系不满足传递性，导致堆与归并排序的结果依赖输入顺序；因此 D2 门禁当时结论为不通过（Blocker B-1）。",
-  "p2_revised_text": "采用审计建议的修法 A：neighbor_is_better 改为精确全序 (double dist, sample_id)——dist 精确比较小者优，完全相等时才 strcmp(sample_id)；DIST_EPS 只保留在投票阶段判断两类 dist_sums 是否并列（差 > 1e-12 才认为更小）。补充了 Z/M/A 环回归用例（6 种输入顺序 × K=1/2 × 双后端），verify-equiv 全测试集 491/491 预测与近邻完全一致；D2 提案与 A-E_reference 同步更新，并在 max_heap.h 写明精确全序语义。",
+  "p2_revised_text": "采用审计建议的修法 A：neighbor_is_better 改为精确全序 (double dist, sample_id)——dist 精确比较小者优，完全相等时才 strcmp(sample_id)；DIST_EPS 只保留在投票阶段判断两类 dist_sums 是否并列（差 > 1e-12 才认为更小）。补充了 Z/M/A 环回归用例（6 种输入顺序 × K=1/2 × 双后端），verify-equiv 在全测试集 491/491（deep/trad 均）预测与近邻完全一致；D2 提案已同步更新、max_heap.h 写明精确全序语义；A-E_reference 追加 §11 记录修法 A 定案（正文保留修法前基线，答辩引用以 §11 与 D2 提案为准）。",
   "p2_image": null,
   "p2_image_caption": "",
   "p2_verify": {
     "复现条件": "./build/rose_engine test-ae --e-dist 1.5 --trace；./build/rose_engine verify-equiv --feat artifacts/features_deep_512.bin --meta artifacts/samples_meta.csv --k 7；tests/test_max_heap_lwf.c 与 tests/test_knn_lwf.c",
-    "判断依据": "旧比较器对 Z@0.0、M@4e-13、A@1.3e-12 满足 Z 优 M、M 优 A、A 优 Z（循环）；新比较器下顺序结果确定：Z(0.0) 优于 M(4e-13) 优于 A(1.3e-12)，与输入顺序无关",
-    "修改或验证": "修改 src_c/max_heap.c 的 neighbor_is_better 为精确 double + strcmp 全序；DIST_EPS 仅保留在 src_c/knn.c 的 vote_neighbors；新增回归测试覆盖环输入；本文件待人本人确认后再改为 confirmed:true",
-    "复测结论": "verify-equiv 在验证集与测试集全量下 sort/heap 491/491 等价；test-ae K=3→霜霉病(1)、K=1→健康叶(3)、E=1.5 三类各 1 票时类 1 与类 3 距离和均 1.0 取小类号仍为 1；ctest max_heap_lwf / knn_lwf 通过"
+    "判断依据": "旧比较器对 Z@0.0、M@4e-13、A@1.3e-12 满足 Z 优于 A、A 优于 M、M 优于 Z（即 Z>A>M>Z，形成环）；新比较器下顺序结果确定：Z(0.0) 优于 M(4e-13) 优于 A(1.3e-12)，与输入顺序无关",
+    "修改或验证": "修改 src_c/max_heap.c 的 neighbor_is_better 为精确 double + strcmp 全序；KNN 检索/投票主路径中 DIST_EPS 仅保留在 src_c/knn.c 的 vote_neighbors（benchmark.c 的本地 mock 回退未启用，不影响正式 bench）；新增回归测试覆盖环输入；已由 LWF 复核确认（2026-12-31）",
+    "复测结论": "verify-equiv 仅检查测试集：491 条查询 sort/heap 全项一致（deep/trad 均 491/491，K=7，errors=0，k_used/prediction/neighbor/votes/dist_sums 差异均为 0；验证集 247 条仅用于 select-k，不在 verify-equiv 覆盖范围）；test-ae K=3→霜霉病(1)、K=1→健康叶(3)、E=1.5 三类各 1 票时类 1 与类 3 距离和均 1.0 取小类号仍为 1；ctest max_heap_lwf / knn_lwf 通过"
   },
-  "qa_prep": "问题1：等距时谁优先？为什么近邻比较不用 DIST_EPS 了？ → 距离按 double 精确比较，完全相等时 strcmp(sample_id) 小者优；旧容差比较器不满足传递性（Z>A>M>Z 环），改成精确全序后保证堆与归并结果一致，DIST_EPS 只用于投票距离和并列。\n问题2：现场把 E 的距离从 2.0 改成 1.5 结果是什么？ → 默认 K=3 邻居 C(1)、D(1)、B(2)，1 类 2 票→霜霉病；E=1.5 后 E 替换 B，近邻 C(1.0)、D(1.0)、E(1.5)，0/1/3 三类各 1 票，类 1 与类 3 距离和均为 1.0 平局，按小类号取 1 仍霜霉病（1.5 是 0 类 E 的距离和，不是 1 类）。\n问题3：同票距离和裁决为什么不能用平方和？ → 平方和偏向悬殊值：距离 (9,1) 距离和 10、平方和 82；(5.1,5.1) 距离和 10.2、平方和 52.02；若误用平方和会把更远的 (5.1,5.1) 判为更小。\n问题4：复杂度 O(n log K) vs O(n log n)？ → 两者都要 O(n·d) 距离；归并 O(n log n)、额外空间 2n·sizeof(NeighborItem)；堆 O(n log K)、额外空间 K·sizeof(NeighborItem)，迭代 sift 栈 O(1)。\n问题5：堆数组布局与近邻顺序的区别？ → data[0] 是当前最差候选，下标顺序不是从近到远；heap_export_sorted 后才得到 C、D、B 的顺序，例如 S2 替换后数组为 [B:2, D:1, C:1]。",
+  "qa_prep": "问题1：等距时谁优先？为什么近邻比较不用 DIST_EPS 了？ → 距离按 double 精确比较，完全相等时 strcmp(sample_id) 小者优；旧容差比较器不满足传递性（Z>A>M>Z 环），改成精确全序后保证堆与归并结果一致，DIST_EPS 只用于投票距离和并列。\n问题2：现场把 E 的距离从 2.0 改成 1.5 结果是什么？ → 默认 K=3 邻居 C(1)、D(1)、B(2)，1 类 2 票→霜霉病；E=1.5 后 E 替换 B，近邻 C(1.0)、D(1.0)、E(1.5)，0/1/3 三类各 1 票，类 1 与类 3 距离和均为 1.0 平局，按小类号取 1 仍霜霉病（1.5 是 0 类 E 的距离和，不是 1 类）。\n问题3：同票距离和裁决为什么不能用平方和？ → 平方和偏向悬殊值：距离 (9,1) 距离和 10、平方和 82；(5.1,5.1) 距离和 10.2、平方和 52.02；若误用平方和会把更远的 (5.1,5.1) 判为更小。\n问题4：复杂度 O(n log K) vs O(n log n)？ → 两者都要 O(n·d) 距离；归并 O(n log n)、额外空间 2n·sizeof(NeighborItem)；堆 O(n log K)、额外空间 K·sizeof(NeighborItem)，迭代 sift 栈 O(1)。\n问题5：堆数组布局与近邻顺序的区别？ → data[0] 是当前最差候选，下标顺序不是从近到远；heap_export_sorted 后才得到 C、D、B 的顺序，例如 S2 替换后数组为 [B:2, D:1, C:1]。\n问题6：为什么正式 K 是 7，而不是验证值更高的 K=1？ → 正式实验把 K=1 仅作退化参考（单邻居、不做多邻居投票），采纳候选集为 {3,5,7,9}；该集合内 deep/trad 验证最优均为 K=7（225/247、210/247），故共同冻结 K=7。K=1 的 deep 参考值 226/247 确实高于 K=7 的 225/247，表 4-2a 已如实列出；正式结论严格限定为“候选集内最优”。",
   "summary": "我负责大根堆与 KNN 核心算法、投票裁决、select-k 与 test-ae/verify-equiv 验收。最触动我的是 B-1 审计：一个看似贴心的 DIST_EPS 容差让比较关系出现 Z>A>M>Z 的环，这说明比较器必须满足严格弱序，不能凭直觉写容差；改成精确全序后，堆和归并排序在全测试集 491/491 完全一致。"
 }
